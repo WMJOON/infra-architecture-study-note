@@ -169,7 +169,7 @@ doc:ia-t02-11 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ia-t02-11/l37-i3> a dds:Component ;
-    dds:hasContent "$n_{\\text{kv\\_heads}}$: KV 헤드 수 (GQA 적용 시 전체 어텐션 헤드 수보다 작음)"@ko ;
+    dds:hasContent "$n_{\\text{kv}}$: KV 헤드 수 (GQA 적용 시 전체 어텐션 헤드 수보다 작음)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
@@ -330,19 +330,19 @@ $$"""@ko ;
 
 <https://example.org/data/component/ia-t02-11/p36> a dds:Component ;
     dds:hasContent """$$
-M_{\\text{KV}} = 2 \\times n_{\\text{layers}} \\times n_{\\text{kv\\_heads}} \\times d_{\\text{head}} \\times s \\times b \\times p
+M_{\\text{KV}} = 2 \\times n_{\\text{layers}} \\times n_{\\text{kv}} \\times d_{\\text{head}} \\times s \\times b \\times p
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-11/p38> a dds:Component ;
-    dds:hasContent "**손계산 예시:** 70B급 GQA 모델(`n_layers = 80`, `n_kv_heads = 8`, `d_head = 128`, `FP16: p = 2`)의 경우, 토큰 1개당 KV Cache는 다음과 같다."@ko ;
+    dds:hasContent "**손계산 예시:** 70B급 GQA 모델(`n_layers = 80`, `n_kv = 8`, `d_head = 128`, `FP16: p = 2`)의 경우, 토큰 1개당 KV Cache는 다음과 같다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-11/p39> a dds:Component ;
     dds:hasContent """$$
-2 \\times 80 \\times 8 \\times 128 \\times 2\\text{ bytes} = 327{,}680\\text{ bytes} \\approx 320\\text{ KB / token}
+2 \\times 80 \\times 8 \\times 128 \\times 2\\text{ bytes} = 327,680\\text{ bytes} = 320\\text{ KiB / token}
 $$"""@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
@@ -353,7 +353,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-11/p40> a dds:Component ;
-    dds:hasContent "시퀀스 길이 $s = 8{,}192$ 토큰이면 **요청 1건당 약 2.62 GB** 가 필요하고, 동시 배치 $b = 16$ 이면 모델 가중치 외에 **KV Cache만으로 약 42 GB의 VRAM** 이 소모된다. 따라서 GPU 사이징은 `모델 가중치 + 최대 동시 요청 KV Cache + 런타임 오버헤드` 합이 총 VRAM 안에 들어가도록 설계해야 한다."@ko ;
+    dds:hasContent "시퀀스 길이 `s = 8,192` 토큰이면 **요청 1건당 2.5 GiB (약 2.68 GB)** 가 필요하고, 동시 배치 `b = 16` 이면 모델 가중치 외에 **KV Cache만으로 40 GiB (약 42.9 GB)의 VRAM** 이 소모된다. 따라서 GPU 사이징은 `모델 가중치 + 최대 동시 요청 KV Cache + 런타임 오버헤드` 합이 총 VRAM 안에 들어가도록 설계해야 한다."@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Paragraph .
 
