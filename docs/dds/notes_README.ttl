@@ -83,12 +83,12 @@ doc:ia-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t4-r2-c2> a dds:Component ;
-    dds:hasContent "2개 트랙 · 26편 완료"@ko ;
+    dds:hasContent "3개 트랙 · 38편 완료"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t4-r2-c3> a dds:Component ;
-    dds:hasContent "네트워크·보안·시스템 아키텍처 원리 · 표 · Mermaid 다이어그램 · 3축 정리"@ko ;
+    dds:hasContent "네트워크·보안(14) · 시스템 아키텍처(12) · 보안·개인정보·AI 거버넌스(12) 원리·표·Mermaid·추적성 정리"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

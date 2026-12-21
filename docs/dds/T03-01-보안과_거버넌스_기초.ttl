@@ -1,0 +1,1841 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t03-01 a dds:Document ;
+    skos:prefLabel "01. 보안과 거버넌스 기초 (Security & Governance Fundamentals)"@ko ;
+    dds:hasComponent <https://example.org/data/component/ia-t03-01/p1>,
+        <https://example.org/data/component/ia-t03-01/p2>,
+        <https://example.org/data/component/ia-t03-01/s11>,
+        <https://example.org/data/component/ia-t03-01/s15>,
+        <https://example.org/data/component/ia-t03-01/s19>,
+        <https://example.org/data/component/ia-t03-01/s23>,
+        <https://example.org/data/component/ia-t03-01/s27>,
+        <https://example.org/data/component/ia-t03-01/s3>,
+        <https://example.org/data/component/ia-t03-01/s34>,
+        <https://example.org/data/component/ia-t03-01/s38>,
+        <https://example.org/data/component/ia-t03-01/s42>,
+        <https://example.org/data/component/ia-t03-01/s45> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t03-01/code6> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    L["법률·규제 / 국제 표준 / 인증"] --> R["식별된 위험 (Risk)"]
+    R --> C["통제 항목 (Control)"]
+    C --> P["제품 요구사항 (PRD · UX NFR)"]
+    P --> I["기술·관리적 구현"]
+    I --> V["검증 (테스트 · 심사)"]
+    V --> E["증빙 자료 (Audit Evidence)"]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t03-01/l21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l21-i1>,
+        <https://example.org/data/component/ia-t03-01/l21-i2>,
+        <https://example.org/data/component/ia-t03-01/l21-i3>,
+        <https://example.org/data/component/ia-t03-01/l21-i4>,
+        <https://example.org/data/component/ia-t03-01/l21-i5>,
+        <https://example.org/data/component/ia-t03-01/l21-i6>,
+        <https://example.org/data/component/ia-t03-01/l21-i7>,
+        <https://example.org/data/component/ia-t03-01/l21-i8> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ia-t03-01/l21-i1> a dds:Component ;
+    dds:hasContent "**법적 의무 조건 (Mandatory by Law)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i2> a dds:Component ;
+    dds:hasContent "**서비스 지역:** 한국 이용자 대상이면 `개인정보 보호법`과 `AI 기본법`이 적용된다. EU 거주자 데이터를 처리하거나 EU 시장에 AI 시스템을 공급하면 `GDPR`과 `EU AI Act`의 역외 적용 대상이 된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i3> a dds:Component ;
+    dds:hasContent "**업종·규모:** 금융·핀테크는 `전자금융감독규정`, 의료는 `의료법`·`개인정보 보호법`(민감정보), 일정 매출·이용자 수 이상 정보통신서비스 제공자는 `ISMS-P` 의무 대상에 해당할 수 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i4> a dds:Component ;
+    dds:hasContent "**계약·시장 진입 조건 (Contractual / Market-Driven)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i5> a dds:Component ;
+    dds:hasContent "법적 의무가 아니더라도 글로벌 B2B SaaS 고객은 보안 질의서(Security Questionnaire)와 함께 `SOC 2 Type II` 또는 `ISO/IEC 27001` 인증을 계약 선결 조건으로 요구하는 경우가 많다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i6> a dds:Component ;
+    dds:hasContent "카드 결제를 직접 처리·저장하면 카드사·PG 계약에 따라 `PCI DSS` 준수가 강제된다(PG 위탁으로 CDE 범위를 최소화하는 것이 제품 설계의 정석이다)."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i7> a dds:Component ;
+    dds:hasContent "**자발적 채택·모범사례 조건 (Recommended / Best Practice)**"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l21-i8> a dds:Component ;
+    dds:hasContent "`NIST CSF 2.0`, `NIST AI RMF`, `NIST SP 800-207`, `OWASP Top 10`은 법적 강제는 없지만, 사내 보안 설계 표준과 PRD 비기능 요구사항의 근거로 활용하면 향후 규제 대응과 인증 심사 비용을 크게 줄일 수 있다."@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l30-i1>,
+        <https://example.org/data/component/ia-t03-01/l30-i2>,
+        <https://example.org/data/component/ia-t03-01/l30-i3>,
+        <https://example.org/data/component/ia-t03-01/l30-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t03-01/l30-i1> a dds:Component ;
+    dds:hasContent "**역할과 책임(R&R) 명문화:** CISO(정보보호 최고책임자), CPO/DPO(개인정보 보호책임자), AI 거버넌스 오너, 제품별 데이터 오너를 지정하고 RACI 매트릭스를 유지한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l30-i2> a dds:Component ;
+    dds:hasContent "**정책 계층 관리:** 최상위 정보보호·AI 윤리 정책(Policy) → 도메인별 표준(Standard) → 실무 절차(Procedure) → 제품 체크리스트(Guideline)의 4단 문서를 연 1회 이상 현행화한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l30-i3> a dds:Component ;
+    dds:hasContent "**출시 게이트(Release Gate) 운영:** 신규 기능·신규 AI 모델·외부 SaaS 연동 도입 시 법무·보안·프라이버시 리뷰를 통과해야 프로덕션 배포를 허용한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l30-i4> a dds:Component ;
+    dds:hasContent "**교육 및 인식 제고:** PM·Designer·Engineer 대상 개인정보 보호(CPPG 수준 기본 원칙), AI 안전성(AIGP 핵심 개념), 보안 코딩 정기 교육을 수행한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l32-i1>,
+        <https://example.org/data/component/ia-t03-01/l32-i2>,
+        <https://example.org/data/component/ia-t03-01/l32-i3>,
+        <https://example.org/data/component/ia-t03-01/l32-i4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t03-01/l32-i1> a dds:Component ;
+    dds:hasContent "**Policy as Code:** 인프라(IaC)·IAM·네트워크 정책을 코드로 정의하고 CI/CD 파이프라인에서 자동 검증해 수동 설정 오류를 차단한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l32-i2> a dds:Component ;
+    dds:hasContent "**기본값 보안(Secure by Default):** 신규 기능·테넌트 생성 시 최소 권한, 기본 암호화, 감사 로깅 활성화를 기본값으로 강제한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l32-i3> a dds:Component ;
+    dds:hasContent "**데이터·모델 카탈로그 자동화:** 개인정보 포함 테이블, AI 모델 버전, 프롬프트 템플릿, 외부 도구 권한 목록을 메타데이터 레지스트리로 중앙 관리한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l32-i4> a dds:Component ;
+    dds:hasContent "**지속적 컴플라이언스 모니터링:** 설정 드리프트(Configuration Drift), 만료된 예외 승인, 보관기간 경과 데이터를 자동 탐지해 알림을 발송한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l40-i1>,
+        <https://example.org/data/component/ia-t03-01/l40-i2>,
+        <https://example.org/data/component/ia-t03-01/l40-i3>,
+        <https://example.org/data/component/ia-t03-01/l40-i4>,
+        <https://example.org/data/component/ia-t03-01/l40-i5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t03-01/l40-i1> a dds:Component ;
+    dds:hasContent "**시스템 아키텍처 관점:** [01-시스템 아키텍처 설계](../02-system_architecture/01-시스템_아키텍처_설계.md) — 비즈니스 요구사항과 비기능 요구사항(보안·가용성·확장성)을 아키텍처 결정으로 연결하는 전체 흐름"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l40-i2> a dds:Component ;
+    dds:hasContent "**접근 통제·위임 실습:** [02. Agent Delegation & IAM](../../02-examples/02-agent_delegation_iam/README.md) — AI Agent가 사용자 권한을 위임받을 때 거버넌스 정책이 기술 통제로 전환되는 구조"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l40-i3> a dds:Component ;
+    dds:hasContent "**개인정보 흐름 실습:** [03. Data Flow & Privacy](../../02-examples/03-data_flow_privacy/README.md) — 개인정보 수집·전송·저장·마스킹 구간별 통제 설계"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l40-i4> a dds:Component ;
+    dds:hasContent "**테넌트 격리 실습:** [04. Multi-tenant Isolation](../../02-examples/04-multi_tenant_isolation/README.md) — B2B SaaS 환경에서 고객 데이터 격리 보증 구조"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l40-i5> a dds:Component ;
+    dds:hasContent "**관측성·감사 기록:** [14-Logging과 Observability](../01-network_security/14-Logging과_Observability.md) — 감사 증빙을 위한 로깅·추적 아키텍처"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l46-i1>,
+        <https://example.org/data/component/ia-t03-01/l46-i10>,
+        <https://example.org/data/component/ia-t03-01/l46-i11>,
+        <https://example.org/data/component/ia-t03-01/l46-i12>,
+        <https://example.org/data/component/ia-t03-01/l46-i13>,
+        <https://example.org/data/component/ia-t03-01/l46-i14>,
+        <https://example.org/data/component/ia-t03-01/l46-i15>,
+        <https://example.org/data/component/ia-t03-01/l46-i16>,
+        <https://example.org/data/component/ia-t03-01/l46-i17>,
+        <https://example.org/data/component/ia-t03-01/l46-i18>,
+        <https://example.org/data/component/ia-t03-01/l46-i19>,
+        <https://example.org/data/component/ia-t03-01/l46-i2>,
+        <https://example.org/data/component/ia-t03-01/l46-i20>,
+        <https://example.org/data/component/ia-t03-01/l46-i21>,
+        <https://example.org/data/component/ia-t03-01/l46-i3>,
+        <https://example.org/data/component/ia-t03-01/l46-i4>,
+        <https://example.org/data/component/ia-t03-01/l46-i5>,
+        <https://example.org/data/component/ia-t03-01/l46-i6>,
+        <https://example.org/data/component/ia-t03-01/l46-i7>,
+        <https://example.org/data/component/ia-t03-01/l46-i8>,
+        <https://example.org/data/component/ia-t03-01/l46-i9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t03-01/l46-i1> a dds:Component ;
+    dds:hasContent "**기준일:** 2026-12-21 (학습·제품 기획 참고용; 실제 규제·심사 적용 시 최신 개정 법령 및 공식 심사 기준 원문 확인 필수)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i10> a dds:Component ;
+    dds:hasContent "NIST AI Risk Management Framework (AI RMF 1.0): https://www.nist.gov/itl/ai-risk-management-framework"@ko ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i11> a dds:Component ;
+    dds:hasContent "NIST SP 800-207 (Zero Trust Architecture): https://csrc.nist.gov/pubs/sp/800/207/final"@ko ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i12> a dds:Component ;
+    dds:hasContent "OWASP ASVS (Application Security Verification Standard): https://owasp.org/www-project-application-security-verification-standard/"@ko ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i13> a dds:Component ;
+    dds:hasContent "OWASP Top 10 for LLM Applications & GenAI Security Project: https://genai.owasp.org/"@ko ;
+    dds:hasOrder 13 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i14> a dds:Component ;
+    dds:hasContent "AICPA SOC 2 (Trust Services Criteria): https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2"@ko ;
+    dds:hasOrder 14 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i15> a dds:Component ;
+    dds:hasContent "PCI Security Standards Council (PCI DSS): https://www.pcisecuritystandards.org/"@ko ;
+    dds:hasOrder 15 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i16> a dds:Component ;
+    dds:hasContent "**국내·해외 주요 법령 및 인증**"@ko ;
+    dds:hasOrder 16 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i17> a dds:Component ;
+    dds:hasContent "국가법령정보센터 (개인정보 보호법, AI 기본법, 전자금융감독규정 등): https://www.law.go.kr/"@ko ;
+    dds:hasOrder 17 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i18> a dds:Component ;
+    dds:hasContent "개인정보보호위원회 (개인정보의 안전성 확보조치 기준 및 가이드): https://www.pipc.go.kr/"@ko ;
+    dds:hasOrder 18 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i19> a dds:Component ;
+    dds:hasContent "한국인터넷진흥원 ISMS-P 인증제도: https://isms.kisa.or.kr/"@ko ;
+    dds:hasOrder 19 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i2> a dds:Component ;
+    dds:hasContent "**국제 표준 (ISO/IEC)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i20> a dds:Component ;
+    dds:hasContent "EU GDPR 공식 원문 (EUR-Lex): https://eur-lex.europa.eu/eli/reg/2016/679/oj"@ko ;
+    dds:hasOrder 20 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i21> a dds:Component ;
+    dds:hasContent "EU AI Act 공식 원문 (EUR-Lex): https://eur-lex.europa.eu/eli/reg/2024/1689/oj"@ko ;
+    dds:hasOrder 21 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i3> a dds:Component ;
+    dds:hasContent "ISO/IEC 27001:2022 (Information security management systems): https://www.iso.org/standard/27001"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i4> a dds:Component ;
+    dds:hasContent "ISO/IEC 27002:2022 (Information security controls): https://www.iso.org/standard/75652.html"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i5> a dds:Component ;
+    dds:hasContent "ISO/IEC 27701 (Privacy information management): https://www.iso.org/standard/71670.html"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i6> a dds:Component ;
+    dds:hasContent "ISO/IEC 42001:2023 (Artificial intelligence management system): https://www.iso.org/standard/81230.html"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i7> a dds:Component ;
+    dds:hasContent "ISO/IEC 23894:2023 (AI — Guidance on risk management): https://www.iso.org/standard/77304.html"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i8> a dds:Component ;
+    dds:hasContent "**프레임워크 및 가이드 (NIST · OWASP · AICPA · PCI SSC)**"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/l46-i9> a dds:Component ;
+    dds:hasContent "NIST Cybersecurity Framework (CSF) 2.0: https://www.nist.gov/cyberframework"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t03-01/p1> a dds:Component ;
+    dds:hasContent "> **상위 목차:** [Track 3 목차](README.md) · [개념 노트 전체 목차](../README.md) · **핵심 질문:** 법률, 표준, 인증, 정책은 어떻게 다른가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p12> a dds:Component ;
+    dds:hasContent "거버넌스 체계가 보호하려는 대상은 단순한 서버나 DB가 아니라, **정보 자산**(데이터·모델·프롬프트·도구 권한), **시스템 가용성과 무결성**, **정보주체와 이용자의 권리**, 그리고 **조직의 법적·평판적 신뢰**다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p14> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p16> a dds:Component ;
+    dds:hasContent "보안·개인정보·AI 거버넌스의 전체 지형을 한눈에 파악할 수 있도록 주요 기준을 **구분**(법률·인증·국제표준·프레임워크)별로 정리한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p2> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p20> a dds:Component ;
+    dds:hasContent "모든 제품이 위 표의 모든 기준을 동시에 충족해야 하는 것은 아니다. PM은 제품 출시 전 **4가지 질문**으로 적용 범위를 먼저 확정해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p22> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p24> a dds:Component ;
+    dds:hasContent "PM과 Product Designer는 추상적인 법 조문이나 표준 문구를 **검증 가능한 PRD 요구사항과 UX 흐름**으로 변환해야 한다. 아래 표는 거버넌스 기초 단계에서 제품 기획서에 반드시 포함해야 할 핵심 추적성 예시를 보여준다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p28> a dds:Component ;
+    dds:hasContent "거버넌스는 기술만으로 해결되지 않으며, 문서화된 정책만으로도 작동하지 않는다. **관리적 통제**(정책·조직·절차)와 **기술적 통제**(시스템 강제·자동화)가 짝을 이뤄야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p33> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p35> a dds:Component ;
+    dds:hasContent "거버넌스 체계는 \"정책이 있다\"가 아니라 \"**실제로 그렇게 작동하고 있음을 제3자에게 증명할 수 있는가**\"로 평가받는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p37> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p39> a dds:Component ;
+    dds:hasContent "거버넌스 기초 원칙이 실제 시스템 아키텍처와 인프라 설계에서 어떻게 구현되는지 아래 노트와 실습 예제에서 연결해 확인할 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p4> a dds:Component ;
+    dds:hasContent "**보안 거버넌스**(Security Governance)는 조직이 법적 의무, 산업 규제, 국제 표준, 고객 계약 조건을 충족하면서 제품과 서비스를 안전하게 운영하도록 의사결정 체계·책임 구조·통제 기준을 정렬하는 활동이다. **AI 거버넌스**(AI Governance)와 **개인정보 거버넌스**(Privacy Governance)는 여기에 AI 모델의 신뢰성·투명성·안전성과 정보주체 권리 보호를 통합한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p41> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p44> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p5> a dds:Component ;
+    dds:hasContent "AI Product Manager(PM)와 Product Designer 관점에서 보안·거버넌스는 \"개발 막바지에 보안팀이 체크리스트로 막는 절차\"가 아니다. 제품 기획(PRD)과 UX 설계 단계에서 **비기능 요구사항**(NFR, Non-Functional Requirement)을 명확히 정의하고, 그 요구사항이 왜 필요한지 법령·표준·위험과 연결해 설명할 수 있어야 한다. 이때 핵심이 되는 추적성 사슬(Traceability Chain)은 다음과 같다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p7> a dds:Component ;
+    dds:hasContent "실무에서 가장 흔한 혼동은 **법률**, **인증제도**, **국제 표준**, **권고 프레임워크**, **사내 정책·PRD**를 같은 층위로 취급하는 것이다. 이 5개 계층은 강제력, 제정 주체, 활용 목적이 서로 다르다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/p9> a dds:Component ;
+    dds:hasContent """> [!IMPORTANT]
+> **학습 및 기획 참고 고지:** 특정 법률·인증·표준의 실제 적용 여부는 사업 도메인(금융·의료·공공 등), 서비스 제공 지역(한국·EU·미국 등), 처리하는 데이터 유형(개인정보·민감정보·결제정보), B2B 계약 조건에 따라 달라진다. 본 노트의 기준 매핑은 제품 기획과 학습을 위한 구조적 참고 자료이며, 법률 자문이나 인증 심사용 조항별 공식 매핑을 대체하지 않는다."""@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t03-01/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p12>,
+        <https://example.org/data/component/ia-t03-01/p14>,
+        <https://example.org/data/component/ia-t03-01/s11-h>,
+        <https://example.org/data/component/ia-t03-01/t13> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s11-h> a dds:Component ;
+    dds:hasContent "2. 보호 대상과 위험 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p16>,
+        <https://example.org/data/component/ia-t03-01/p18>,
+        <https://example.org/data/component/ia-t03-01/s15-h>,
+        <https://example.org/data/component/ia-t03-01/t17> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s15-h> a dds:Component ;
+    dds:hasContent "3. 관련 법률 및 국제 표준"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l21>,
+        <https://example.org/data/component/ia-t03-01/p20>,
+        <https://example.org/data/component/ia-t03-01/p22>,
+        <https://example.org/data/component/ia-t03-01/s19-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s19-h> a dds:Component ;
+    dds:hasContent "4. 적용 대상과 적용 조건"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p24>,
+        <https://example.org/data/component/ia-t03-01/p26>,
+        <https://example.org/data/component/ia-t03-01/s23-h>,
+        <https://example.org/data/component/ia-t03-01/t25> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s23-h> a dds:Component ;
+    dds:hasContent "5. 제품 설계 요구사항"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p28>,
+        <https://example.org/data/component/ia-t03-01/s27-h>,
+        <https://example.org/data/component/ia-t03-01/s29>,
+        <https://example.org/data/component/ia-t03-01/s31> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s27-h> a dds:Component ;
+    dds:hasContent "6. 기술적·관리적 통제 방법"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l30>,
+        <https://example.org/data/component/ia-t03-01/s29-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s29-h> a dds:Component ;
+    dds:hasContent "관리적·조직적 통제 (Administrative Controls)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/code6>,
+        <https://example.org/data/component/ia-t03-01/p10>,
+        <https://example.org/data/component/ia-t03-01/p4>,
+        <https://example.org/data/component/ia-t03-01/p5>,
+        <https://example.org/data/component/ia-t03-01/p7>,
+        <https://example.org/data/component/ia-t03-01/p9>,
+        <https://example.org/data/component/ia-t03-01/s3-h>,
+        <https://example.org/data/component/ia-t03-01/t8> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s3-h> a dds:Component ;
+    dds:hasContent "1. 개념 및 목적"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l32>,
+        <https://example.org/data/component/ia-t03-01/p33>,
+        <https://example.org/data/component/ia-t03-01/s31-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s31-h> a dds:Component ;
+    dds:hasContent "기술적 통제 (Technical Controls)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p35>,
+        <https://example.org/data/component/ia-t03-01/p37>,
+        <https://example.org/data/component/ia-t03-01/s34-h>,
+        <https://example.org/data/component/ia-t03-01/t36> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s34-h> a dds:Component ;
+    dds:hasContent "7. 검증 방법 및 증빙 자료"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l40>,
+        <https://example.org/data/component/ia-t03-01/p39>,
+        <https://example.org/data/component/ia-t03-01/p41>,
+        <https://example.org/data/component/ia-t03-01/s38-h> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s38-h> a dds:Component ;
+    dds:hasContent "8. 기존 실습 예제 및 개념 노트 연결"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s42> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/p44>,
+        <https://example.org/data/component/ia-t03-01/s42-h>,
+        <https://example.org/data/component/ia-t03-01/t43> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s42-h> a dds:Component ;
+    dds:hasContent "9. PM·Designer·Engineer 책임 구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/s45> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/l46>,
+        <https://example.org/data/component/ia-t03-01/s45-h> ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t03-01/s45-h> a dds:Component ;
+    dds:hasContent "10. 공식 출처 및 문서 버전"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t03-01/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r1>,
+        <https://example.org/data/component/ia-t03-01/t13-r2>,
+        <https://example.org/data/component/ia-t03-01/t13-r3>,
+        <https://example.org/data/component/ia-t03-01/t13-r4>,
+        <https://example.org/data/component/ia-t03-01/t13-r5>,
+        <https://example.org/data/component/ia-t03-01/t13-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r1-c1> a dds:Component ;
+    dds:hasContent "보호 대상"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r1-c2> a dds:Component ;
+    dds:hasContent "주요 위험 유형"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r1-c3> a dds:Component ;
+    dds:hasContent "제품·비즈니스 영향"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r2-c1> a dds:Component ;
+    dds:hasContent "**규제 준수 및 법적 정당성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r2-c2> a dds:Component ;
+    dds:hasContent "법적 의무 미식별, 관할권별 상이한 규제 누락, 필수 고지·동의 미구현"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r2-c3> a dds:Component ;
+    dds:hasContent "과징금 부과, 서비스 출시 지연, 규제 시정명령"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r3-c1> a dds:Component ;
+    dds:hasContent "**고객·이용자 개인정보**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r3-c2> a dds:Component ;
+    dds:hasContent "과도한 수집, 목적 외 이용(모델 학습 무단 사용 등), 보관기간 초과, 국외 이전 통제 누락"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r3-c3> a dds:Component ;
+    dds:hasContent "개인정보 유출 사고, 손해배상, 정보주체 신뢰 상실"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r4-c1> a dds:Component ;
+    dds:hasContent "**AI Agent 의사결정·실행 안전성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r4-c2> a dds:Component ;
+    dds:hasContent "환각(Hallucination)·오작동, 과도한 도구 권한(Excessive Agency), 프롬프트 인젝션"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r4-c3> a dds:Component ;
+    dds:hasContent "잘못된 고객 안내·무단 외부 액션 실행, 안전사고"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r5-c1> a dds:Component ;
+    dds:hasContent "**B2B 계약 및 인증 유지**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r5-c2> a dds:Component ;
+    dds:hasContent "감사 증빙(로그·승인 기록) 누락, 통제 항목과 실제 제품 구현 간 괴리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r5-c3> a dds:Component ;
+    dds:hasContent "엔터프라이즈 계약 해지, ISMS-P/SOC 2 심사 부적합"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t13-r6-c1>,
+        <https://example.org/data/component/ia-t03-01/t13-r6-c2>,
+        <https://example.org/data/component/ia-t03-01/t13-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t13-r6-c1> a dds:Component ;
+    dds:hasContent "**조직 책임 경계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r6-c2> a dds:Component ;
+    dds:hasContent "PM·Designer·Engineer·보안팀 간 책임 모호(책임 공백)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t13-r6-c3> a dds:Component ;
+    dds:hasContent "취약점 방치, 장애·침해 시 대응 지연"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r1>,
+        <https://example.org/data/component/ia-t03-01/t17-r10>,
+        <https://example.org/data/component/ia-t03-01/t17-r11>,
+        <https://example.org/data/component/ia-t03-01/t17-r12>,
+        <https://example.org/data/component/ia-t03-01/t17-r13>,
+        <https://example.org/data/component/ia-t03-01/t17-r14>,
+        <https://example.org/data/component/ia-t03-01/t17-r15>,
+        <https://example.org/data/component/ia-t03-01/t17-r16>,
+        <https://example.org/data/component/ia-t03-01/t17-r2>,
+        <https://example.org/data/component/ia-t03-01/t17-r3>,
+        <https://example.org/data/component/ia-t03-01/t17-r4>,
+        <https://example.org/data/component/ia-t03-01/t17-r5>,
+        <https://example.org/data/component/ia-t03-01/t17-r6>,
+        <https://example.org/data/component/ia-t03-01/t17-r7>,
+        <https://example.org/data/component/ia-t03-01/t17-r8>,
+        <https://example.org/data/component/ia-t03-01/t17-r9> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t17-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r1-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r1-c2> a dds:Component ;
+    dds:hasContent "기준명"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 요구사항"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r1-c4> a dds:Component ;
+    dds:hasContent "우선순위"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r10-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r10-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r10-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r10-c4> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r10-c1> a dds:Component ;
+    dds:hasContent "**국제표준**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r10-c2> a dds:Component ;
+    dds:hasContent "**ISO/IEC 27001** / **27002**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r10-c3> a dds:Component ;
+    dds:hasContent "정보보호 관리체계(ISMS) 요구사항(27001)과 조직적·인적·물리적·기술적 93개 통제 가이드(27002:2022)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r10-c4> a dds:Component ;
+    dds:hasContent "**높음** (글로벌 보안 관리체계 기준)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r11-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r11-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r11-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r11-c4> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r11-c1> a dds:Component ;
+    dds:hasContent "**국제표준**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r11-c2> a dds:Component ;
+    dds:hasContent "**ISO/IEC 27701**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r11-c3> a dds:Component ;
+    dds:hasContent "ISO/IEC 27001/27002를 확장한 개인정보보호 관리체계(PIMS) 표준(컨트롤러·프로세서별 통제)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r11-c4> a dds:Component ;
+    dds:hasContent "**중간~높음** (글로벌 개인정보 체계)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r12-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r12-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r12-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r12-c4> ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r12-c1> a dds:Component ;
+    dds:hasContent "**국제표준**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r12-c2> a dds:Component ;
+    dds:hasContent "**ISO/IEC 42001** / **23894**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r12-c3> a dds:Component ;
+    dds:hasContent "AI 관리체계(AIMS) 요구사항(42001)과 AI 특화 위험관리 프로세스 지침(23894)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r12-c4> a dds:Component ;
+    dds:hasContent "**높음** (AI 제품 거버넌스 기준)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r13-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r13-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r13-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r13-c4> ;
+    dds:hasOrder 13 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r13-c1> a dds:Component ;
+    dds:hasContent "**프레임워크**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r13-c2> a dds:Component ;
+    dds:hasContent "**NIST CSF 2.0**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r13-c3> a dds:Component ;
+    dds:hasContent "Govern·Identify·Protect·Detect·Respond·Recover 6대 기능 기반 사이버보안 거버넌스·운영 프레임워크"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r13-c4> a dds:Component ;
+    dds:hasContent "**권고** (전사 보안 성숙도 설계)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r14-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r14-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r14-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r14-c4> ;
+    dds:hasOrder 14 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r14-c1> a dds:Component ;
+    dds:hasContent "**프레임워크**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r14-c2> a dds:Component ;
+    dds:hasContent "**NIST AI RMF 1.0**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r14-c3> a dds:Component ;
+    dds:hasContent "Govern·Map·Measure·Manage 4대 기능으로 AI의 신뢰성(타당성·안전성·보안성·설명가능성·공정성·프라이버시) 관리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r14-c4> a dds:Component ;
+    dds:hasContent "**권고** (AI 위험관리 실무 기준)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r15-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r15-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r15-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r15-c4> ;
+    dds:hasOrder 15 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r15-c1> a dds:Component ;
+    dds:hasContent "**프레임워크**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r15-c2> a dds:Component ;
+    dds:hasContent "**NIST SP 800-207**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r15-c3> a dds:Component ;
+    dds:hasContent "경계 신뢰를 배제하고 신원·컨텍스트·최소권한 기반 동적 검증을 수행하는 Zero Trust Architecture(ZTA) 기준"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r15-c4> a dds:Component ;
+    dds:hasContent "**권고** (현대 클라우드·AI 인프라 설계)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r16-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r16-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r16-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r16-c4> ;
+    dds:hasOrder 16 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r16-c1> a dds:Component ;
+    dds:hasContent "**프레임워크**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r16-c2> a dds:Component ;
+    dds:hasContent "**OWASP ASVS** / **LLM Top 10** / **Agentic AI Top 10**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r16-c3> a dds:Component ;
+    dds:hasContent "웹·API 보안 검증 수준(ASVS)과 생성형 AI·자율형 AI Agent의 핵심 위협(프롬프트 인젝션, 과도한 권한, 도구 오남용 등) 목록"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r16-c4> a dds:Component ;
+    dds:hasContent "**권고** (개발·설계 보안 체크리스트)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r2-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r2-c1> a dds:Component ;
+    dds:hasContent "**법률**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r2-c2> a dds:Component ;
+    dds:hasContent "**개인정보 보호법**(PIPA) 및 **개인정보의 안전성 확보조치 기준**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r2-c3> a dds:Component ;
+    dds:hasContent "개인정보 수집·이용·제공·파기 원칙, 정보주체 권리 보장, 내부관리계획·접근권한 관리·접근통제·암호화·접속기록 보관 등 기술적·관리적 보호조치"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r2-c4> a dds:Component ;
+    dds:hasContent "**최우선** (한국 서비스 필수)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r3-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r3-c1> a dds:Component ;
+    dds:hasContent "**법률**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r3-c2> a dds:Component ;
+    dds:hasContent "**인공지능 발전과 신뢰 기반 조성 등에 관한 기본법**(AI 기본법)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r3-c3> a dds:Component ;
+    dds:hasContent "고영향 AI 및 생성형 AI의 투명성 고지, 위험관리 방안 수립, 이용자 보호 및 사업자 책무 규정"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r3-c4> a dds:Component ;
+    dds:hasContent "**최우선** (한국 AI 서비스)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r4-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r4-c1> a dds:Component ;
+    dds:hasContent "**법률**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r4-c2> a dds:Component ;
+    dds:hasContent "**전자금융감독규정**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r4-c3> a dds:Component ;
+    dds:hasContent "금융회사·전자금융업자의 망분리, 접근통제, 이상금융거래 탐지, 정보보호 최고책임자(CISO) 및 침해사고 대응 의무"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r4-c4> a dds:Component ;
+    dds:hasContent "**도메인 필수** (금융·핀테크)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r5-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r5-c1> a dds:Component ;
+    dds:hasContent "**법률**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r5-c2> a dds:Component ;
+    dds:hasContent "**EU GDPR**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r5-c3> a dds:Component ;
+    dds:hasContent "적법처리 근거, 데이터 최소화, Privacy by Design/Default, 정보주체 권리(열람·삭제·이동), DPIA(영향평가), 72시간 침해 통지"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r5-c4> a dds:Component ;
+    dds:hasContent "**지역 필수** (EU 정보주체 대상)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r6-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r6-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r6-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r6-c1> a dds:Component ;
+    dds:hasContent "**법률**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r6-c2> a dds:Component ;
+    dds:hasContent "**EU AI Act**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r6-c3> a dds:Component ;
+    dds:hasContent "위험 기반 4단계 분류(금지·고위험·제한적 위험·최소 위험), 고위험 AI 적합성 평가·인간 감독·기술문서·로깅, GPAI 투명성 의무"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r6-c4> a dds:Component ;
+    dds:hasContent "**지역 필수** (EU 시장 출시·영향)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r7-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r7-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r7-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r7-c1> a dds:Component ;
+    dds:hasContent "**인증**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r7-c2> a dds:Component ;
+    dds:hasContent "**ISMS-P** (정보보호 및 개인정보보호 관리체계)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r7-c3> a dds:Component ;
+    dds:hasContent "관리체계 수립·운영, 보호대책 요구사항, 개인정보 처리단계별 요구사항을 통합 심사하는 국내 국가 인증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r7-c4> a dds:Component ;
+    dds:hasContent "**높음** (일정 규모·업종 법적 의무 또는 B2B 요구)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r8-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r8-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r8-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r8-c4> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r8-c1> a dds:Component ;
+    dds:hasContent "**인증**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r8-c2> a dds:Component ;
+    dds:hasContent "**SOC 2** (AICPA Trust Services Criteria)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r8-c3> a dds:Component ;
+    dds:hasContent "보안(Security)·가용성(Availability)·처리무결성·기밀성·프라이버시 5대 신뢰 기준에 대한 독립 감사인의 보증 보고서(Type I/II)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r8-c4> a dds:Component ;
+    dds:hasContent "**높음** (글로벌 B2B SaaS 계약 핵심)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t17-r9-c1>,
+        <https://example.org/data/component/ia-t03-01/t17-r9-c2>,
+        <https://example.org/data/component/ia-t03-01/t17-r9-c3>,
+        <https://example.org/data/component/ia-t03-01/t17-r9-c4> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t17-r9-c1> a dds:Component ;
+    dds:hasContent "**인증**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r9-c2> a dds:Component ;
+    dds:hasContent "**PCI DSS** (v4.0.x)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r9-c3> a dds:Component ;
+    dds:hasContent "신용카드 회원 데이터(CHD) 저장·처리·전송 환경(CDE)의 네트워크 격리, 암호화, 접근통제, 정기 취약점 점검"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t17-r9-c4> a dds:Component ;
+    dds:hasContent "**도메인 필수** (카드 결제 직접 처리 시)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r1>,
+        <https://example.org/data/component/ia-t03-01/t25-r2>,
+        <https://example.org/data/component/ia-t03-01/t25-r3>,
+        <https://example.org/data/component/ia-t03-01/t25-r4>,
+        <https://example.org/data/component/ia-t03-01/t25-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t25-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t25-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t25-r1-c3>,
+        <https://example.org/data/component/ia-t03-01/t25-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t25-r1-c1> a dds:Component ;
+    dds:hasContent "근거 (법률·표준)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r1-c2> a dds:Component ;
+    dds:hasContent "식별된 위험"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r1-c3> a dds:Component ;
+    dds:hasContent "통제 항목"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r1-c4> a dds:Component ;
+    dds:hasContent "제품 설계 요구사항 (PRD · UX)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t25-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t25-r2-c3>,
+        <https://example.org/data/component/ia-t03-01/t25-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t25-r2-c1> a dds:Component ;
+    dds:hasContent "개인정보 보호법 · GDPR · ISO/IEC 27701"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r2-c2> a dds:Component ;
+    dds:hasContent "법적 근거 없는 수집·처리 및 목적 외 활용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r2-c3> a dds:Component ;
+    dds:hasContent "Privacy by Design, 수집 최소화, 동의·고지 관리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r2-c4> a dds:Component ;
+    dds:hasContent "**PRD-GOV-01:** 신규 기능 기획 시 데이터 항목별 수집 목적·보관기간·파기 시점을 데이터 인벤토리에 등록한다. UX에서는 필수/선택 동의를 분리하고, AI 학습 활용 여부를 별도 옵트인(Opt-in) 토글로 제공한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t25-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t25-r3-c3>,
+        <https://example.org/data/component/ia-t03-01/t25-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t25-r3-c1> a dds:Component ;
+    dds:hasContent "EU AI Act · AI 기본법 · ISO/IEC 42001"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r3-c2> a dds:Component ;
+    dds:hasContent "이용자가 AI 생성물·AI Agent 개입을 인지하지 못해 오판"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r3-c3> a dds:Component ;
+    dds:hasContent "AI 투명성 고지 및 인간 감독(Human Oversight)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r3-c4> a dds:Component ;
+    dds:hasContent "**PRD-GOV-02:** AI Agent가 생성한 응답·요약·추천에는 명확한 AI 표시(라벨·배지)를 노출하고, 고위험 액션(결제·삭제·외부 발송 등) 실행 전 사용자 확인 모달(Human-in-the-Loop)을 제공한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t25-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t25-r4-c3>,
+        <https://example.org/data/component/ia-t03-01/t25-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t25-r4-c1> a dds:Component ;
+    dds:hasContent "ISO/IEC 27001 · NIST CSF 2.0 · SOC 2"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r4-c2> a dds:Component ;
+    dds:hasContent "비기능 요구사항 누락으로 출시 직전 보안 반려"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r4-c3> a dds:Component ;
+    dds:hasContent "변경관리 및 보안 설계 리뷰 게이트"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r4-c4> a dds:Component ;
+    dds:hasContent "**PRD-GOV-03:** 모든 주요 PRD에 \"보안·개인정보·AI 거버넌스 NFR 섹션\"을 필수 항목으로 포함하고, 개발 착수 전 위협·영향 사전 검토(Pre-build Review) 승인을 거친다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t25-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t25-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t25-r5-c3>,
+        <https://example.org/data/component/ia-t03-01/t25-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t25-r5-c1> a dds:Component ;
+    dds:hasContent "ISMS-P · SOC 2 · OWASP ASVS"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r5-c2> a dds:Component ;
+    dds:hasContent "통제 이행 여부를 사후에 입증할 기록 부재"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r5-c3> a dds:Component ;
+    dds:hasContent "감사 추적성(Auditability) 설계"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t25-r5-c4> a dds:Component ;
+    dds:hasContent "**PRD-GOV-04:** 권한 변경, 정책 수정, AI Agent 도구 호출, 동의 이력 변경 시 누가·언제·무엇을 변경했는지 위변조 방지 로그로 자동 기록하도록 요구사항에 명시한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r1>,
+        <https://example.org/data/component/ia-t03-01/t36-r2>,
+        <https://example.org/data/component/ia-t03-01/t36-r3>,
+        <https://example.org/data/component/ia-t03-01/t36-r4>,
+        <https://example.org/data/component/ia-t03-01/t36-r5>,
+        <https://example.org/data/component/ia-t03-01/t36-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t36-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r1-c1> a dds:Component ;
+    dds:hasContent "검증 대상"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r1-c2> a dds:Component ;
+    dds:hasContent "검증 방법"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r1-c3> a dds:Component ;
+    dds:hasContent "대표 증빙 자료 (Audit Evidence)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r2-c1> a dds:Component ;
+    dds:hasContent "**적용 법령·표준 식별**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r2-c2> a dds:Component ;
+    dds:hasContent "연 1회 이상 법령·규제·계약 요구사항 전수 검토"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r2-c3> a dds:Component ;
+    dds:hasContent "적용 법령·규제 목록(Legal Register), 관할권별 매핑표"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r3-c1> a dds:Component ;
+    dds:hasContent "**PRD NFR 반영 여부**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r3-c2> a dds:Component ;
+    dds:hasContent "릴리스 전 보안·프라이버시 리뷰 체크리스트 심사"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r3-c3> a dds:Component ;
+    dds:hasContent "PRD NFR 섹션, 설계 리뷰 승인 티켓(Jira/PR 승인 기록)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r4-c1> a dds:Component ;
+    dds:hasContent "**정책 및 조직 운영**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r4-c2> a dds:Component ;
+    dds:hasContent "내부 감사(Internal Audit), 경영진 검토(Management Review)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r4-c3> a dds:Component ;
+    dds:hasContent "정보보호·AI 거버넌스 정책서(버전·승인 이력), RACI, 위원회 회의록"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r5-c1> a dds:Component ;
+    dds:hasContent "**기술 통제 작동 여부**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r5-c2> a dds:Component ;
+    dds:hasContent "CI/CD 정책 검사 결과, 샘플링 테스트, 모의해킹·취약점 진단"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r5-c3> a dds:Component ;
+    dds:hasContent "자동화 정책 검사 로그, 취약점 조치 보고서, 침투 테스트 결과서"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t36-r6-c1>,
+        <https://example.org/data/component/ia-t03-01/t36-r6-c2>,
+        <https://example.org/data/component/ia-t03-01/t36-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t36-r6-c1> a dds:Component ;
+    dds:hasContent "**외부 보증·인증 유지**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r6-c2> a dds:Component ;
+    dds:hasContent "공인 심사기관·독립 감사인의 연차·갱신 심사"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t36-r6-c3> a dds:Component ;
+    dds:hasContent "ISMS-P 인증서, ISO/IEC 27001/42001 인증서, SOC 2 Type II 보고서"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r1>,
+        <https://example.org/data/component/ia-t03-01/t43-r2>,
+        <https://example.org/data/component/ia-t03-01/t43-r3>,
+        <https://example.org/data/component/ia-t03-01/t43-r4>,
+        <https://example.org/data/component/ia-t03-01/t43-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t43-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t43-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t43-r1-c3>,
+        <https://example.org/data/component/ia-t03-01/t43-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t43-r1-c1> a dds:Component ;
+    dds:hasContent "활동 영역"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r1-c2> a dds:Component ;
+    dds:hasContent "Product Manager (PM)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r1-c3> a dds:Component ;
+    dds:hasContent "Product Designer"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r1-c4> a dds:Component ;
+    dds:hasContent "Engineer (Backend · Infra · Security)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t43-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t43-r2-c3>,
+        <https://example.org/data/component/ia-t03-01/t43-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t43-r2-c1> a dds:Component ;
+    dds:hasContent "**법령·표준 범위 파악**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r2-c2> a dds:Component ;
+    dds:hasContent "서비스 지역·업종·데이터 범위 정의 및 법무/보안팀과 적용 기준 확정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r2-c3> a dds:Component ;
+    dds:hasContent "동의·고지·투명성 등 사용자 접점 규제 요구사항 파악"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r2-c4> a dds:Component ;
+    dds:hasContent "기술 표준(암호화·인증·로깅·망분리) 충족 방안 검토"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t43-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t43-r3-c3>,
+        <https://example.org/data/component/ia-t03-01/t43-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t43-r3-c1> a dds:Component ;
+    dds:hasContent "**PRD · UX 설계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r3-c2> a dds:Component ;
+    dds:hasContent "추적성 기반 보안·프라이버시·AI NFR을 PRD에 명문화, 우선순위 조정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r3-c3> a dds:Component ;
+    dds:hasContent "AI 표시 배지, 동의 분리 UX, 고위험 액션 확인 모달, 권한 설정 화면 설계"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r3-c4> a dds:Component ;
+    dds:hasContent "기술 스펙(아키텍처·API·IAM·데이터 스키마)에 통제 반영"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t43-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t43-r4-c3>,
+        <https://example.org/data/component/ia-t03-01/t43-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t43-r4-c1> a dds:Component ;
+    dds:hasContent "**구현 및 배포 게이트**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r4-c2> a dds:Component ;
+    dds:hasContent "릴리스 전 거버넌스 리뷰·예외 승인(Risk Acceptance) 일정 관리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r4-c3> a dds:Component ;
+    dds:hasContent "디자인 QA에서 필수 고지·오류 안내·안전장치 누락 여부 확인"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r4-c4> a dds:Component ;
+    dds:hasContent "Policy as Code, 접근통제, 감사 로깅 구현 및 보안 테스트 수행"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t43-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t43-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t43-r5-c3>,
+        <https://example.org/data/component/ia-t03-01/t43-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t43-r5-c1> a dds:Component ;
+    dds:hasContent "**증빙 및 감사 대응**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r5-c2> a dds:Component ;
+    dds:hasContent "기능 변경 이력·의사결정 근거·예외 승인 기록 관리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r5-c3> a dds:Component ;
+    dds:hasContent "사용자 동의 화면·고지 문구 버전별 스크린샷·카피 이력 관리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t43-r5-c4> a dds:Component ;
+    dds:hasContent "시스템 설정 증빙, 접속·감사 로그 추출, 취약점 조치 증빙 제공"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r1>,
+        <https://example.org/data/component/ia-t03-01/t8-r2>,
+        <https://example.org/data/component/ia-t03-01/t8-r3>,
+        <https://example.org/data/component/ia-t03-01/t8-r4>,
+        <https://example.org/data/component/ia-t03-01/t8-r5>,
+        <https://example.org/data/component/ia-t03-01/t8-r6> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t03-01/t8-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r1-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r1-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r1-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r1-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r1-c1> a dds:Component ;
+    dds:hasContent "계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r1-c2> a dds:Component ;
+    dds:hasContent "성격"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r1-c3> a dds:Component ;
+    dds:hasContent "강제력"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r1-c4> a dds:Component ;
+    dds:hasContent "대표 예시"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r1-c5> a dds:Component ;
+    dds:hasContent "제품 기획에서의 역할"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r2-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r2-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r2-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r2-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r2-c1> a dds:Component ;
+    dds:hasContent "**1. 법률·규제** (Law / Regulation)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r2-c2> a dds:Component ;
+    dds:hasContent "국가·지역 입법부 또는 규제기관이 제정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r2-c3> a dds:Component ;
+    dds:hasContent "**법적 의무** (위반 시 과징금·형사처벌·서비스 중지)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r2-c4> a dds:Component ;
+    dds:hasContent "개인정보 보호법(PIPA), 개인정보의 안전성 확보조치 기준, AI 기본법, 전자금융감독규정, GDPR, EU AI Act"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r2-c5> a dds:Component ;
+    dds:hasContent "제품이 반드시 충족해야 하는 최소 법적 경계선 정의"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r3-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r3-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r3-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r3-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r3-c1> a dds:Component ;
+    dds:hasContent "**2. 인증·보증 제도** (Certification / Assurance)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r3-c2> a dds:Component ;
+    dds:hasContent "제3자 심사기관·회계법인이 통제 이행을 검증"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r3-c3> a dds:Component ;
+    dds:hasContent "**법적 의무 또는 계약상 필수** (매출·업종·B2B 계약 조건에 따름)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r3-c4> a dds:Component ;
+    dds:hasContent "ISMS-P, ISO/IEC 27001 인증, SOC 2 Type I/II, PCI DSS"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r3-c5> a dds:Component ;
+    dds:hasContent "고객 신뢰 확보, 엔터프라이즈 입찰·계약 통과 기준"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r4-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r4-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r4-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r4-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r4-c1> a dds:Component ;
+    dds:hasContent "**3. 국제 표준** (International Standard)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r4-c2> a dds:Component ;
+    dds:hasContent "ISO/IEC 등 국제 표준화 기구가 합의한 관리체계·통제 규격"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r4-c3> a dds:Component ;
+    dds:hasContent "**자발적 채택** (인증 취득 또는 계약 요구 시 사실상 의무)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r4-c4> a dds:Component ;
+    dds:hasContent "ISO/IEC 27001, 27002, 27701, 42001, 23894"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r4-c5> a dds:Component ;
+    dds:hasContent "조직 공통 용어와 관리체계(ISMS/PIMS/AIMS) 골격 제공"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r5-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r5-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r5-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r5-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r5-c1> a dds:Component ;
+    dds:hasContent "**4. 권고 프레임워크·가이드** (Voluntary Framework)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r5-c2> a dds:Component ;
+    dds:hasContent "정부 연구기관·보안 커뮤니티가 제시하는 실무 모범사례"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r5-c3> a dds:Component ;
+    dds:hasContent "**권고** (규제기관이 참고 기준이나 심사 가이드로 인용)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r5-c4> a dds:Component ;
+    dds:hasContent "NIST CSF 2.0, NIST AI RMF, NIST SP 800-207, OWASP ASVS, OWASP LLM/Agentic AI Top 10"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r5-c5> a dds:Component ;
+    dds:hasContent "위험 식별, 아키텍처 설계, 위협 모델링의 구체 기준"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t03-01/t8-r6-c1>,
+        <https://example.org/data/component/ia-t03-01/t8-r6-c2>,
+        <https://example.org/data/component/ia-t03-01/t8-r6-c3>,
+        <https://example.org/data/component/ia-t03-01/t8-r6-c4>,
+        <https://example.org/data/component/ia-t03-01/t8-r6-c5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t03-01/t8-r6-c1> a dds:Component ;
+    dds:hasContent "**5. 사내 정책·PRD 요구사항** (Internal Policy & NFR)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r6-c2> a dds:Component ;
+    dds:hasContent "조직이 위 1~4를 자사 제품 맥락으로 번역한 내부 규범"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r6-c3> a dds:Component ;
+    dds:hasContent "**사내 필수** (배포 게이트·릴리스 승인 조건)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r6-c4> a dds:Component ;
+    dds:hasContent "접근통제 정책, 데이터 보관 정책, AI Agent 권한 PRD, UX 동의 흐름"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t03-01/t8-r6-c5> a dds:Component ;
+    dds:hasContent "PM·Designer·Engineer가 실제로 구현·검증하는 작업 기준"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+

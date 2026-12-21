@@ -2,8 +2,8 @@
   "repository": "infra-architecture-study-note",
   "design_system": "PlanningSystem",
   "lang": "ko",
-  "total": 51,
-  "pass": 51,
+  "total": 64,
+  "pass": 64,
   "fail": 0,
   "documents": [
     {
@@ -227,6 +227,97 @@
       "source": "notes/01-concepts/02-system_architecture/12-경영과학과_자원_최적화.md",
       "ttl": "docs/dds/T02-12-경영과학과_자원_최적화.ttl",
       "doc_id": "ia-t02-12",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/README.md",
+      "ttl": "docs/dds/T03_README.ttl",
+      "doc_id": "ia-t03-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/01-보안과_거버넌스_기초.md",
+      "ttl": "docs/dds/T03-01-보안과_거버넌스_기초.ttl",
+      "doc_id": "ia-t03-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/02-위험_관리.md",
+      "ttl": "docs/dds/T03-02-위험_관리.ttl",
+      "doc_id": "ia-t03-02",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/03-식별과_접근_관리.md",
+      "ttl": "docs/dds/T03-03-식별과_접근_관리.ttl",
+      "doc_id": "ia-t03-03",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/04-네트워크_보안_거버넌스.md",
+      "ttl": "docs/dds/T03-04-네트워크_보안_거버넌스.ttl",
+      "doc_id": "ia-t03-04",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/05-데이터_분류와_보호.md",
+      "ttl": "docs/dds/T03-05-데이터_분류와_보호.ttl",
+      "doc_id": "ia-t03-05",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/06-Privacy_by_Design.md",
+      "ttl": "docs/dds/T03-06-Privacy_by_Design.ttl",
+      "doc_id": "ia-t03-06",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/07-애플리케이션과_API_보안.md",
+      "ttl": "docs/dds/T03-07-애플리케이션과_API_보안.ttl",
+      "doc_id": "ia-t03-07",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/08-클라우드와_테넌트_보안.md",
+      "ttl": "docs/dds/T03-08-클라우드와_테넌트_보안.ttl",
+      "doc_id": "ia-t03-08",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/09-AI와_Agent_보안_거버넌스.md",
+      "ttl": "docs/dds/T03-09-AI와_Agent_보안_거버넌스.ttl",
+      "doc_id": "ia-t03-09",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/10-감사와_책임성.md",
+      "ttl": "docs/dds/T03-10-감사와_책임성.ttl",
+      "doc_id": "ia-t03-10",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/11-제3자와_공급망_위험.md",
+      "ttl": "docs/dds/T03-11-제3자와_공급망_위험.ttl",
+      "doc_id": "ia-t03-11",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/03-security_governance/12-사고_대응과_업무_연속성.md",
+      "ttl": "docs/dds/T03-12-사고_대응과_업무_연속성.ttl",
+      "doc_id": "ia-t03-12",
       "status": "PASS",
       "returncode": 0
     },

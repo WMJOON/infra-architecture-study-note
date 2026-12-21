@@ -1,6 +1,6 @@
 # 인프라 · 네트워크 · 시스템 아키텍처 학습 노트 (`infra-architecture-study-note`)
 
-> **버전:** `v0.6.0` · **구성:** 개념 노트 2트랙 26편 완료 · 실전 의사결정 예제 4트랙 16종 전체 완료(핵심 Track A·B / 심화 Track C·D · 형상 TTL/SHACL/SPARQL + 외부 CSV/YAML · Python/SciPy + pytest) · 꼬리 질문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes) · [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)
+> **버전:** `v0.7.0` · **구성:** 개념 노트 3트랙 38편 완료(네트워크·보안 14 + 시스템 아키텍처 12 + 보안·개인정보·AI 거버넌스 12) · 실전 의사결정 예제 4트랙 16종 전체 완료(핵심 Track A·B / 심화 Track C·D) · 꼬리 질문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes) · [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)
 
 이 저장소는 **네트워크, 보안, 시스템 아키텍처를 온톨로지(OWL/RDF · SHACL · SPARQL)로 모델링하여 트래픽과 사용량에 따른 운영 비용을 산출하고, 성능·보안·수익성 트레이드오프를 정량적으로 검증하기 위해** 만들어졌습니다.
 
@@ -53,12 +53,13 @@ flowchart LR
 ```text
 infra-architecture-study-note/
 ├── docs/
-│   ├── 01-학습_로드맵.md               # 26편 전체 커리큘럼 로드맵
-│   └── dds/                            # DDS Turtle ABox + SHACL 검증 결과 (51/51 PASS)
+│   ├── 01-학습_로드맵.md               # 38편 개념 + 16종 예제 전체 커리큘럼 로드맵
+│   └── dds/                            # DDS Turtle ABox + SHACL 검증 결과 (64/64 PASS)
 └── notes/
     ├── 01-concepts/
     │   ├── 01-network_security/        # Track 1. 네트워크 · 보안 아키텍처 (14편 완료)
-    │   └── 02-system_architecture/     # Track 2. 시스템 아키텍처 · 분산 설계 (12편 완료)
+    │   ├── 02-system_architecture/     # Track 2. 시스템 아키텍처 · 분산 설계 (12편 완료)
+    │   └── 03-security_governance/     # Track 3. 보안 · 개인정보 · AI 거버넌스 (12편 완료)
     ├── 02-examples/                    # 온톨로지 + 정량 의사결정 실행 예제 (4트랙 16종 전체 완료)
     └── 04-questions/                   # 꼬리 질문 · 실무 보안/아키텍처 점검 Q&A
 ```
@@ -69,15 +70,17 @@ infra-architecture-study-note/
 
 | 영역 | 바로가기 | 요약 |
 |---|---|---|
-| **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1(네트워크·보안 14편) + Track 2(시스템 아키텍처·분산 설계 12편) 전체 26편 |
+| **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1(네트워크·보안 14편) + Track 2(시스템 아키텍처 12편) + Track 3(보안·개인정보·AI 거버넌스 12편) 전체 38편 |
+| **거버넌스 이론** | [notes/01-concepts/03-security_governance/README.md](notes/01-concepts/03-security_governance/README.md) | AI PM · Product Designer용 12개 통제 영역(ISO 27001/42001 · NIST · OWASP · PIPA · GDPR · ISMS-P 추적성) |
 | **실전 예제** | [notes/02-examples/README.md](notes/02-examples/README.md) | 형상 온톨로지(TTL·SHACL·SPARQL) × 외부 데이터/정량 분석(SciPy·MILP·Monte Carlo) 실행 예제 16종 전체 |
 | **꼬리 질문** | [notes/04-questions/README.md](notes/04-questions/README.md) | 베스천 우회 경로 등 실무 의문점 Q&A |
-| **학습 로드맵** | [docs/01-학습_로드맵.md](docs/01-학습_로드맵.md) | 26편 전체 학습 순서와 핵심 질문 |
-| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`51/51 PASS`) |
+| **학습 로드맵** | [docs/01-학습_로드맵.md](docs/01-학습_로드맵.md) | 38편 개념 + 16종 실전 예제 전체 학습 순서와 핵심 질문 |
+| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`64/64 PASS`) |
 
 ---
 
 > **릴리스 이력:**
+> - `v0.7.0` (2026-12-21) — **Track 3 보안 · 개인정보 · AI 거버넌스 12편 신설**: AI PM · Product Designer 관점의 12개 통제 영역(`01-보안과_거버넌스_기초` ~ `12-사고_대응과_업무_연속성`, 10개 공통 섹션 · 법률/표준/인증/프레임워크 구분 · Track A 거버넌스 예제 `01~04` 연계) 완간, 전 문서 GFM·링크 검증 및 DDS/SHACL `64/64 PASS`.
 > - `v0.6.0` (2026-12-21) — **실전 예제 학습 순서 재구성(보안·거버넌스 우선)**: AI PM · Product Designer 관점에 맞춰 Track A(보안·거버넌스 `01~04`, 핵심) → Track B(인프라 비용·수익성 `05~08`, 핵심) → Track C(성능·자원 배분 `09~12`, 심화) → Track D(운영 안정성·품질 `13~16`, 심화)로 디렉터리·번호·상호 참조·DDS 재정렬(로직·온톨로지 변경 없음), `pytest` 54/54 · 링크 검증 · DDS/SHACL `51/51 PASS`.
 > - `v0.5.0` (2026-12-21) — **4트랙 16개 실전 의사결정 예제 전체 완간**: 잔여 7종(`04-finops_cost_attribution`, `07-cache_strategy_optimization`, `08-scaling_resource_allocation`, `12-multi_tenant_isolation`, `14-availability_reliability_cost`, `15-transaction_consistency`, `16-agent_workflow_optimization`) 신설, 전체 16종 `pytest` 54/54 PASS 및 전 문서 DDS/SHACL `51/51 PASS`.
 > - `v0.4.0` (2026-12-21) — 예제 `02·03·05·06` 형상(`topology/`)과 운영 데이터(`data/`) 분리 리팩토링 + `01↔03` 네트워크·추론 통합 BEP(NAT 경유 시 BEP `-20.4%` 단축) 연계 + 온톨로지 활용 비중 **높음** 예제 3종(`10-agent_delegation_iam`, `11-data_flow_privacy`, `13-dependency_blast_radius`) 신설, 전체 `pytest` 및 전 문서 DDS/SHACL `44/44 PASS`.
