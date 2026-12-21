@@ -2,11 +2,40 @@
 
 > **버전:** `v0.3.0` · **구성:** 개념 노트 2트랙 26편 완료 · 실전 의사결정 예제 6종(16개 로드맵 · TTL/SHACL/SPARQL + Python/SciPy + pytest) · 꼬리 질문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes) · [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)
 
-“**온톨로지(의미적 제약)와 데이터 분석·경영과학(확률·최적화)이 실제로 동작하는 네트워크·보안·시스템 아키텍처(기술적 제약)를 이해하고 신뢰 경계(Trust Boundary)를 설계한다**”는 취지로 정리하는 학습 필기노트입니다.
+이 저장소는 **네트워크, 보안, 시스템 아키텍처를 온톨로지(OWL/RDF · SHACL · SPARQL)로 모델링하여 트래픽과 사용량에 따른 운영 비용을 산출하고, 성능·보안·수익성 트레이드오프를 정량적으로 검증하기 위해** 만들어졌습니다.
 
 ---
 
-## 1. 폴더 구조
+## 1. 핵심 설계: 온톨로지 모델링 × 정량 의사결정 파이프라인
+
+온톨로지가 **시스템 구조 · 가격 규칙 · 보안 제약**을 선언하면, SHACL로 데이터 정합성을 검증하고 SPARQL로 분석 대상을 추출해 Python · 통계 · 경영과학(LP · 대기행렬 · 몬테카를로)으로 최종 운영 비용과 의사결정 대안을 계산합니다.
+
+```mermaid
+flowchart LR
+    A["네트워크 · 보안 · 아키텍처<br>온톨로지 (OWL/RDF)"] --> B["SHACL 검증<br>(정합성 · 정책 제약)"]
+    B --> C["SPARQL 추출<br>(경로 · 사용량 · 단가)"]
+    C --> D["Python · SciPy · Monte Carlo<br>(운영비용 · 용량 · 라우팅 · 위험)"]
+    D --> E["PM 의사결정<br>(비용 · SLA · 보안 비교)"]
+```
+
+---
+
+## 2. 실행 가능한 대표 의사결정 예제 6종 (`notes/02-examples/`)
+
+모든 예제는 `tbox.ttl` · `abox.ttl` · `shapes.ttl` · `queries/*.rq` · `scripts/analyze.py` · `tests/test_example.py`를 포함하며 `pytest`로 재현 검증됩니다.
+
+| 예제 | 핵심 의사결정 | 주요 산출 결과 |
+|---|---|---|
+| [01. Network Traffic Cost](notes/02-examples/01-network_traffic_cost/README.md) | 네트워크 구성별 월간 트래픽 운영 비용 비교 | NAT GW Baseline `$4,132/월` → Private Endpoint `$1,914/월` (**-53.7%**) → Self-hosted `$1,607/월` (**-61.1%**) |
+| [02. AI Inference Unit Economics](notes/02-examples/02-ai_inference_unit_economics/README.md) | AI Agent 업무 유형별 건당 원가(ABC) 및 수익성 | Simple `$0.051` (+85.5%) · Order `$0.252` (+28.1%) · Complex `$1.110` (**-217% 적자**, 인간 에스컬레이션이 변동비 88%) |
+| [03. GPU vs External API](notes/02-examples/03-gpu_vs_external_api/README.md) | 자체 GPU 서버 vs 외부 API 손익분기점(BEP) | 가동률 60% 기준 BEP **5.36M req/월** (`10.7B tok/월`), 40%면 **8.96M req/월**로 상승 |
+| [05. Capacity Planning](notes/02-examples/05-capacity_planning/README.md) | 피크 트래픽 대응 GPU 수량 산정 ($M/M/c$ · 몬테카를로) | `c=8` P95 2.12s(FAIL) → **`c=12` 권장** (활용률 62.5%, P95 0.51s, `$26,400/월`) |
+| [06. Model Routing Optimization](notes/02-examples/06-model_routing_optimization/README.md) | 비용·성공률·지연 제약 기반 모델 티어 배분(LP) | All-Large `$15,000/월` → Optimal LP **`$3,087/월` (-79.4%)**, SLA +1%p Shadow Price `+$733/월` |
+| [09. Network Reachability](notes/02-examples/09-network_reachability/README.md) | 베스천 우회 및 비인가 접근 경로($R - P$) 탐지 | 시정 전 SHACL 위반 2건 · 2-hop 베스천 우회 탐지 → 시정 후 `R-P=0`, `O-P=0`, SHACL PASS |
+
+---
+
+## 3. 폴더 구조
 
 ```text
 infra-architecture-study-note/
@@ -23,7 +52,7 @@ infra-architecture-study-note/
 
 ---
 
-## 2. 빠른 바로가기
+## 4. 빠른 바로가기
 
 | 영역 | 바로가기 | 요약 |
 |---|---|---|
