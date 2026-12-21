@@ -1,0 +1,844 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t02-03 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t02-03/p1>,
+        <https://example.org/data/component/ia-t02-03/s11>,
+        <https://example.org/data/component/ia-t02-03/s17>,
+        <https://example.org/data/component/ia-t02-03/s2>,
+        <https://example.org/data/component/ia-t02-03/s23>,
+        <https://example.org/data/component/ia-t02-03/s31>,
+        <https://example.org/data/component/ia-t02-03/s37>,
+        <https://example.org/data/component/ia-t02-03/s5> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t02-03/code19> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    A["Linearizability<br/>(선형 일관성)"] --> B["Sequential<br/>(순차 일관성)"]
+    B --> C["Causal<br/>(인과 일관성)"]
+    C --> D["Read-Your-Writes<br/>(세션 일관성)"]
+    D --> E["Eventual<br/>(최종 일관성)"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-03/code9> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    P["네트워크 분할 발생 (Partition)"] --> Q{"동기화 불가 시 선택"}
+    Q -->|"오래된 데이터 반환 금지<br/>쓰기/읽기 차단 또는 에러"| CP["CP 선택 (일관성 우선)<br/>예: etcd, ZooKeeper, 결제 원장"]
+    Q -->|"최신성 포기하더라도<br/>로컬 상태로 응답 지속"| AP["AP 선택 (가용성 우선)<br/>예: DNS, Dynamo 계열, 장바구니"]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-03/l13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l13-i1>,
+        <https://example.org/data/component/ia-t02-03/l13-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-03/l13-i1> a dds:Component ;
+    dds:hasContent "**P (Partition):** 네트워크 분할이 발생하면 **A(가용성)** 와 **C(일관성)** 중 하나를 선택한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l13-i2> a dds:Component ;
+    dds:hasContent "**E (Else):** 분할이 없는 평상시에는 **L(지연 시간, Latency)** 과 **C(일관성, Consistency)** 중 하나를 선택한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l26-i1>,
+        <https://example.org/data/component/ia-t02-03/l26-i2>,
+        <https://example.org/data/component/ia-t02-03/l26-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-03/l26-i1> a dds:Component ;
+    dds:hasContent "$N$: 데이터를 복제해 저장하는 전체 노드 수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l26-i2> a dds:Component ;
+    dds:hasContent "$W$: 쓰기 성공으로 간주하기 위해 응답을 받아야 하는 최소 노드 수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l26-i3> a dds:Component ;
+    dds:hasContent "$R$: 읽기 시 데이터를 조회하는 최소 노드 수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l28-i1>,
+        <https://example.org/data/component/ia-t02-03/l28-i2>,
+        <https://example.org/data/component/ia-t02-03/l28-i3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-03/l28-i1> a dds:Component ;
+    dds:hasContent "$W = 2, R = 2$: 읽기와 쓰기 모두 균형 잡힌 정합성 유지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l28-i2> a dds:Component ;
+    dds:hasContent "$W = 3, R = 1$: 쓰기는 느리지만 읽기가 매우 빠름(읽기 집중형)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l28-i3> a dds:Component ;
+    dds:hasContent "$W = 1, R = 3$: 쓰기가 매우 빠르지만 읽기가 느림(쓰기 집중형)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l38-i1>,
+        <https://example.org/data/component/ia-t02-03/l38-i2>,
+        <https://example.org/data/component/ia-t02-03/l38-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-03/l38-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** CAP 정리는 네트워크 분할 시 CP와 AP 중 하나를 선택해야 함을, PACELC 정리는 평상시에도 지연 시간(L)과 일관성(C)이 트레이드오프 관계임을 규정한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l38-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 시스템 전체에 단일 일관성 수준을 씌우지 말고, 데이터 도메인별(원장·세션·검색·캐시)로 필요한 일관성 모델(Linearizable vs Read-Your-Writes vs Eventual)을 분리해 설계한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l38-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 모든 데이터에 강한 일관성을 적용하면 지연 시간과 비용이 폭증하고, 반대로 결제·재고·권한처럼 정본성이 필수인 영역에 최종 일관성을 적용하면 복구 비용이 막대한 데이터 오염이 발생한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l7-i1>,
+        <https://example.org/data/component/ia-t02-03/l7-i2>,
+        <https://example.org/data/component/ia-t02-03/l7-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-03/l7-i1> a dds:Component ;
+    dds:hasContent "**일관성 (Consistency, C):** 모든 노드가 같은 시점에 동일한 최신 데이터를 본다(정확히는 Linearizability)."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l7-i2> a dds:Component ;
+    dds:hasContent "**가용성 (Availability, A):** 장애가 나지 않은 노드로 들어온 모든 요청은 오류 없이 응답을 받는다(단, 최신 데이터임은 보장하지 않음)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/l7-i3> a dds:Component ;
+    dds:hasContent "**분할 내성 (Partition Tolerance, P):** 노드 간 네트워크가 단절(Partition)되어 메시지가 유실·지연되어도 시스템은 계속 동작한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-03/p1> a dds:Component ;
+    dds:hasContent """---
+title: 03. CAP 정리와 일관성 (CAP Theorem & Consistency)
+track: Track 2 (시스템 아키텍처 · 분산 설계)
+order: 3
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[02-분산 시스템](02-분산_시스템.md)"
+next: "[04-데이터베이스 아키텍처](04-데이터베이스_아키텍처.md)"
+estimated_time: 30분
+status: active
+updated: 2026-12-21
+tags: [학습자료, CAP정리, PACELC, 일관성모델, Linearizability, EventualConsistency, AI정합성]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p10> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p12> a dds:Component ;
+    dds:hasContent "CAP 정리는 **네트워크 분할이 발생한 장애 상황**만 다룬다. 하지만 서비스 운영 시간의 대부분은 네트워크가 정상인 평상시다. Daniel Abadi가 제안한 **PACELC 정리**는 이 빈틈을 메운다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p14> a dds:Component ;
+    dds:hasContent "평상시에도 강한 일관성을 유지하려면 리더가 팔로워들에게 데이터를 복제하고 응답을 기다려야 하므로 지연 시간(L)이 늘어난다. 반대로 즉시 응답(L)을 택하면 비동기 복제로 인해 일시적인 불일치(C 완화)를 감수해야 한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p18> a dds:Component ;
+    dds:hasContent "일관성은 \"강하다 / 약하다\"의 이분법이 아니라 여러 단계의 스펙트럼으로 나뉜다. 강한 일관성일수록 프로그래밍은 쉬워지지만 지연 시간과 비용이 커진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p21> a dds:Component ;
+    dds:hasContent "실무에서는 전체 시스템에 Linearizability를 강제하기보다, **Read-Your-Writes**나 **Monotonic Reads**(한 번 최신 값을 읽었으면 이후에 과거 값으로 되돌아가지 않음) 같은 **세션 수준 일관성**을 조합해 체감 품질과 성능을 함께 확보한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p22> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p24> a dds:Component ;
+    dds:hasContent "Dynamo 계열 같은 분산 저장소는 복제본 수 $N$, 쓰기 정족수 $W$, 읽기 정족수 $R$ 을 조절해 지연 시간과 일관성의 균형을 맞춘다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p25> a dds:Component ;
+    dds:hasContent """$$
+W + R > N
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p27> a dds:Component ;
+    dds:hasContent "$W + R > N$ 조건을 만족하면 쓰기 노드 집합과 읽기 노드 집합이 최소 1개 이상 겹치므로 최신 버전을 읽을 가능성이 높아진다. 예를 들어 $N = 3$ 일 때:"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p29> a dds:Component ;
+    dds:hasContent "단, 동시 쓰기 충돌이나 슬로피 정족수(Sloppy Quorum)가 개입하면 $W + R > N$ 만으로 완전한 Linearizability가 보장되지는 않으므로 버전 비교와 Read Repair가 함께 필요하다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 2. 시스템 아키텍처 · 분산 설계 (전체 15편) · **소요 시간:** 약 30분 · **이전:** [02-분산 시스템](02-분산_시스템.md) · **다음:** [04-데이터베이스 아키텍처](04-데이터베이스_아키텍처.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p30> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p32> a dds:Component ;
+    dds:hasContent "AI 및 AICC 서비스는 단일 DB로 동작하지 않는다. **업무 정본 DB, 벡터 DB(RAG), 캐시, 감사 로그**가 동시에 존재하며, 각 저장소의 데이터 성격에 따라 요구되는 일관성 수준이 완전히 다르다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p35> a dds:Component ;
+    dds:hasContent "예를 들어 상담 AI가 \"환불 가능 여부\"를 답할 때, **환불 규정 설명**은 벡터 DB(Eventual)에서 가져와도 큰 문제가 없지만, **실제 주문 상태와 환불 실행**은 반드시 업무 원장 DB(Strong)의 실시간 API를 조회해야 한다. 이 경계를 섞으면 벡터 DB의 지연 동기화 때문에 이미 취소된 주문을 다시 취소하려 하거나 잘못된 정책을 안내하는 사고로 이어진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p36> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p6> a dds:Component ;
+    dds:hasContent "Eric Brewer가 제시하고 Seth Gilbert와 Nancy Lynch가 증명한 **CAP 정리**는 분산 데이터 저장소가 아래 세 가지 속성을 동시에 모두 만족할 수 없다는 정리다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/p8> a dds:Component ;
+    dds:hasContent "실제 분산 네트워크에서는 스위치 장애, 라우팅 오류, GC 일시정지 등으로 네트워크 분할(P)이 반드시 발생한다. 따라서 실무에서 \"CA 시스템을 선택한다\"는 말은 분산 환경에서는 성립하지 않으며, **분할(P)이 발생했을 때 CP(일관성 우선)를 택할지 AP(가용성 우선)를 택할지** 결정하는 문제가 된다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-03/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l13>,
+        <https://example.org/data/component/ia-t02-03/p12>,
+        <https://example.org/data/component/ia-t02-03/p14>,
+        <https://example.org/data/component/ia-t02-03/p16>,
+        <https://example.org/data/component/ia-t02-03/s11-h>,
+        <https://example.org/data/component/ia-t02-03/t15> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s11-h> a dds:Component ;
+    dds:hasContent "3.2 PACELC 정리: 평상시의 트레이드오프"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/code19>,
+        <https://example.org/data/component/ia-t02-03/p18>,
+        <https://example.org/data/component/ia-t02-03/p21>,
+        <https://example.org/data/component/ia-t02-03/p22>,
+        <https://example.org/data/component/ia-t02-03/s17-h>,
+        <https://example.org/data/component/ia-t02-03/t20> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s17-h> a dds:Component ;
+    dds:hasContent "3.3 일관성 모델 (Consistency Models) 스펙트럼"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/p3>,
+        <https://example.org/data/component/ia-t02-03/p4>,
+        <https://example.org/data/component/ia-t02-03/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s2-h> a dds:Component ;
+    dds:hasContent "03. CAP 정리와 일관성 (CAP Theorem & Consistency)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l26>,
+        <https://example.org/data/component/ia-t02-03/l28>,
+        <https://example.org/data/component/ia-t02-03/p24>,
+        <https://example.org/data/component/ia-t02-03/p25>,
+        <https://example.org/data/component/ia-t02-03/p27>,
+        <https://example.org/data/component/ia-t02-03/p29>,
+        <https://example.org/data/component/ia-t02-03/p30>,
+        <https://example.org/data/component/ia-t02-03/s23-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s23-h> a dds:Component ;
+    dds:hasContent "3.4 정족수 기반 읽기·쓰기 (Quorum Read/Write)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/p32>,
+        <https://example.org/data/component/ia-t02-03/s31-h>,
+        <https://example.org/data/component/ia-t02-03/s34>,
+        <https://example.org/data/component/ia-t02-03/t33> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s31-h> a dds:Component ;
+    dds:hasContent "3.5 AI 서비스에서의 다중 저장소 정합성 설계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/p35>,
+        <https://example.org/data/component/ia-t02-03/p36>,
+        <https://example.org/data/component/ia-t02-03/s34-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s34-h> a dds:Component ;
+    dds:hasContent "핵심 설계 원칙: 정본(SoT)과 파생 인덱스 분리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/l38>,
+        <https://example.org/data/component/ia-t02-03/s37-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s37-h> a dds:Component ;
+    dds:hasContent "3.6 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/code9>,
+        <https://example.org/data/component/ia-t02-03/l7>,
+        <https://example.org/data/component/ia-t02-03/p10>,
+        <https://example.org/data/component/ia-t02-03/p6>,
+        <https://example.org/data/component/ia-t02-03/p8>,
+        <https://example.org/data/component/ia-t02-03/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-03/s5-h> a dds:Component ;
+    dds:hasContent "3.1 CAP 정리 (CAP Theorem)의 정확한 의미"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-03/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r1>,
+        <https://example.org/data/component/ia-t02-03/t15-r2>,
+        <https://example.org/data/component/ia-t02-03/t15-r3>,
+        <https://example.org/data/component/ia-t02-03/t15-r4>,
+        <https://example.org/data/component/ia-t02-03/t15-r5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-03/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r1-c1>,
+        <https://example.org/data/component/ia-t02-03/t15-r1-c2>,
+        <https://example.org/data/component/ia-t02-03/t15-r1-c3>,
+        <https://example.org/data/component/ia-t02-03/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t15-r1-c1> a dds:Component ;
+    dds:hasContent "분류"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r1-c2> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r1-c3> a dds:Component ;
+    dds:hasContent "대표 시스템"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r1-c4> a dds:Component ;
+    dds:hasContent "적합한 워크로드"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r2-c1>,
+        <https://example.org/data/component/ia-t02-03/t15-r2-c2>,
+        <https://example.org/data/component/ia-t02-03/t15-r2-c3>,
+        <https://example.org/data/component/ia-t02-03/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**PC / EC**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r2-c2> a dds:Component ;
+    dds:hasContent "분할 시 C, 평상시에도 C"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r2-c3> a dds:Component ;
+    dds:hasContent "`HBase`, `Spanner`, `VoltDB`, 동기 복제 RDB"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r2-c4> a dds:Component ;
+    dds:hasContent "금융 원장, 재고 차감, 설정 메타데이터"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r3-c1>,
+        <https://example.org/data/component/ia-t02-03/t15-r3-c2>,
+        <https://example.org/data/component/ia-t02-03/t15-r3-c3>,
+        <https://example.org/data/component/ia-t02-03/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**PA / EL**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r3-c2> a dds:Component ;
+    dds:hasContent "분할 시 A, 평상시에는 L"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r3-c3> a dds:Component ;
+    dds:hasContent "`Cassandra`, `DynamoDB`(기본), `Riak`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r3-c4> a dds:Component ;
+    dds:hasContent "로그 수집, 조회수, 소셜 피드, 세션 캐시"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r4-c1>,
+        <https://example.org/data/component/ia-t02-03/t15-r4-c2>,
+        <https://example.org/data/component/ia-t02-03/t15-r4-c3>,
+        <https://example.org/data/component/ia-t02-03/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**PA / EC**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r4-c2> a dds:Component ;
+    dds:hasContent "분할 시 A, 평상시에는 C"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r4-c3> a dds:Component ;
+    dds:hasContent "`MongoDB`(기본 설정)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r4-c4> a dds:Component ;
+    dds:hasContent "평상시 일관성 중시, 극단적 장애 시 가용성 확보"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t15-r5-c1>,
+        <https://example.org/data/component/ia-t02-03/t15-r5-c2>,
+        <https://example.org/data/component/ia-t02-03/t15-r5-c3>,
+        <https://example.org/data/component/ia-t02-03/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t15-r5-c1> a dds:Component ;
+    dds:hasContent "**PC / EL**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r5-c2> a dds:Component ;
+    dds:hasContent "분할 시 C, 평상시에는 L"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r5-c3> a dds:Component ;
+    dds:hasContent "`PNUTS` (Yahoo)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t15-r5-c4> a dds:Component ;
+    dds:hasContent "지역별 낮은 읽기 지연 + 분할 시 정합성 유지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r1>,
+        <https://example.org/data/component/ia-t02-03/t20-r2>,
+        <https://example.org/data/component/ia-t02-03/t20-r3>,
+        <https://example.org/data/component/ia-t02-03/t20-r4>,
+        <https://example.org/data/component/ia-t02-03/t20-r5>,
+        <https://example.org/data/component/ia-t02-03/t20-r6> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-03/t20-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r1-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r1-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r1-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r1-c1> a dds:Component ;
+    dds:hasContent "일관성 모델"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r1-c2> a dds:Component ;
+    dds:hasContent "보장 내용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r1-c3> a dds:Component ;
+    dds:hasContent "사용자 체감 예시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r1-c4> a dds:Component ;
+    dds:hasContent "비용 · 지연"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r2-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r2-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r2-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r2-c1> a dds:Component ;
+    dds:hasContent "**Linearizability (강한 일관성)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r2-c2> a dds:Component ;
+    dds:hasContent "쓰기가 완료된 **실제 시각** 이후의 모든 읽기가 그 값을 본다"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r2-c3> a dds:Component ;
+    dds:hasContent "결제 완료 직후 모든 기기에서 즉시 잔액 감소 확인"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r2-c4> a dds:Component ;
+    dds:hasContent "매우 높음 (동기 합의 필요)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r3-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r3-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r3-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r3-c1> a dds:Component ;
+    dds:hasContent "**Sequential Consistency**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r3-c2> a dds:Component ;
+    dds:hasContent "실시간 시점과는 무관하게 모든 노드가 **동일한 연산 순서**를 본다"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r3-c3> a dds:Component ;
+    dds:hasContent "게시판 댓글이 모든 사용자에게 같은 순서로 표시"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r3-c4> a dds:Component ;
+    dds:hasContent "높음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r4-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r4-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r4-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r4-c1> a dds:Component ;
+    dds:hasContent "**Causal Consistency**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r4-c2> a dds:Component ;
+    dds:hasContent "인과관계가 있는 연산(질문 → 답변)의 순서만 보장, 무관한 연산은 순서 무관"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r4-c3> a dds:Component ;
+    dds:hasContent "원글보다 답글이 먼저 보이는 모순 방지"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r4-c4> a dds:Component ;
+    dds:hasContent "중간"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r5-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r5-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r5-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r5-c1> a dds:Component ;
+    dds:hasContent "**Read-Your-Writes**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r5-c2> a dds:Component ;
+    dds:hasContent "내가 쓴 데이터는 최소한 **내 세션에서는** 즉시 읽힌다"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r5-c3> a dds:Component ;
+    dds:hasContent "프로필 수정 후 새로고침했을 때 내 변경사항이 바로 보임"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r5-c4> a dds:Component ;
+    dds:hasContent "낮음~중간"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t20-r6-c1>,
+        <https://example.org/data/component/ia-t02-03/t20-r6-c2>,
+        <https://example.org/data/component/ia-t02-03/t20-r6-c3>,
+        <https://example.org/data/component/ia-t02-03/t20-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t20-r6-c1> a dds:Component ;
+    dds:hasContent "**Eventual Consistency**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r6-c2> a dds:Component ;
+    dds:hasContent "추가 쓰기가 없으면 **언젠가는** 모든 복제본이 같은 값으로 수렴한다"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r6-c3> a dds:Component ;
+    dds:hasContent "유튜브 조회수, 상품 리뷰 수, 검색 색인 반영"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t20-r6-c4> a dds:Component ;
+    dds:hasContent "매우 낮음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r1>,
+        <https://example.org/data/component/ia-t02-03/t33-r2>,
+        <https://example.org/data/component/ia-t02-03/t33-r3>,
+        <https://example.org/data/component/ia-t02-03/t33-r4>,
+        <https://example.org/data/component/ia-t02-03/t33-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-03/t33-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r1-c1>,
+        <https://example.org/data/component/ia-t02-03/t33-r1-c2>,
+        <https://example.org/data/component/ia-t02-03/t33-r1-c3>,
+        <https://example.org/data/component/ia-t02-03/t33-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t33-r1-c1> a dds:Component ;
+    dds:hasContent "저장소 계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r1-c2> a dds:Component ;
+    dds:hasContent "저장 데이터"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r1-c3> a dds:Component ;
+    dds:hasContent "요구 일관성 (PACELC)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r1-c4> a dds:Component ;
+    dds:hasContent "불일치 시 리스크 및 대응"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r2-c1>,
+        <https://example.org/data/component/ia-t02-03/t33-r2-c2>,
+        <https://example.org/data/component/ia-t02-03/t33-r2-c3>,
+        <https://example.org/data/component/ia-t02-03/t33-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t33-r2-c1> a dds:Component ;
+    dds:hasContent "**업무 원장 DB (RDB)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r2-c2> a dds:Component ;
+    dds:hasContent "주문, 결제, 환불, 권한 정책"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r2-c3> a dds:Component ;
+    dds:hasContent "**PC/EC (Linearizability)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r2-c4> a dds:Component ;
+    dds:hasContent "이중 환불·오안내 발생 → 트랜잭션 + 멱등성 키 필수"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r3-c1>,
+        <https://example.org/data/component/ia-t02-03/t33-r3-c2>,
+        <https://example.org/data/component/ia-t02-03/t33-r3-c3>,
+        <https://example.org/data/component/ia-t02-03/t33-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t33-r3-c1> a dds:Component ;
+    dds:hasContent "**대화 세션 저장소**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r3-c2> a dds:Component ;
+    dds:hasContent "현재 상담 턴, 슬롯 상태"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r3-c3> a dds:Component ;
+    dds:hasContent "**Read-Your-Writes**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r3-c4> a dds:Component ;
+    dds:hasContent "직전 발화를 Agent가 망각 → 세션 Sticky Routing 또는 Primary 읽기"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r4-c1>,
+        <https://example.org/data/component/ia-t02-03/t33-r4-c2>,
+        <https://example.org/data/component/ia-t02-03/t33-r4-c3>,
+        <https://example.org/data/component/ia-t02-03/t33-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t33-r4-c1> a dds:Component ;
+    dds:hasContent "**벡터 DB (RAG Index)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r4-c2> a dds:Component ;
+    dds:hasContent "사내 규정, FAQ, 상품 문서 임베딩"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r4-c3> a dds:Component ;
+    dds:hasContent "**PA/EL (Eventual)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r4-c4> a dds:Component ;
+    dds:hasContent "개정된 약관이 수 분 늦게 반영 → 문서 버전 메타데이터·증분 색인 파이프라인"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-03/t33-r5-c1>,
+        <https://example.org/data/component/ia-t02-03/t33-r5-c2>,
+        <https://example.org/data/component/ia-t02-03/t33-r5-c3>,
+        <https://example.org/data/component/ia-t02-03/t33-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-03/t33-r5-c1> a dds:Component ;
+    dds:hasContent "**시맨틱/응답 캐시**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r5-c2> a dds:Component ;
+    dds:hasContent "반복 질문의 LLM 응답"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r5-c3> a dds:Component ;
+    dds:hasContent "**Eventual + TTL**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-03/t33-r5-c4> a dds:Component ;
+    dds:hasContent "정책 변경 후 구버전 답변 노출 → 정책 개정 이벤트 시 캐시 무효화(Invalidation)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

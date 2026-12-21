@@ -76,7 +76,7 @@ doc:ia-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t3-r2-c2> a dds:Component ;
-    dds:hasContent "2개 트랙 · 15편 완료 (11편 작성 예정)"@ko ;
+    dds:hasContent "2개 트랙 · 26편 완료"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

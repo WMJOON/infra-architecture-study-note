@@ -2,7 +2,7 @@
 
 > **상위 목차:** [README.md](../../README.md) · [학습 로드맵](../../docs/01-학습_로드맵.md)
 >
-> **구성:** `Track 1` 네트워크 · 보안 아키텍처 **14편 완료** + `Track 2` 시스템 아키텍처 · 분산 설계 **1편 완료 / 12편 계획**
+> **구성:** `Track 1` 네트워크 · 보안 아키텍처 **14편 완료** + `Track 2` 시스템 아키텍처 · 분산 설계 **12편 완료** (총 **26편** 완료)
 
 ---
 
@@ -25,8 +25,19 @@
 | 13 | [13. IAM과 Zero Trust](01-network_security/13-IAM과_Zero_Trust.md) | RBAC·ABAC·ReBAC, OAuth/OIDC, NIST ZTA, Agent 위임·3단 제약 |
 | 14 | [14. Logging과 Observability](01-network_security/14-Logging과_Observability.md) | Log·Metric·Trace, 감사 추적, OpenTelemetry, Agent 실행 추적 |
 
-## Track 2. 시스템 아키텍처 · 분산 설계 (`02-system_architecture/`, 1편 완료 / 12편 계획)
+## Track 2. 시스템 아키텍처 · 분산 설계 (`02-system_architecture/`, 12편)
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
 | 1 | [01. 시스템 아키텍처 설계](02-system_architecture/01-시스템_아키텍처_설계.md) | FR/NFR, 10대 품질 속성, C4 모델, AICC 추적성, 경영과학 모델 라우팅 |
+| 2 | [02. 분산 시스템](02-system_architecture/02-분산_시스템.md) | 부분 장애, 분산 컴퓨팅 8대 오류, 멱등성, 합의(Raft/Paxos), Agent 분산 상태 |
+| 3 | [03. CAP 정리와 일관성](02-system_architecture/03-CAP_정리와_일관성.md) | CAP·PACELC, CP vs AP, 일관성 모델, AI 서비스·벡터DB 정합성 |
+| 4 | [04. 데이터베이스 아키텍처](02-system_architecture/04-데이터베이스_아키텍처.md) | OLTP/OLAP, B-Tree/LSM-Tree, 복제·샤딩, Polyglot Persistence |
+| 5 | [05. 캐시 아키텍처](02-system_architecture/05-캐시_아키텍처.md) | Cache-Aside/Write-Through/Back, Stampede, Prompt·Semantic Cache |
+| 6 | [06. 메시지 큐](02-system_architecture/06-메시지_큐.md) | Queue vs Pub/Sub, 전달 보장, DLQ, Backpressure, LLM 비동기 파이프라인 |
+| 7 | [07. 이벤트 기반 아키텍처](02-system_architecture/07-이벤트_기반_아키텍처.md) | Event Sourcing·CQRS, Saga·Outbox 패턴, Agent 감사 이벤트 스트림 |
+| 8 | [08. 마이크로서비스](02-system_architecture/08-마이크로서비스.md) | 모놀리스 vs MSA, Bounded Context, 장애 전파, AI 서비스 분리 기준 |
+| 9 | [09. 컨테이너와 쿠버네티스](02-system_architecture/09-컨테이너와_쿠버네티스.md) | Pod·Deployment·Service·Ingress, GPU 스케줄링, HPA/KEDA, NetworkPolicy |
+| 10 | [10. 복원력 엔지니어링](02-system_architecture/10-복원력_엔지니어링.md) | Timeout·Retry·Circuit Breaker·Bulkhead·Fallback, Chaos Engineering |
+| 11 | [11. 용량 계획](02-system_architecture/11-용량_계획.md) | Little's Law, 피크·Headroom, GPU/KV Cache 사이징, 부하 테스트 |
+| 12 | [12. 경영과학과 자원 최적화](02-system_architecture/12-경영과학과_자원_최적화.md) | LP·MILP·M/M/c 대기행렬, AI 모델 라우팅 수리 최적화 |

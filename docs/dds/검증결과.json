@@ -2,8 +2,8 @@
   "repository": "infra-architecture-study-note",
   "design_system": "PlanningSystem",
   "lang": "ko",
-  "total": 23,
-  "pass": 23,
+  "total": 34,
+  "pass": 34,
   "fail": 0,
   "documents": [
     {
@@ -150,6 +150,83 @@
       "source": "notes/01-concepts/02-system_architecture/01-시스템_아키텍처_설계.md",
       "ttl": "docs/dds/T02-01-시스템_아키텍처_설계.ttl",
       "doc_id": "ia-t02-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/02-분산_시스템.md",
+      "ttl": "docs/dds/T02-02-분산_시스템.ttl",
+      "doc_id": "ia-t02-02",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/03-CAP_정리와_일관성.md",
+      "ttl": "docs/dds/T02-03-CAP_정리와_일관성.ttl",
+      "doc_id": "ia-t02-03",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/04-데이터베이스_아키텍처.md",
+      "ttl": "docs/dds/T02-04-데이터베이스_아키텍처.ttl",
+      "doc_id": "ia-t02-04",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/05-캐시_아키텍처.md",
+      "ttl": "docs/dds/T02-05-캐시_아키텍처.ttl",
+      "doc_id": "ia-t02-05",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/06-메시지_큐.md",
+      "ttl": "docs/dds/T02-06-메시지_큐.ttl",
+      "doc_id": "ia-t02-06",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/07-이벤트_기반_아키텍처.md",
+      "ttl": "docs/dds/T02-07-이벤트_기반_아키텍처.ttl",
+      "doc_id": "ia-t02-07",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/08-마이크로서비스.md",
+      "ttl": "docs/dds/T02-08-마이크로서비스.ttl",
+      "doc_id": "ia-t02-08",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/09-컨테이너와_쿠버네티스.md",
+      "ttl": "docs/dds/T02-09-컨테이너와_쿠버네티스.ttl",
+      "doc_id": "ia-t02-09",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/10-복원력_엔지니어링.md",
+      "ttl": "docs/dds/T02-10-복원력_엔지니어링.ttl",
+      "doc_id": "ia-t02-10",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/11-용량_계획.md",
+      "ttl": "docs/dds/T02-11-용량_계획.ttl",
+      "doc_id": "ia-t02-11",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/12-경영과학과_자원_최적화.md",
+      "ttl": "docs/dds/T02-12-경영과학과_자원_최적화.ttl",
+      "doc_id": "ia-t02-12",
       "status": "PASS",
       "returncode": 0
     },

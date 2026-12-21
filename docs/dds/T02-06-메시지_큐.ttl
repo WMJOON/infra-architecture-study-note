@@ -1,0 +1,1026 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t02-06 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t02-06/p1>,
+        <https://example.org/data/component/ia-t02-06/s15>,
+        <https://example.org/data/component/ia-t02-06/s2>,
+        <https://example.org/data/component/ia-t02-06/s22>,
+        <https://example.org/data/component/ia-t02-06/s27>,
+        <https://example.org/data/component/ia-t02-06/s36>,
+        <https://example.org/data/component/ia-t02-06/s41>,
+        <https://example.org/data/component/ia-t02-06/s5>,
+        <https://example.org/data/component/ia-t02-06/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t02-06/code11> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    subgraph P2P["Point-to-Point Queue (RabbitMQ / SQS)"]
+        P1["Producer"] --> Q1["Queue"]
+        Q1 -->|"메시지 1개 -> 소비자 1명"| C1["Worker A"]
+        Q1 -->|"메시지 1개 -> 소비자 1명"| C2["Worker B"]
+    end
+
+    subgraph PUBSUB["Pub/Sub Log (Apache Kafka)"]
+        P2["Producer"] --> T1["Topic (Partition 0..N)"]
+        T1 -->|"Group A (독립 오프셋)"| CG1["Analytics Consumer"]
+        T1 -->|"Group B (독립 오프셋)"| CG2["Billing Consumer"]
+    end"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-06/code24> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    Q["Main Queue"] --> C["Consumer"]
+    C -->|"성공"| OK["ACK / 완료"]
+    C -->|"일시 오류 (Timeout / 503)"| R["Retry Queue (Exponential Backoff)"]
+    R -->|"재시도 횟수 미만"| Q
+    C -->|"재시도 초과 / 영구 오류 (400)"| DLQ["Dead Letter Queue (DLQ)"]
+    DLQ --> AL["모니터링 알람"]
+    DLQ --> RP["원인 분석 후 수정·재주입 (Redrive)"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-06/code38> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    U["상담 시스템 / 사용자"] -->|"1. 녹취/문서 업로드"| GW["API Gateway (202 Accepted + job_id)"]
+    GW --> S3["Object Storage (원본 파일)"]
+    GW --> Q1["Queue: stt-jobs"]
+    Q1 --> W1["STT GPU Worker"]
+    W1 --> Q2["Queue: llm-summary-jobs"]
+    Q2 --> W2["LLM Inference Worker (vLLM)"]
+    W2 --> DB["Result DB (상태: COMPLETED)"]
+    W2 --> Q3["Queue: eval-audit-jobs"]
+    Q3 --> W3["품질 평가 / 감사 Worker"]
+    W1 -.->|"실패 초과"| DLQ["DLQ"]
+    W2 -.->|"실패 초과"| DLQ"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-06/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l20-i1>,
+        <https://example.org/data/component/ia-t02-06/l20-i2>,
+        <https://example.org/data/component/ia-t02-06/l20-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ia-t02-06/l20-i1> a dds:Component ;
+    dds:hasContent "**고유 멱등키(Idempotency Key / `message_id`) 발급:** 생산자가 업무 이벤트마다 UUID 등 고유 키를 부여한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l20-i2> a dds:Component ;
+    dds:hasContent "**원자적 중복 검증:** 소비자는 비즈니스 테이블 갱신과 `processed_messages(message_id UNIQUE)` 삽입을 **동일 DB 트랜잭션**으로 묶는다. 이미 존재하는 키라면 `UNIQUE` 제약 위반을 감지해 부작용 없이 무시하고 `ACK` 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l20-i3> a dds:Component ;
+    dds:hasContent "**상태 전이 가드(State Guard):** `UPDATE jobs SET status = 'DONE' WHERE id = ? AND status = 'RUNNING'`처럼 조건부 갱신을 사용해 이미 완료된 작업의 재실행을 차단한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l25-i1>,
+        <https://example.org/data/component/ia-t02-06/l25-i2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-06/l25-i1> a dds:Component ;
+    dds:hasContent "**일시적 오류(Transient Error) vs 영구적 오류(Permanent Error) 구분:** 네트워크 타임아웃이나 모델 서버 `429/503`은 지수 백오프(Exponential Backoff + Jitter)로 재시도하고, 스키마 파싱 실패나 `400 Bad Request`는 즉시 DLQ로 보낸다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l25-i2> a dds:Component ;
+    dds:hasContent "**DLQ 운영 규율:** DLQ는 \"버리는 쓰레기통\"이 아니다. 메시지 적재 시 즉시 알람이 울려야 하며, 원본 페이로드와 함께 **실패 사유(에러 코드·스택 트레이스), 실패 시각, 재시도 횟수**를 헤더에 남겨 수정 후 재주입(Redrive)할 수 있어야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l31-i1>,
+        <https://example.org/data/component/ia-t02-06/l31-i2>,
+        <https://example.org/data/component/ia-t02-06/l31-i3>,
+        <https://example.org/data/component/ia-t02-06/l31-i4>,
+        <https://example.org/data/component/ia-t02-06/l31-i5>,
+        <https://example.org/data/component/ia-t02-06/l31-i6> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-06/l31-i1> a dds:Component ;
+    dds:hasContent "$\\lambda$: 초당 메시지 유입률(Arrival Rate, msg/sec)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31-i2> a dds:Component ;
+    dds:hasContent "$\\mu$: 소비자 1대가 초당 처리할 수 있는 메시지 수(Service Rate, msg/sec)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31-i3> a dds:Component ;
+    dds:hasContent "$c$: 병렬 소비자 수(Consumer Concurrency)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31-i4> a dds:Component ;
+    dds:hasContent "$\\rho$: 시스템 가동률(Utilization). $\\rho \\ge 1$ 이면 큐 길이가 발산한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31-i5> a dds:Component ;
+    dds:hasContent "$L$: 큐 및 시스템 내 평균 대기 메시지 수(Queue Length / Consumer Lag)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l31-i6> a dds:Component ;
+    dds:hasContent "$W$: 메시지가 큐에 들어온 시점부터 처리 완료까지의 평균 체류 시간(Latency, sec)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l39-i1>,
+        <https://example.org/data/component/ia-t02-06/l39-i2>,
+        <https://example.org/data/component/ia-t02-06/l39-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-06/l39-i1> a dds:Component ;
+    dds:hasContent "**Claim Check 패턴:** 오디오 파일이나 대용량 PDF 자체를 메시지 큐에 넣지 않는다. 원본은 Object Storage(S3)에 저장하고 큐에는 **객체 URI와 메타데이터만 전달**해 브로커 메모리와 네트워크 병목을 방지한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l39-i2> a dds:Component ;
+    dds:hasContent "**우선순위 큐 분리:** 실시간 상담 직후 필요한 요약(`high-priority-queue`)과 야간 전수 품질 평가(`batch-low-priority-queue`)를 별도 큐로 분리해 대량 배치가 실시간 SLA를 침범하지 않게 막는다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l39-i3> a dds:Component ;
+    dds:hasContent "**비용·GPU 가동률 최적화:** 큐에 쌓인 요청을 마이크로배치(Micro-batch)로 묶어 GPU 추론 서버에 전달하면 단건 동기 호출 대비 처리량(Throughput)과 GPU 활용률을 크게 높일 수 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l42> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l42-i1>,
+        <https://example.org/data/component/ia-t02-06/l42-i2>,
+        <https://example.org/data/component/ia-t02-06/l42-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-06/l42-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 메시지 큐는 생산자와 소비자 사이에 버퍼를 두어 시간·공간 결합을 끊고, 트래픽 완충(Peak Shaving)·장애 격리·비동기 작업 분배를 가능하게 하는 미들웨어다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l42-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 작업 분배(RabbitMQ/SQS)인지 이벤트 재생(Kafka)인지 모델 적합성을 먼저 가르고, At-least-once 전제 하에 멱등키 설계·DLQ 격리·배압 지표($\\rho \\lt 1$, Consumer Lag)가 갖춰져 있는지 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/l42-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 대용량 바이너리를 큐에 직접 실어 브로커를 마비시키거나, 멱등성 없이 재시도를 켜 중복 결제·중복 LLM 과금을 유발하거나, DLQ 알람 없이 방치해 데이터 유실을 늦게 발견하는 실수가 대표적이다. 또한 즉시 응답이 필수인 단순 CRUD에 큐를 도입하면 지연과 운영 복잡도만 증가한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-06/p1> a dds:Component ;
+    dds:hasContent """---
+title: 06. 메시지 큐 (Message Queue)
+track: Track 2 (시스템 아키텍처 · 분산 설계)
+order: 6
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[05-캐시 아키텍처](05-캐시_아키텍처.md)"
+next: "[07-이벤트 기반 아키텍처](07-이벤트_기반_아키텍처.md)"
+estimated_time: 30분
+status: active
+updated: 2026-12-21
+tags: [학습자료, 시스템아키텍처, 메시지큐, 비동기처리, Kafka, RabbitMQ, SQS, 전달보장, DLQ, Backpressure, AI추론]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p10> a dds:Component ;
+    dds:hasContent "메시징 시스템은 메시지가 소비되는 방식에 따라 크게 **Point-to-Point Queue(작업 큐)** 와 **Publish/Subscribe(이벤트 로그·스트림)** 모델로 나뉜다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p13> a dds:Component ;
+    dds:hasContent "Kafka에서 병렬 처리량은 **토픽의 파티션 수**를 넘을 수 없다. 한 컨슈머 그룹(Consumer Group) 내에서 파티션 하나는 오직 하나의 컨슈머 인스턴스에만 할당되므로, 파티션이 4개라면 컨슈머를 8대로 늘려도 4대는 유휴 상태가 된다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p14> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p16> a dds:Component ;
+    dds:hasContent "분산 환경에서는 네트워크 패킷 유실과 프로세스 크래시를 완전히 막을 수 없다. 따라서 메시징 시스템은 세 가지 전달 보장 수준 중 하나를 선택한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p18> a dds:Component ;
+    dds:hasContent "네트워크가 끊긴 상황에서 브로커와 소비자가 완벽한 \"Exactly-once\"를 프로토콜만으로 보장하는 것은 FLP 불가능성과 비용 문제로 한계가 크다(Kafka의 EOS도 Kafka 내부 트랜잭션 경계 안에서만 성립한다). 따라서 실무의 표준 해법은 **At-least-once 전달 + 멱등한 소비자** 조합이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p21> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p23> a dds:Component ;
+    dds:hasContent "소비자가 메시지를 처리하다가 영구적 오류(잘못된 JSON 스키마, 존재하지 않는 고객 ID, 손상된 오디오 파일)를 만나면, 무한 재시도(Infinite Retry)에 빠져 큐 전체의 처리가 막히는 **Poison Pill(독약 메시지)** 현상이 발생한다. 이를 격리하기 위한 안전장치가 **DLQ(Dead Letter Queue)** 다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p28> a dds:Component ;
+    dds:hasContent "생산 속도가 소비 속도를 지속적으로 앞지르면 큐 길이가 무한정 증가하고, 브로커 디스크 고갈·메모리 초과·응답 SLA 붕괴로 이어진다. 이를 제어하는 메커니즘이 **배압(Backpressure)** 이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p29> a dds:Component ;
+    dds:hasContent "대기행렬 이론(Queueing Theory)의 기본 안정성 조건과 리틀의 법칙(Little's Law)으로 큐의 거동을 정량적으로 점검할 수 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 2. 시스템 아키텍처 · 분산 설계 (전체 15편) · **소요 시간:** 약 30분 · **이전:** [05-캐시 아키텍처](05-캐시_아키텍처.md) · **다음:** [07-이벤트 기반 아키텍처](07-이벤트_기반_아키텍처.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p30> a dds:Component ;
+    dds:hasContent """$$
+\\rho = \\frac{\\lambda}{c \\cdot \\mu} \\lt 1, \\qquad L = \\lambda \\cdot W
+$$"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p32> a dds:Component ;
+    dds:hasContent "예를 들어 AI 문서 요약 파이프라인에 초당 $\\lambda = 20$ 건이 유입되고, 워커 1대의 처리 속도가 $\\mu = 2$ 건/초라면 최소 $c = 11$ 대 이상이어야 안정적이며($\\rho = 20 / 22 \\approx 0.91$), 목표 평균 대기 시간 $W$ 를 5초 이내로 유지하려면 허용 가능한 평균 대기열 $L$ 은 $100$ 건 수준이다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p35> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p37> a dds:Component ;
+    dds:hasContent "LLM·음성·문서 처리 기반 AI 서비스는 건당 처리 시간이 수 초에서 수 분에 달하고 GPU 자원이 고가이므로, 동기 API 대신 메시지 큐 기반 비동기 파이프라인이 사실상 표준이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p40> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p6> a dds:Component ;
+    dds:hasContent "클라이언트가 요청을 보내고 응답이 돌아올 때까지 대기하는 **동기(Synchronous) 통신**은 구현이 직관적이지만, 트래픽이 급증하거나 처리 시간이 긴 작업이 섞이면 시스템 전체가 함께 느려지거나 멈춘다. **메시지 큐(Message Queue)** 는 생산자(Producer)와 소비자(Consumer) 사이에 버퍼를 두어 **시간적·공간적 결합을 끊는(Decoupling)** 핵심 미들웨어다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-06/s15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/p16>,
+        <https://example.org/data/component/ia-t02-06/p18>,
+        <https://example.org/data/component/ia-t02-06/s15-h>,
+        <https://example.org/data/component/ia-t02-06/s19>,
+        <https://example.org/data/component/ia-t02-06/t17> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s15-h> a dds:Component ;
+    dds:hasContent "6.3 전달 보장과 멱등한 소비자 (Delivery Semantics & Idempotency)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l20>,
+        <https://example.org/data/component/ia-t02-06/p21>,
+        <https://example.org/data/component/ia-t02-06/s19-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s19-h> a dds:Component ;
+    dds:hasContent "멱등한 소비자 구현 패턴"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/p3>,
+        <https://example.org/data/component/ia-t02-06/p4>,
+        <https://example.org/data/component/ia-t02-06/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s2-h> a dds:Component ;
+    dds:hasContent "06. 메시지 큐 (Message Queue)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/code24>,
+        <https://example.org/data/component/ia-t02-06/l25>,
+        <https://example.org/data/component/ia-t02-06/p23>,
+        <https://example.org/data/component/ia-t02-06/p26>,
+        <https://example.org/data/component/ia-t02-06/s22-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s22-h> a dds:Component ;
+    dds:hasContent "6.4 DLQ (Dead Letter Queue)와 독약 메시지 처리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l31>,
+        <https://example.org/data/component/ia-t02-06/p28>,
+        <https://example.org/data/component/ia-t02-06/p29>,
+        <https://example.org/data/component/ia-t02-06/p30>,
+        <https://example.org/data/component/ia-t02-06/p32>,
+        <https://example.org/data/component/ia-t02-06/s27-h>,
+        <https://example.org/data/component/ia-t02-06/s33> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s27-h> a dds:Component ;
+    dds:hasContent "6.5 배압(Backpressure)과 큐 안정성 수식"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/p35>,
+        <https://example.org/data/component/ia-t02-06/s33-h>,
+        <https://example.org/data/component/ia-t02-06/t34> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s33-h> a dds:Component ;
+    dds:hasContent "실무 배압 제어 수단"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/code38>,
+        <https://example.org/data/component/ia-t02-06/l39>,
+        <https://example.org/data/component/ia-t02-06/p37>,
+        <https://example.org/data/component/ia-t02-06/p40>,
+        <https://example.org/data/component/ia-t02-06/s36-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s36-h> a dds:Component ;
+    dds:hasContent "6.6 AI 비동기 추론 및 배치 파이프라인 사례"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/l42>,
+        <https://example.org/data/component/ia-t02-06/s41-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s41-h> a dds:Component ;
+    dds:hasContent "6.7 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/p6>,
+        <https://example.org/data/component/ia-t02-06/p8>,
+        <https://example.org/data/component/ia-t02-06/s5-h>,
+        <https://example.org/data/component/ia-t02-06/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s5-h> a dds:Component ;
+    dds:hasContent "6.1 동기 통신의 한계와 비동기 메시지 큐의 역할"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/code11>,
+        <https://example.org/data/component/ia-t02-06/p10>,
+        <https://example.org/data/component/ia-t02-06/p13>,
+        <https://example.org/data/component/ia-t02-06/p14>,
+        <https://example.org/data/component/ia-t02-06/s9-h>,
+        <https://example.org/data/component/ia-t02-06/t12> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-06/s9-h> a dds:Component ;
+    dds:hasContent "6.2 Point-to-Point Queue vs Pub/Sub (RabbitMQ · SQS vs Kafka)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-06/t12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r1>,
+        <https://example.org/data/component/ia-t02-06/t12-r2>,
+        <https://example.org/data/component/ia-t02-06/t12-r3>,
+        <https://example.org/data/component/ia-t02-06/t12-r4>,
+        <https://example.org/data/component/ia-t02-06/t12-r5>,
+        <https://example.org/data/component/ia-t02-06/t12-r6>,
+        <https://example.org/data/component/ia-t02-06/t12-r7> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-06/t12-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r1-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r1-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r1-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r1-c2> a dds:Component ;
+    dds:hasContent "RabbitMQ"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r1-c3> a dds:Component ;
+    dds:hasContent "Amazon SQS"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r1-c4> a dds:Component ;
+    dds:hasContent "Apache Kafka"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r2-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r2-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r2-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r2-c1> a dds:Component ;
+    dds:hasContent "**핵심 모델**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r2-c2> a dds:Component ;
+    dds:hasContent "AMQP 기반 Smart Broker / Dumb Consumer"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r2-c3> a dds:Component ;
+    dds:hasContent "관리형 Point-to-Point Queue (Standard / FIFO)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r2-c4> a dds:Component ;
+    dds:hasContent "분산 Commit Log 기반 Dumb Broker / Smart Consumer"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r3-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r3-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r3-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r3-c1> a dds:Component ;
+    dds:hasContent "**메시지 소비 후 상태**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r3-c2> a dds:Component ;
+    dds:hasContent "소비자 `ACK` 시 큐에서 삭제"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r3-c3> a dds:Component ;
+    dds:hasContent "`DeleteMessage` 호출 시 삭제"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r3-c4> a dds:Component ;
+    dds:hasContent "보존 기간(Retention) 동안 디스크에 유지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r4-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r4-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r4-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r4-c1> a dds:Component ;
+    dds:hasContent "**재처리(Replay)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r4-c2> a dds:Component ;
+    dds:hasContent "불가 (이미 삭제됨)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r4-c3> a dds:Component ;
+    dds:hasContent "불가"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r4-c4> a dds:Component ;
+    dds:hasContent "오프셋(Offset)을 되감아 동일 이벤트 재처리 가능"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r5-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r5-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r5-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r5-c1> a dds:Component ;
+    dds:hasContent "**순서 보장**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r5-c2> a dds:Component ;
+    dds:hasContent "단일 큐·단일 소비자에서 보장"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r5-c3> a dds:Component ;
+    dds:hasContent "FIFO 큐의 `MessageGroupId` 단위 보장"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r5-c4> a dds:Component ;
+    dds:hasContent "**파티션(Partition) 단위**로 엄격한 순서 보장"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r6-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r6-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r6-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r6-c1> a dds:Component ;
+    dds:hasContent "**라우팅 유연성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r6-c2> a dds:Component ;
+    dds:hasContent "Exchange(Direct/Topic/Fanout/Headers)로 정교함"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r6-c3> a dds:Component ;
+    dds:hasContent "단순 큐(팬아웃은 SNS 결합)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r6-c4> a dds:Component ;
+    dds:hasContent "토픽·파티션 키 기반 단순 라우팅"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t12-r7-c1>,
+        <https://example.org/data/component/ia-t02-06/t12-r7-c2>,
+        <https://example.org/data/component/ia-t02-06/t12-r7-c3>,
+        <https://example.org/data/component/ia-t02-06/t12-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t12-r7-c1> a dds:Component ;
+    dds:hasContent "**주 용도**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r7-c2> a dds:Component ;
+    dds:hasContent "복잡한 작업 분배, RPC, 우선순위 큐"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r7-c3> a dds:Component ;
+    dds:hasContent "서버리스·클라우드 작업 큐, 운영 부담 최소화"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t12-r7-c4> a dds:Component ;
+    dds:hasContent "대용량 이벤트 스트리밍, 감사 로그, CDC, 실시간 분석"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t17-r1>,
+        <https://example.org/data/component/ia-t02-06/t17-r2>,
+        <https://example.org/data/component/ia-t02-06/t17-r3>,
+        <https://example.org/data/component/ia-t02-06/t17-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-06/t17-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t17-r1-c1>,
+        <https://example.org/data/component/ia-t02-06/t17-r1-c2>,
+        <https://example.org/data/component/ia-t02-06/t17-r1-c3>,
+        <https://example.org/data/component/ia-t02-06/t17-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t17-r1-c1> a dds:Component ;
+    dds:hasContent "전달 보장"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r1-c2> a dds:Component ;
+    dds:hasContent "의미"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r1-c3> a dds:Component ;
+    dds:hasContent "발생 조건"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r1-c4> a dds:Component ;
+    dds:hasContent "실무 활용"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t17-r2-c1>,
+        <https://example.org/data/component/ia-t02-06/t17-r2-c2>,
+        <https://example.org/data/component/ia-t02-06/t17-r2-c3>,
+        <https://example.org/data/component/ia-t02-06/t17-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t17-r2-c1> a dds:Component ;
+    dds:hasContent "**At-most-once** (최대 한 번)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r2-c2> a dds:Component ;
+    dds:hasContent "유실 가능, 중복 없음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r2-c3> a dds:Component ;
+    dds:hasContent "소비자가 처리 전에 `ACK` / 오프셋 커밋"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r2-c4> a dds:Component ;
+    dds:hasContent "손실이 허용되는 메트릭 수집, 실시간 위치 핑"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t17-r3-c1>,
+        <https://example.org/data/component/ia-t02-06/t17-r3-c2>,
+        <https://example.org/data/component/ia-t02-06/t17-r3-c3>,
+        <https://example.org/data/component/ia-t02-06/t17-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t17-r3-c1> a dds:Component ;
+    dds:hasContent "**At-least-once** (최소 한 번)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r3-c2> a dds:Component ;
+    dds:hasContent "유실 없음, **중복 가능**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r3-c3> a dds:Component ;
+    dds:hasContent "처리 완료 후 `ACK` / 오프셋 커밋 (커밋 직전 장애 시 재전송)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r3-c4> a dds:Component ;
+    dds:hasContent "결제, 주문, AI 배치 작업 등 대부분 업무의 기본값"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t17-r4-c1>,
+        <https://example.org/data/component/ia-t02-06/t17-r4-c2>,
+        <https://example.org/data/component/ia-t02-06/t17-r4-c3>,
+        <https://example.org/data/component/ia-t02-06/t17-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t17-r4-c1> a dds:Component ;
+    dds:hasContent "**Effectively-once** (실질적 정확히 한 번)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r4-c2> a dds:Component ;
+    dds:hasContent "유실 없음, 결과적 중복 없음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r4-c3> a dds:Component ;
+    dds:hasContent "**At-least-once + 멱등한 소비자(Idempotent Consumer)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t17-r4-c4> a dds:Component ;
+    dds:hasContent "금융 정산, 포인트 적립, 외부 API 중복 호출 방지"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r1>,
+        <https://example.org/data/component/ia-t02-06/t34-r2>,
+        <https://example.org/data/component/ia-t02-06/t34-r3>,
+        <https://example.org/data/component/ia-t02-06/t34-r4>,
+        <https://example.org/data/component/ia-t02-06/t34-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-06/t34-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r1-c1>,
+        <https://example.org/data/component/ia-t02-06/t34-r1-c2>,
+        <https://example.org/data/component/ia-t02-06/t34-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t34-r1-c1> a dds:Component ;
+    dds:hasContent "계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r1-c2> a dds:Component ;
+    dds:hasContent "제어 기법"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r1-c3> a dds:Component ;
+    dds:hasContent "동작 방식"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r2-c1>,
+        <https://example.org/data/component/ia-t02-06/t34-r2-c2>,
+        <https://example.org/data/component/ia-t02-06/t34-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t34-r2-c1> a dds:Component ;
+    dds:hasContent "**소비자 측**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r2-c2> a dds:Component ;
+    dds:hasContent "**Prefetch / Poll 크기 제한**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r2-c3> a dds:Component ;
+    dds:hasContent "RabbitMQ `basic.qos(prefetch_count)`, Kafka `max.poll.records`로 한 번에 가져오는 양 제한"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r3-c1>,
+        <https://example.org/data/component/ia-t02-06/t34-r3-c2>,
+        <https://example.org/data/component/ia-t02-06/t34-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t34-r3-c1> a dds:Component ;
+    dds:hasContent "**브로커 측**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r3-c2> a dds:Component ;
+    dds:hasContent "**큐 상한·TTL·메모리 워터마크**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r3-c3> a dds:Component ;
+    dds:hasContent "최대 길이(`max-length`) 도달 시 `reject-publish` 또는 오래된 메시지 폐기"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r4-c1>,
+        <https://example.org/data/component/ia-t02-06/t34-r4-c2>,
+        <https://example.org/data/component/ia-t02-06/t34-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t34-r4-c1> a dds:Component ;
+    dds:hasContent "**생산자 측**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r4-c2> a dds:Component ;
+    dds:hasContent "**Rate Limiting · Load Shedding**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r4-c3> a dds:Component ;
+    dds:hasContent "큐 Lag가 임계치를 넘으면 API Gateway에서 `429 Too Many Requests` 반환 또는 저우선순위 작업 지연"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t34-r5-c1>,
+        <https://example.org/data/component/ia-t02-06/t34-r5-c2>,
+        <https://example.org/data/component/ia-t02-06/t34-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t34-r5-c1> a dds:Component ;
+    dds:hasContent "**인프라 측**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r5-c2> a dds:Component ;
+    dds:hasContent "**큐 깊이 기반 오토스케일링**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t34-r5-c3> a dds:Component ;
+    dds:hasContent "KEDA 등으로 Consumer Lag에 비례해 워커 Pod 자동 증설"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r1>,
+        <https://example.org/data/component/ia-t02-06/t7-r2>,
+        <https://example.org/data/component/ia-t02-06/t7-r3>,
+        <https://example.org/data/component/ia-t02-06/t7-r4>,
+        <https://example.org/data/component/ia-t02-06/t7-r5>,
+        <https://example.org/data/component/ia-t02-06/t7-r6> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-06/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r1-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r1-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r1-c1> a dds:Component ;
+    dds:hasContent "비교 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r1-c2> a dds:Component ;
+    dds:hasContent "동기 통신 (REST / gRPC)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r1-c3> a dds:Component ;
+    dds:hasContent "비동기 메시징 (Message Queue)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r2-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r2-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**호출자 대기**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r2-c2> a dds:Component ;
+    dds:hasContent "응답이 올 때까지 블로킹 대기"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r2-c3> a dds:Component ;
+    dds:hasContent "큐 적재 확인(`ACK`) 후 즉시 반환"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r3-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r3-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**트래픽 급증 대응**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r3-c2> a dds:Component ;
+    dds:hasContent "하류 서비스 용량 초과 시 즉시 실패"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r3-c3> a dds:Component ;
+    dds:hasContent "큐가 완충(**Peak Shaving / Load Leveling**)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r4-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r4-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**장애 격리**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r4-c2> a dds:Component ;
+    dds:hasContent "하류 서비스 장애가 상류로 직접 전파"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r4-c3> a dds:Component ;
+    dds:hasContent "소비자가 중단되어도 메시지가 큐에 보존"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r5-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r5-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**응답 일관성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r5-c2> a dds:Component ;
+    dds:hasContent "즉시 최종 결과 확인 가능"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r5-c3> a dds:Component ;
+    dds:hasContent "결과적 일관성(Eventual Consistency), 별도 조회·콜백 필요"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-06/t7-r6-c1>,
+        <https://example.org/data/component/ia-t02-06/t7-r6-c2>,
+        <https://example.org/data/component/ia-t02-06/t7-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-06/t7-r6-c1> a dds:Component ;
+    dds:hasContent "**적합한 업무**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r6-c2> a dds:Component ;
+    dds:hasContent "로그인, 실시간 잔고 확인, 즉시 응답 UI"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-06/t7-r6-c3> a dds:Component ;
+    dds:hasContent "음성 녹취 STT, 문서 임베딩, 이메일·알림 발송, 정산 배치"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

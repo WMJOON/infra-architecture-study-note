@@ -1,0 +1,899 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t02-08 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t02-08/p1>,
+        <https://example.org/data/component/ia-t02-08/s13>,
+        <https://example.org/data/component/ia-t02-08/s17>,
+        <https://example.org/data/component/ia-t02-08/s2>,
+        <https://example.org/data/component/ia-t02-08/s26>,
+        <https://example.org/data/component/ia-t02-08/s30>,
+        <https://example.org/data/component/ia-t02-08/s36>,
+        <https://example.org/data/component/ia-t02-08/s5>,
+        <https://example.org/data/component/ia-t02-08/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t02-08/code22> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    GW["API Gateway"] -->|"동기 호출"| ORD["Orchestrator"]
+    ORD -->|"동기 호출"| RET["Retriever"]
+    RET -->|"응답 지연 (Thread 고갈)"| VDB["Vector DB (장애)"]
+    ORD -.->|"타임아웃 미설정 시 스레드 점유"| GW"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-08/code32> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    U["Client / AICC"] --> GW["1. AI Gateway<br/>(인증 · Rate Limit · 모델 라우팅)"]
+    GW --> ORC["2. Agent Orchestrator<br/>(상태 관리 · 정책 · Tool 호출)"]
+    ORC --> RET["3. Retriever Service<br/>(Vector/BM25 검색 · Rerank)"]
+    ORC --> LLM["4. Model Serving<br/>(vLLM / TGI · GPU 전용)"]
+    ORC --> TOOL["5. Business Tool API<br/>(주문 · 배송 · CRM)"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-08/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l11-i1>,
+        <https://example.org/data/component/ia-t02-08/l11-i2>,
+        <https://example.org/data/component/ia-t02-08/l11-i3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-08/l11-i1> a dds:Component ;
+    dds:hasContent "**Bounded Context (경계 맥락):** 도메인 주도 설계(DDD)에서 동일한 용어라도 맥락에 따라 의미와 모델이 달라지는 경계다. 예를 들어 `고객(Customer)`은 인증 맥락에서는 계정·권한 정보지만, 상담(AICC) 맥락에서는 최근 문의 이력·등급 정보, 정산 맥락에서는 청구 주소·결제 수단 정보다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l11-i2> a dds:Component ;
+    dds:hasContent "**Database per Service:** 각 마이크로서비스는 자신의 데이터 저장소를 독점한다. 타 서비스가 DB 테이블을 직접 `JOIN`하는 순간 스키마 변경 시 동시 배포가 강제되어 독립성이 사라진다. 타 서비스 데이터는 오직 **공개 API 또는 이벤트**로만 접근한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l11-i3> a dds:Component ;
+    dds:hasContent "**콘웨이의 법칙(Conway's Law):** 시스템 구조는 조직의 커뮤니케이션 구조를 닮는다. 서비스 경계는 기술 계층(UI/Logic/DB)이 아니라 **비즈니스 기능과 전담 팀(Stream-aligned Team)** 경계에 맞추어야 배포 충돌이 줄어든다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l20-i1>,
+        <https://example.org/data/component/ia-t02-08/l20-i2>,
+        <https://example.org/data/component/ia-t02-08/l20-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-08/l20-i1> a dds:Component ;
+    dds:hasContent "$n$: 동기 호출 체인에 직렬로 연결된 서비스 수"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l20-i2> a dds:Component ;
+    dds:hasContent "$A_i$: $i$ 번째 서비스의 개별 가용성 ($0 \\le A_i \\le 1$)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l20-i3> a dds:Component ;
+    dds:hasContent "$A_{\\text{total}}$: 전체 요청 경로의 복합 가용성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l24-i1>,
+        <https://example.org/data/component/ia-t02-08/l24-i2>,
+        <https://example.org/data/component/ia-t02-08/l24-i3> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ia-t02-08/l24-i1> a dds:Component ;
+    dds:hasContent "**호출 깊이 최소화:** 동기 호출 체인은 가급적 2~3홉 이내로 유지하고, 부가 작업(로깅·알림·평가)은 비동기 이벤트로 뺀다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l24-i2> a dds:Component ;
+    dds:hasContent "**타임아웃·서킷 브레이커·벌크헤드 필수:** 모든 원격 호출에는 상한 타임아웃과 격리 풀을 둔다(상세 기법은 [10-복원력 엔지니어링](10-복원력_엔지니어링.md)에서 다룬다)."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l24-i3> a dds:Component ;
+    dds:hasContent "**순환 의존 금지:** `A -> B -> A` 형태의 동기 순환 호출은 데드락과 배포 교착을 유발하므로 반드시 제거한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l28-i1>,
+        <https://example.org/data/component/ia-t02-08/l28-i2>,
+        <https://example.org/data/component/ia-t02-08/l28-i3>,
+        <https://example.org/data/component/ia-t02-08/l28-i4>,
+        <https://example.org/data/component/ia-t02-08/l28-i5>,
+        <https://example.org/data/component/ia-t02-08/l28-i6>,
+        <https://example.org/data/component/ia-t02-08/l28-i7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-08/l28-i1> a dds:Component ;
+    dds:hasContent "**호환성 유지 변경 (Safe):** 응답에 선택적(Optional) 필드 추가, 새 엔드포인트 추가, 요청에 기본값이 있는 선택 파라미터 추가."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i2> a dds:Component ;
+    dds:hasContent "**호환성 파괴 변경 (Breaking):** 기존 필드 삭제·이름 변경·타입 변경, 필수 요청 파라미터 추가, 에러 코드 의미 변경."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i3> a dds:Component ;
+    dds:hasContent "**Expand-and-Contract 패턴:** 파괴적 변경이 필요할 때 한 번에 바꾸지 않고 3단계로 무중단 전환한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i4> a dds:Component ;
+    dds:hasContent "**Expand:** 신규 필드·신규 버전(`/v2/...`)을 기존과 공존시켜 배포한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i5> a dds:Component ;
+    dds:hasContent "**Migrate:** 모든 소비자를 신규 계약으로 순차 전환하고, 구 버전 트래픽이 0이 되는지 메트릭으로 확인한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i6> a dds:Component ;
+    dds:hasContent "**Contract:** 사용량이 완전히 사라진 뒤 구 필드·구 버전을 제거한다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l28-i7> a dds:Component ;
+    dds:hasContent "**계약 테스트(Consumer-Driven Contract Testing):** Pact 같은 도구로 소비자가 기대하는 요청/응답 스펙을 생산자 CI 파이프라인에서 자동 검증해 배포 전 호환성 깨짐을 차단한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l37-i1>,
+        <https://example.org/data/component/ia-t02-08/l37-i2>,
+        <https://example.org/data/component/ia-t02-08/l37-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-08/l37-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 마이크로서비스는 DDD Bounded Context와 Database per Service를 기준으로 시스템을 독립 배포·독립 확장 가능한 서비스로 분할하는 아키텍처다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l37-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** Modular Monolith로 충분한지 먼저 검토하고, 분리할 때는 변경 주기·팀 경계·자원 이질성(CPU/IO vs GPU)을 기준으로 삼으며, 동기 호출 체인 깊이($A_{\\text{total}} = \\prod A_i$)와 하위 호환 API 계약(Expand-and-Contract)을 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/l37-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 공유 DB와 긴 동기 체인이 남아 있는 \"분산 모놀리스\"는 모놀리스의 경직성과 분산 시스템의 장애 복잡도를 모두 떠안는 최악의 결과다. 관측성(분산 트레이싱)·자동 배포·타임아웃/격리 체계 없이 서비스 개수부터 늘리면 장애 복구 시간(MTTR)이 급증한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-08/p1> a dds:Component ;
+    dds:hasContent """---
+title: 08. 마이크로서비스 (Microservices)
+track: Track 2 (시스템 아키텍처 · 분산 설계)
+order: 8
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[07-이벤트 기반 아키텍처](07-이벤트_기반_아키텍처.md)"
+next: "[09-컨테이너와 쿠버네티스](09-컨테이너와_쿠버네티스.md)"
+estimated_time: 30분
+status: active
+updated: 2026-12-21
+tags: [학습자료, 시스템아키텍처, 마이크로서비스, ModularMonolith, DDD, BoundedContext, gRPC, REST, 장애전파, API버저닝, AI서비스]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p10> a dds:Component ;
+    dds:hasContent "마이크로서비스 실패의 가장 흔한 원인은 잘못된 경계 설정으로 인해 서비스끼리 서로의 DB를 공유하거나 매 요청마다 수다스럽게 호출하는 **분산 모놀리스(Distributed Monolith)** 를 만드는 것이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p14> a dds:Component ;
+    dds:hasContent "서비스를 분리하면 인메모리 호출이 네트워크 호출로 바뀌므로, 통신 방식의 선택이 지연시간과 결합도를 좌우한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p18> a dds:Component ;
+    dds:hasContent "동기 호출 체인이 길어질수록 전체 시스템의 가용성은 개별 서비스 가용성의 곱으로 급격히 떨어진다. $n$ 개의 서비스가 직렬로 동기 호출되는 경로에서 각 서비스의 가용성을 $A_i$ 라 하면 전체 경로의 가용성 $A_{\\text{total}}$ 은 다음과 같다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p19> a dds:Component ;
+    dds:hasContent """$$
+A_{\\text{total}} = \\prod_{i=1}^{n} A_i
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p21> a dds:Component ;
+    dds:hasContent "개별 서비스 가용성이 모두 $99.9\\%$ ($0.999$)로 높더라도, 5개 서비스가 직렬 동기 호출로 묶이면 $A_{\\text{total}} = 0.999^5 \\approx 99.5\\%$ 로 연간 허용 다운타임이 약 8.7시간에서 약 43.7시간으로 5배 가까이 증가한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p23> a dds:Component ;
+    dds:hasContent "더 위험한 문제는 **장애 전파(Cascading Failure)** 다. 하류 서비스 하나가 완전히 죽는 것보다 **응답이 극도로 느려지는(Slow Failure)** 상황이 훨씬 치명적이다. 상류 서비스가 타임아웃 없이 대기하면 워커 스레드와 커넥션 풀이 고갈되어 정상적인 다른 기능까지 도미노처럼 마비된다. 따라서 의존성 그래프는 다음 원칙으로 관리한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p25> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p27> a dds:Component ;
+    dds:hasContent "마이크로서비스는 독립 배포가 목적이므로, 생산자 서비스를 배포할 때 모든 소비자 서비스를 동시에 배포하지 않고도 깨지지 않는 **하위 호환성(Backward Compatibility)** 이 필수다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p29> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 2. 시스템 아키텍처 · 분산 설계 (전체 15편) · **소요 시간:** 약 30분 · **이전:** [07-이벤트 기반 아키텍처](07-이벤트_기반_아키텍처.md) · **다음:** [09-컨테이너와 쿠버네티스](09-컨테이너와_쿠버네티스.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p31> a dds:Component ;
+    dds:hasContent "AI·AICC 서비스는 일반 웹 서비스와 달리 **워크로드의 자원 성격이 극단적으로 다르다**. 따라서 팀 규모가 작더라도 자원 특성 기준으로 핵심 경계를 나누는 것이 비용과 안정성 면에서 유리하다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p34> a dds:Component ;
+    dds:hasContent "Orchestrator의 프롬프트 한 줄을 수정할 때마다 20GB짜리 GPU 모델 컨테이너를 재배포하지 않도록, **변경 주기(Change Frequency)** 와 **자원 프로파일(CPU/IO vs GPU)** 이 다른 경계를 우선 분리한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p35> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p6> a dds:Component ;
+    dds:hasContent "마이크로서비스는 \"항상 더 발전된 정답\"이 아니라 **조직 규모·배포 독립성·자원 이질성**에 따라 선택하는 트레이드오프다. 많은 팀이 초기부터 마이크로서비스를 무리하게 도입했다가 분산 시스템의 운영 비용에 눌리는 반면, 내부 경계가 잘 나뉜 **Modular Monolith**로 시작해 병목 모듈만 분리하는 전략이 실무에서 가장 안전하다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-08/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/p14>,
+        <https://example.org/data/component/ia-t02-08/p16>,
+        <https://example.org/data/component/ia-t02-08/s13-h>,
+        <https://example.org/data/component/ia-t02-08/t15> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s13-h> a dds:Component ;
+    dds:hasContent "8.3 서비스 간 통신: Sync (REST / gRPC) vs Async (Event)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/code22>,
+        <https://example.org/data/component/ia-t02-08/l20>,
+        <https://example.org/data/component/ia-t02-08/l24>,
+        <https://example.org/data/component/ia-t02-08/p18>,
+        <https://example.org/data/component/ia-t02-08/p19>,
+        <https://example.org/data/component/ia-t02-08/p21>,
+        <https://example.org/data/component/ia-t02-08/p23>,
+        <https://example.org/data/component/ia-t02-08/p25>,
+        <https://example.org/data/component/ia-t02-08/s17-h> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s17-h> a dds:Component ;
+    dds:hasContent "8.4 의존성 그래프와 장애 전파 (Cascading Failure)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/p3>,
+        <https://example.org/data/component/ia-t02-08/p4>,
+        <https://example.org/data/component/ia-t02-08/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s2-h> a dds:Component ;
+    dds:hasContent "08. 마이크로서비스 (Microservices)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l28>,
+        <https://example.org/data/component/ia-t02-08/p27>,
+        <https://example.org/data/component/ia-t02-08/p29>,
+        <https://example.org/data/component/ia-t02-08/s26-h> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s26-h> a dds:Component ;
+    dds:hasContent "8.5 API 계약과 버저닝 (Contract & Versioning)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/code32>,
+        <https://example.org/data/component/ia-t02-08/p31>,
+        <https://example.org/data/component/ia-t02-08/p34>,
+        <https://example.org/data/component/ia-t02-08/p35>,
+        <https://example.org/data/component/ia-t02-08/s30-h>,
+        <https://example.org/data/component/ia-t02-08/t33> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s30-h> a dds:Component ;
+    dds:hasContent "8.6 AI 서비스 분리 기준 (Gateway / Orchestrator / Retriever / Model Serving)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l37>,
+        <https://example.org/data/component/ia-t02-08/s36-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s36-h> a dds:Component ;
+    dds:hasContent "8.7 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/p6>,
+        <https://example.org/data/component/ia-t02-08/p8>,
+        <https://example.org/data/component/ia-t02-08/s5-h>,
+        <https://example.org/data/component/ia-t02-08/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s5-h> a dds:Component ;
+    dds:hasContent "8.1 Monolith vs Modular Monolith vs Microservices"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/l11>,
+        <https://example.org/data/component/ia-t02-08/p10>,
+        <https://example.org/data/component/ia-t02-08/p12>,
+        <https://example.org/data/component/ia-t02-08/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-08/s9-h> a dds:Component ;
+    dds:hasContent "8.2 DDD Bounded Context 기반 경계 설계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-08/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r1>,
+        <https://example.org/data/component/ia-t02-08/t15-r2>,
+        <https://example.org/data/component/ia-t02-08/t15-r3>,
+        <https://example.org/data/component/ia-t02-08/t15-r4>,
+        <https://example.org/data/component/ia-t02-08/t15-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-08/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r1-c1>,
+        <https://example.org/data/component/ia-t02-08/t15-r1-c2>,
+        <https://example.org/data/component/ia-t02-08/t15-r1-c3>,
+        <https://example.org/data/component/ia-t02-08/t15-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t15-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r1-c2> a dds:Component ;
+    dds:hasContent "REST (HTTP/JSON)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r1-c3> a dds:Component ;
+    dds:hasContent "gRPC (HTTP/2 + Protobuf)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r1-c4> a dds:Component ;
+    dds:hasContent "Async Event (Kafka / MQ)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r2-c1>,
+        <https://example.org/data/component/ia-t02-08/t15-r2-c2>,
+        <https://example.org/data/component/ia-t02-08/t15-r2-c3>,
+        <https://example.org/data/component/ia-t02-08/t15-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t15-r2-c1> a dds:Component ;
+    dds:hasContent "**결합 특성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r2-c2> a dds:Component ;
+    dds:hasContent "시간적·공간적 동기 결합"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r2-c3> a dds:Component ;
+    dds:hasContent "시간적·공간적 동기 결합"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r2-c4> a dds:Component ;
+    dds:hasContent "시간적·공간적 비동기 분리"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r3-c1>,
+        <https://example.org/data/component/ia-t02-08/t15-r3-c2>,
+        <https://example.org/data/component/ia-t02-08/t15-r3-c3>,
+        <https://example.org/data/component/ia-t02-08/t15-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t15-r3-c1> a dds:Component ;
+    dds:hasContent "**페이로드·성능**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r3-c2> a dds:Component ;
+    dds:hasContent "텍스트 기반, 가독성 높음, 직렬화 오버헤드"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r3-c3> a dds:Component ;
+    dds:hasContent "바이너리 직렬화, 저지연·고처리량, 스트리밍 지원"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r3-c4> a dds:Component ;
+    dds:hasContent "배치·압축 효율 우수, 높은 처리량"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r4-c1>,
+        <https://example.org/data/component/ia-t02-08/t15-r4-c2>,
+        <https://example.org/data/component/ia-t02-08/t15-r4-c3>,
+        <https://example.org/data/component/ia-t02-08/t15-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t15-r4-c1> a dds:Component ;
+    dds:hasContent "**계약 관리**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r4-c2> a dds:Component ;
+    dds:hasContent "OpenAPI (Swagger)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r4-c3> a dds:Component ;
+    dds:hasContent "`.proto` 강타입 스키마 + 코드 자동 생성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r4-c4> a dds:Component ;
+    dds:hasContent "AsyncAPI / Schema Registry (Avro/Protobuf)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t15-r5-c1>,
+        <https://example.org/data/component/ia-t02-08/t15-r5-c2>,
+        <https://example.org/data/component/ia-t02-08/t15-r5-c3>,
+        <https://example.org/data/component/ia-t02-08/t15-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t15-r5-c1> a dds:Component ;
+    dds:hasContent "**적합한 구간**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r5-c2> a dds:Component ;
+    dds:hasContent "외부 공개 API, 웹/모바일 클라이언트 연동"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r5-c3> a dds:Component ;
+    dds:hasContent "**내부 서비스 간 고빈도 호출**, AI 추론 서버 연동"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t15-r5-c4> a dds:Component ;
+    dds:hasContent "상태 변화 전파, 장시간 작업, 다수 구독자 팬아웃"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r1>,
+        <https://example.org/data/component/ia-t02-08/t33-r2>,
+        <https://example.org/data/component/ia-t02-08/t33-r3>,
+        <https://example.org/data/component/ia-t02-08/t33-r4>,
+        <https://example.org/data/component/ia-t02-08/t33-r5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-08/t33-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r1-c1>,
+        <https://example.org/data/component/ia-t02-08/t33-r1-c2>,
+        <https://example.org/data/component/ia-t02-08/t33-r1-c3>,
+        <https://example.org/data/component/ia-t02-08/t33-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t33-r1-c1> a dds:Component ;
+    dds:hasContent "서비스 계층"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r1-c2> a dds:Component ;
+    dds:hasContent "주된 자원 병목"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r1-c3> a dds:Component ;
+    dds:hasContent "스케일링 기준"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r1-c4> a dds:Component ;
+    dds:hasContent "독립 분리 이유"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r2-c1>,
+        <https://example.org/data/component/ia-t02-08/t33-r2-c2>,
+        <https://example.org/data/component/ia-t02-08/t33-r2-c3>,
+        <https://example.org/data/component/ia-t02-08/t33-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t33-r2-c1> a dds:Component ;
+    dds:hasContent "**AI Gateway**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r2-c2> a dds:Component ;
+    dds:hasContent "네트워크 I/O, 경량 CPU"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r2-c3> a dds:Component ;
+    dds:hasContent "RPS, 동시 연결 수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r2-c4> a dds:Component ;
+    dds:hasContent "인증·쿼터·PII 마스킹·모델 폴백 라우팅을 중앙 통제"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r3-c1>,
+        <https://example.org/data/component/ia-t02-08/t33-r3-c2>,
+        <https://example.org/data/component/ia-t02-08/t33-r3-c3>,
+        <https://example.org/data/component/ia-t02-08/t33-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t33-r3-c1> a dds:Component ;
+    dds:hasContent "**Agent Orchestrator**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r3-c2> a dds:Component ;
+    dds:hasContent "비동기 I/O 대기 (긴 세션)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r3-c3> a dds:Component ;
+    dds:hasContent "동시 실행 세션 수"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r3-c4> a dds:Component ;
+    dds:hasContent "프롬프트·워크플로우 변경 주기가 가장 빠름(일 단위 배포)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r4-c1>,
+        <https://example.org/data/component/ia-t02-08/t33-r4-c2>,
+        <https://example.org/data/component/ia-t02-08/t33-r4-c3>,
+        <https://example.org/data/component/ia-t02-08/t33-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t33-r4-c1> a dds:Component ;
+    dds:hasContent "**Retriever Service**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r4-c2> a dds:Component ;
+    dds:hasContent "메모리, 벡터 연산, I/O"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r4-c3> a dds:Component ;
+    dds:hasContent "검색 QPS, 인덱스 크기"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r4-c4> a dds:Component ;
+    dds:hasContent "임베딩 모델·색인 파이프라인과 생명주기가 묶여 있음"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t33-r5-c1>,
+        <https://example.org/data/component/ia-t02-08/t33-r5-c2>,
+        <https://example.org/data/component/ia-t02-08/t33-r5-c3>,
+        <https://example.org/data/component/ia-t02-08/t33-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t33-r5-c1> a dds:Component ;
+    dds:hasContent "**Model Serving**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r5-c2> a dds:Component ;
+    dds:hasContent "**GPU VRAM, KV Cache**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r5-c3> a dds:Component ;
+    dds:hasContent "GPU 사용률, 대기 큐 길이"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t33-r5-c4> a dds:Component ;
+    dds:hasContent "고가 GPU 노드 풀에 격리 배치, 컨테이너 이미지 크기(수~수십 GB)와 콜드 스타트 특성이 완전히 다름"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r1>,
+        <https://example.org/data/component/ia-t02-08/t7-r2>,
+        <https://example.org/data/component/ia-t02-08/t7-r3>,
+        <https://example.org/data/component/ia-t02-08/t7-r4>,
+        <https://example.org/data/component/ia-t02-08/t7-r5>,
+        <https://example.org/data/component/ia-t02-08/t7-r6>,
+        <https://example.org/data/component/ia-t02-08/t7-r7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-08/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r1-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r1-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r1-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r1-c1> a dds:Component ;
+    dds:hasContent "비교 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r1-c2> a dds:Component ;
+    dds:hasContent "Monolith (전통적)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r1-c3> a dds:Component ;
+    dds:hasContent "Modular Monolith"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r1-c4> a dds:Component ;
+    dds:hasContent "Microservices"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r2-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r2-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r2-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**배포 단위**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r2-c2> a dds:Component ;
+    dds:hasContent "단일 프로세스·단일 배포"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r2-c3> a dds:Component ;
+    dds:hasContent "단일 배포 (내부는 엄격한 모듈 경계)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r2-c4> a dds:Component ;
+    dds:hasContent "서비스별 독립 빌드·배포"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r3-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r3-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r3-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**통신 비용**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r3-c2> a dds:Component ;
+    dds:hasContent "인메모리 함수 호출 (나노초)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r3-c3> a dds:Component ;
+    dds:hasContent "모듈 인터페이스 호출 (나노초)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r3-c4> a dds:Component ;
+    dds:hasContent "네트워크 호출 (밀리초 + 직렬화 + 실패 가능)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r4-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r4-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r4-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**데이터 정합성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r4-c2> a dds:Component ;
+    dds:hasContent "단일 DB ACID 트랜잭션"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r4-c3> a dds:Component ;
+    dds:hasContent "단일 DB 내 스키마/테이블 논리 분리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r4-c4> a dds:Component ;
+    dds:hasContent "**Database per Service** (Saga / 결과적 일관성)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r5-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r5-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r5-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r5-c1> a dds:Component ;
+    dds:hasContent "**확장성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r5-c2> a dds:Component ;
+    dds:hasContent "전체 애플리케이션 단위 스케일링"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r5-c3> a dds:Component ;
+    dds:hasContent "전체 단위 스케일링"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r5-c4> a dds:Component ;
+    dds:hasContent "**병목 서비스만 독립 스케일링** (예: GPU 추론)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r6-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r6-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r6-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r6-c4> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r6-c1> a dds:Component ;
+    dds:hasContent "**운영 복잡도**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r6-c2> a dds:Component ;
+    dds:hasContent "낮음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r6-c3> a dds:Component ;
+    dds:hasContent "낮음 ~ 중간"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r6-c4> a dds:Component ;
+    dds:hasContent "높음 (서비스 디스커버리, 분산 트레이싱, CI/CD 다중화)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-08/t7-r7-c1>,
+        <https://example.org/data/component/ia-t02-08/t7-r7-c2>,
+        <https://example.org/data/component/ia-t02-08/t7-r7-c3>,
+        <https://example.org/data/component/ia-t02-08/t7-r7-c4> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-08/t7-r7-c1> a dds:Component ;
+    dds:hasContent "**적합한 단계**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r7-c2> a dds:Component ;
+    dds:hasContent "초기 MVP, 소규모 팀"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r7-c3> a dds:Component ;
+    dds:hasContent "도메인 성장기, 중소~중견 팀"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-08/t7-r7-c4> a dds:Component ;
+    dds:hasContent "다수 독립 팀, 극단적 자원/트래픽 편차"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

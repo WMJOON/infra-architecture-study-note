@@ -1,0 +1,940 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t02-11 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t02-11/p1>,
+        <https://example.org/data/component/ia-t02-11/s17>,
+        <https://example.org/data/component/ia-t02-11/s2>,
+        <https://example.org/data/component/ia-t02-11/s25>,
+        <https://example.org/data/component/ia-t02-11/s31>,
+        <https://example.org/data/component/ia-t02-11/s44>,
+        <https://example.org/data/component/ia-t02-11/s5>,
+        <https://example.org/data/component/ia-t02-11/s50>,
+        <https://example.org/data/component/ia-t02-11/s9> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t02-11/code27> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    C["클라이언트"] --> NET["네트워크 대역폭 / NIC"]
+    NET --> APP["애플리케이션<br/>(CPU · 메모리)"]
+    APP --> DB["데이터베이스<br/>(디스크 I/O · Lock)"]
+    APP --> GPU["AI 추론 서버<br/>(VRAM · 메모리 대역폭)"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-11/l12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l12-i1>,
+        <https://example.org/data/component/ia-t02-11/l12-i2>,
+        <https://example.org/data/component/ia-t02-11/l12-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l12-i1> a dds:Component ;
+    dds:hasContent "$L$: 시스템 내부에서 동시에 처리 또는 대기 중인 평균 요청 수 (Concurrency)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l12-i2> a dds:Component ;
+    dds:hasContent "$\\lambda$: 단위 시간당 평균 도착률 또는 처리량 (Throughput, 예: RPS)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l12-i3> a dds:Component ;
+    dds:hasContent "$W$: 요청 1건이 시스템에 머무는 평균 체류 시간 (Latency, 초)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l19-i1>,
+        <https://example.org/data/component/ia-t02-11/l19-i2>,
+        <https://example.org/data/component/ia-t02-11/l19-i3>,
+        <https://example.org/data/component/ia-t02-11/l19-i4>,
+        <https://example.org/data/component/ia-t02-11/l19-i5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l19-i1> a dds:Component ;
+    dds:hasContent "**Peak-to-Average Ratio (PAR):** 일평균 트래픽 대비 최고 피크 트래픽의 배율. 예를 들어 AICC 콜센터는 오전 9시~11시에 문의가 집중되어 PAR가 3~5배에 달하는 경우가 흔하다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l19-i2> a dds:Component ;
+    dds:hasContent "**Headroom (여유 용량):** 피크 부하 외에 추가로 확보해야 하는 안전 마진이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l19-i3> a dds:Component ;
+    dds:hasContent "**장애 허용(N+1 / N+2):** 노드 1~2대가 다운되어도 남은 노드가 피크를 버텨야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l19-i4> a dds:Component ;
+    dds:hasContent "**오토스케일링 웜업 시간:** 특히 LLM 컨테이너는 모델 가중치(수십 GB) 로딩에 수 분이 걸리므로 급증 시 즉각 증설이 어렵다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l19-i5> a dds:Component ;
+    dds:hasContent "**비선형 지연 방지:** 자원 활용률이 70~80%를 넘으면 대기 시간이 급격히 늘어난다(12편 대기행렬 이론 참조)."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l22-i1>,
+        <https://example.org/data/component/ia-t02-11/l22-i2>,
+        <https://example.org/data/component/ia-t02-11/l22-i3>,
+        <https://example.org/data/component/ia-t02-11/l22-i4>,
+        <https://example.org/data/component/ia-t02-11/l22-i5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l22-i1> a dds:Component ;
+    dds:hasContent "$\\lambda_{\\text{avg}}$: 평균 요청률 (RPS)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l22-i2> a dds:Component ;
+    dds:hasContent "$\\text{PAR}$: 피크 대 평균 배율"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l22-i3> a dds:Component ;
+    dds:hasContent "$c_{\\text{unit}}$: 서버(또는 GPU 노드) 1대의 최대 안정 처리량"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l22-i4> a dds:Component ;
+    dds:hasContent "$U_{\\text{target}}$: 목표 최대 활용률 (예: 0.7)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l22-i5> a dds:Component ;
+    dds:hasContent "$C_{\\text{failover}}$: 장애 대비 예비 노드 수 (예: $N+1$ 이면 1대)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l33-i1>,
+        <https://example.org/data/component/ia-t02-11/l33-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered true .
+
+<https://example.org/data/component/ia-t02-11/l33-i1> a dds:Component ;
+    dds:hasContent "**Prefill 단계:** 사용자가 입력한 전체 프롬프트를 병렬로 처리해 첫 토큰을 만든다. **연산 집약적(Compute-bound)** 이며, 사용자가 체감하는 **TTFT(Time To First Token)** 를 결정한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l33-i2> a dds:Component ;
+    dds:hasContent "**Decode 단계:** 이전 토큰들을 참조해 다음 토큰을 하나씩 순차 생성한다. 매 토큰마다 모델 가중치와 KV Cache를 VRAM에서 읽어야 하므로 **메모리 대역폭 집약적(Memory-bandwidth-bound)** 이며, **TPOT(Time Per Output Token)** 와 **TPS(Tokens Per Second)** 를 결정한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l37-i1>,
+        <https://example.org/data/component/ia-t02-11/l37-i2>,
+        <https://example.org/data/component/ia-t02-11/l37-i3>,
+        <https://example.org/data/component/ia-t02-11/l37-i4>,
+        <https://example.org/data/component/ia-t02-11/l37-i5>,
+        <https://example.org/data/component/ia-t02-11/l37-i6>,
+        <https://example.org/data/component/ia-t02-11/l37-i7> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l37-i1> a dds:Component ;
+    dds:hasContent "계수 $2$: Key 행렬과 Value 행렬 2개 저장"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i2> a dds:Component ;
+    dds:hasContent "$n_{\\text{layers}}$: 트랜스포머 레이어 수"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i3> a dds:Component ;
+    dds:hasContent "$n_{\\text{kv\\_heads}}$: KV 헤드 수 (GQA 적용 시 전체 어텐션 헤드 수보다 작음)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i4> a dds:Component ;
+    dds:hasContent "$d_{\\text{head}}$: 헤드당 차원 수"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i5> a dds:Component ;
+    dds:hasContent "$s$: 시퀀스 길이 (입력 토큰 + 출력 토큰)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i6> a dds:Component ;
+    dds:hasContent "$b$: 동시 처리 배치 크기 (Concurrency)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l37-i7> a dds:Component ;
+    dds:hasContent "$p$: 정밀도 바이트 수 (FP16/BF16은 2바이트, FP8은 1바이트)"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l48> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l48-i1>,
+        <https://example.org/data/component/ia-t02-11/l48-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l48-i1> a dds:Component ;
+    dds:hasContent "**평균이 아니라 꼬리 지연(P95/P99)으로 판정:** 평균 응답시간이 1초여도 P99가 15초라면 100명 중 1명의 고객은 타임아웃을 겪는다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l48-i2> a dds:Component ;
+    dds:hasContent "**실제 분포 모사:** LLM 테스트에서 모든 요청에 같은 짧은 프롬프트를 보내면 캐시 적중과 짧은 KV Cache 때문에 실제보다 과도하게 좋은 수치가 나온다. 실제 서비스의 프롬프트 길이 분포와 출력 토큰 분포를 반영해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l51> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l51-i1>,
+        <https://example.org/data/component/ia-t02-11/l51-i2>,
+        <https://example.org/data/component/ia-t02-11/l51-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-11/l51-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 용량 계획은 Little's Law($L = \\lambda \\times W$), 피크 배율(PAR), Headroom, 4대 자원 병목 분석, 그리고 LLM의 VRAM·KV Cache·Batching 특성을 바탕으로 목표 SLA를 만족하는 최소 자원을 산정하는 공학이다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l51-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** 평균 RPS가 아니라 피크 동시성($L$)과 P95/P99 꼬리 지연을 기준으로 삼고, LLM 서비스에서는 모델 가중치와 최대 동시 KV Cache 합이 VRAM 한계 내에 있는지, Load·Stress·Soak·Spike 테스트로 파괴점을 확인했는지 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/l51-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** 평균 트래픽이나 짧은 합성 프롬프트만으로 사이징하면 피크 시간대에 메모리 고갈과 지연 폭발이 발생하며, GPU 활용률만 높이려 배치를 무리하게 키우면 사용자 체감 속도(TTFT·TPOT)가 SLA를 위반하게 된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-11/p1> a dds:Component ;
+    dds:hasContent """---
+title: 11. 용량 계획 (Capacity Planning)
+track: Track 2 (시스템 아키텍처 · 분산 설계)
+order: 11
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[10-복원력 엔지니어링](10-복원력_엔지니어링.md)"
+next: "[12-경영과학과 자원 최적화](12-경영과학과_자원_최적화.md)"
+estimated_time: 30분
+status: active
+updated: 2026-12-21
+tags: [학습자료, 시스템아키텍처, 용량계획, LittlesLaw, Headroom, 병목분석, KVCache, TTFT, TPS, 부하테스트, AICC]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p10> a dds:Component ;
+    dds:hasContent "용량 계획의 가장 기본적인 출발점은 대기행렬 이론의 **Little's Law(리틀의 법칙)** 이다. 시스템이 안정 상태(유입률과 처리율이 균형)에 있을 때 다음 관계가 항상 성립한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p11> a dds:Component ;
+    dds:hasContent """$$
+L = \\lambda \\times W
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p15> a dds:Component ;
+    dds:hasContent "LLM 상담 API는 초당 요청 수(RPS)가 일반 API의 1/10에 불과하지만, 응답 시간이 20배 길기 때문에 **동시에 열어 두어야 하는 연결·세션·메모리 슬롯($L$)은 오히려 2배 더 필요하다**. AI 서비스에서 전통적 웹 서버 기준으로 워커 수나 커넥션 풀을 잡으면 쉽게 포화되는 이유가 여기에 있다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p16> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p18> a dds:Component ;
+    dds:hasContent "일평균 트래픽 기준으로 자원을 산정하면 서비스는 피크 시간대에 반드시 무너진다. 실제 트래픽은 시간대·요일·이벤트에 따라 크게 요동친다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p20> a dds:Component ;
+    dds:hasContent "필요 용량 $C_{\\text{req}}$ 는 다음과 같이 추정한다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p21> a dds:Component ;
+    dds:hasContent """$$
+C_{\\text{req}} = \\frac{\\lambda_{\\text{avg}} \\times \\text{PAR}}{c_{\\text{unit}} \\times U_{\\text{target}}} + C_{\\text{failover}}
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p23> a dds:Component ;
+    dds:hasContent "예를 들어 $\\lambda_{\\text{avg}} = 10\\text{ RPS}$, $\\text{PAR} = 4$, 노드당 최대 처리량 $c_{\\text{unit}} = 10\\text{ RPS}$, $U_{\\text{target}} = 0.7$, 예비 1대라면 $40 / 7 + 1 \\approx 6.7$ 이므로 최소 **7대**의 노드가 필요하다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p24> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p26> a dds:Component ;
+    dds:hasContent "시스템 처리량은 전체 경로 중 **가장 좁은 병목(Bottleneck)** 에 의해 결정된다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p28> a dds:Component ;
+    dds:hasContent "병목 진단에는 Brendan Gregg의 **USE Method(Utilization 활용률, Saturation 포화도/대기열, Errors 오류)** 를 4대 자원 축에 적용하는 것이 효과적이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 2. 시스템 아키텍처 · 분산 설계 (전체 12편) · **소요 시간:** 약 30분 · **이전:** [10-복원력 엔지니어링](10-복원력_엔지니어링.md) · **다음:** [12-경영과학과 자원 최적화](12-경영과학과_자원_최적화.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p30> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p32> a dds:Component ;
+    dds:hasContent "LLM 추론 서버는 일반 CPU 웹 서버와 전혀 다른 병목 특성을 가진다. 추론은 두 단계로 나뉜다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p35> a dds:Component ;
+    dds:hasContent "LLM이 긴 대화를 처리할 때 이전 토큰의 Key/Value 행렬을 VRAM에 보관하는 **KV Cache** 가 메모리를 빠르게 소모한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p36> a dds:Component ;
+    dds:hasContent """$$
+M_{\\text{KV}} = 2 \\times n_{\\text{layers}} \\times n_{\\text{kv\\_heads}} \\times d_{\\text{head}} \\times s \\times b \\times p
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p38> a dds:Component ;
+    dds:hasContent "**손계산 예시:** 70B급 GQA 모델(`n_layers = 80`, `n_kv_heads = 8`, `d_head = 128`, `FP16: p = 2`)의 경우, 토큰 1개당 KV Cache는 다음과 같다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p39> a dds:Component ;
+    dds:hasContent """$$
+2 \\times 80 \\times 8 \\times 128 \\times 2\\text{ bytes} = 327{,}680\\text{ bytes} \\approx 320\\text{ KB / token}
+$$"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p40> a dds:Component ;
+    dds:hasContent "시퀀스 길이 $s = 8{,}192$ 토큰이면 **요청 1건당 약 2.62 GB** 가 필요하고, 동시 배치 $b = 16$ 이면 모델 가중치 외에 **KV Cache만으로 약 42 GB의 VRAM** 이 소모된다. 따라서 GPU 사이징은 `모델 가중치 + 최대 동시 요청 KV Cache + 런타임 오버헤드` 합이 총 VRAM 안에 들어가도록 설계해야 한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p42> a dds:Component ;
+    dds:hasContent "vLLM 같은 추론 엔진은 **Continuous Batching** 으로 여러 요청을 묶어 GPU 활용률을 높인다. 배치 크기를 키우면 시스템 전체 처리량(Total TPS)은 크게 올라가지만, 특정 임계점을 넘으면 메모리 대역폭 포화와 프리필 간섭으로 **개별 사용자의 TTFT와 TPOT가 급격히 악화**된다. 따라서 서비스 SLA(예: 실시간 음성 AICC는 TTFT 0.5초 이내)에 맞춰 **최대 허용 배치 크기(Max Batch Size)** 와 **최대 시퀀스 길이** 를 상한으로 고정해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p43> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p45> a dds:Component ;
+    dds:hasContent "수식 추정치는 반드시 실제 부하 테스트로 검증해야 한다. 목적에 따라 4가지 유형을 조합한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p49> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p6> a dds:Component ;
+    dds:hasContent "**용량 계획(Capacity Planning)** 은 현재와 미래의 트래픽 수요를 목표 SLA(응답 시간·가용성) 안에서 안정적으로 처리하기 위해 **필요한 서버, 메모리, 스토리지, 네트워크, GPU 자원을 정량적으로 산정하는 활동**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p7> a dds:Component ;
+    dds:hasContent "용량을 과소 산정하면 피크 시간대에 대기열이 폭발해 장애로 이어지고, 반대로 근거 없이 과대 산정하면 특히 GPU 인스턴스 중심의 AI 서비스에서 운영 비용이 급증한다. 따라서 감이 아니라 **도착률, 처리 시간, 피크 배율, 자원 제약**을 수식과 실험으로 연결해야 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/p8> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-11/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/p15>,
+        <https://example.org/data/component/ia-t02-11/p16>,
+        <https://example.org/data/component/ia-t02-11/s13-h>,
+        <https://example.org/data/component/ia-t02-11/t14> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s13-h> a dds:Component ;
+    dds:hasContent "손계산 비교: 일반 API vs LLM 상담 API"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l19>,
+        <https://example.org/data/component/ia-t02-11/l22>,
+        <https://example.org/data/component/ia-t02-11/p18>,
+        <https://example.org/data/component/ia-t02-11/p20>,
+        <https://example.org/data/component/ia-t02-11/p21>,
+        <https://example.org/data/component/ia-t02-11/p23>,
+        <https://example.org/data/component/ia-t02-11/p24>,
+        <https://example.org/data/component/ia-t02-11/s17-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s17-h> a dds:Component ;
+    dds:hasContent "11.3 피크 트래픽(Peak-to-Average)과 Headroom"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/p3>,
+        <https://example.org/data/component/ia-t02-11/p4>,
+        <https://example.org/data/component/ia-t02-11/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s2-h> a dds:Component ;
+    dds:hasContent "11. 용량 계획 (Capacity Planning)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/code27>,
+        <https://example.org/data/component/ia-t02-11/p26>,
+        <https://example.org/data/component/ia-t02-11/p28>,
+        <https://example.org/data/component/ia-t02-11/p30>,
+        <https://example.org/data/component/ia-t02-11/s25-h>,
+        <https://example.org/data/component/ia-t02-11/t29> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s25-h> a dds:Component ;
+    dds:hasContent "11.4 병목 분석: 4대 자원 축 (CPU · 메모리 · I/O · 네트워크)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l33>,
+        <https://example.org/data/component/ia-t02-11/p32>,
+        <https://example.org/data/component/ia-t02-11/s31-h>,
+        <https://example.org/data/component/ia-t02-11/s34>,
+        <https://example.org/data/component/ia-t02-11/s41> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s31-h> a dds:Component ;
+    dds:hasContent "11.5 AI/LLM 특화 사이징: TTFT · TPS · KV Cache · Batching"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l37>,
+        <https://example.org/data/component/ia-t02-11/p35>,
+        <https://example.org/data/component/ia-t02-11/p36>,
+        <https://example.org/data/component/ia-t02-11/p38>,
+        <https://example.org/data/component/ia-t02-11/p39>,
+        <https://example.org/data/component/ia-t02-11/p40>,
+        <https://example.org/data/component/ia-t02-11/s34-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s34-h> a dds:Component ;
+    dds:hasContent "KV Cache 메모리 계산"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s41> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/p42>,
+        <https://example.org/data/component/ia-t02-11/p43>,
+        <https://example.org/data/component/ia-t02-11/s41-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s41-h> a dds:Component ;
+    dds:hasContent "Batching과 지연시간 곡선"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/p45>,
+        <https://example.org/data/component/ia-t02-11/s44-h>,
+        <https://example.org/data/component/ia-t02-11/s47>,
+        <https://example.org/data/component/ia-t02-11/t46> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s44-h> a dds:Component ;
+    dds:hasContent "11.6 부하 테스트 (Load · Stress · Soak · Spike Test)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s47> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l48>,
+        <https://example.org/data/component/ia-t02-11/p49>,
+        <https://example.org/data/component/ia-t02-11/s47-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s47-h> a dds:Component ;
+    dds:hasContent "부하 테스트 설계 시 주의점"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/p6>,
+        <https://example.org/data/component/ia-t02-11/p7>,
+        <https://example.org/data/component/ia-t02-11/p8>,
+        <https://example.org/data/component/ia-t02-11/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s5-h> a dds:Component ;
+    dds:hasContent "11.1 용량 계획이란 무엇인가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l51>,
+        <https://example.org/data/component/ia-t02-11/s50-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s50-h> a dds:Component ;
+    dds:hasContent "11.7 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/s9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/l12>,
+        <https://example.org/data/component/ia-t02-11/p10>,
+        <https://example.org/data/component/ia-t02-11/p11>,
+        <https://example.org/data/component/ia-t02-11/s13>,
+        <https://example.org/data/component/ia-t02-11/s9-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-11/s9-h> a dds:Component ;
+    dds:hasContent "11.2 Little's Law: 동시성·처리량·지연시간의 기본 법칙"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-11/t14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t14-r1>,
+        <https://example.org/data/component/ia-t02-11/t14-r2>,
+        <https://example.org/data/component/ia-t02-11/t14-r3>,
+        <https://example.org/data/component/ia-t02-11/t14-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-11/t14-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t14-r1-c1>,
+        <https://example.org/data/component/ia-t02-11/t14-r1-c2>,
+        <https://example.org/data/component/ia-t02-11/t14-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t14-r1-c1> a dds:Component ;
+    dds:hasContent "항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r1-c2> a dds:Component ;
+    dds:hasContent "일반 주문 조회 API"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r1-c3> a dds:Component ;
+    dds:hasContent "LLM 기반 AICC 상담 API"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t14-r2-c1>,
+        <https://example.org/data/component/ia-t02-11/t14-r2-c2>,
+        <https://example.org/data/component/ia-t02-11/t14-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t14-r2-c1> a dds:Component ;
+    dds:hasContent "**평균 처리량 ($\\lambda$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r2-c2> a dds:Component ;
+    dds:hasContent "200 RPS"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r2-c3> a dds:Component ;
+    dds:hasContent "20 RPS"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t14-r3-c1>,
+        <https://example.org/data/component/ia-t02-11/t14-r3-c2>,
+        <https://example.org/data/component/ia-t02-11/t14-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t14-r3-c1> a dds:Component ;
+    dds:hasContent "**평균 응답 시간 ($W$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r3-c2> a dds:Component ;
+    dds:hasContent "0.2초"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r3-c3> a dds:Component ;
+    dds:hasContent "4.0초"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t14-r4-c1>,
+        <https://example.org/data/component/ia-t02-11/t14-r4-c2>,
+        <https://example.org/data/component/ia-t02-11/t14-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t14-r4-c1> a dds:Component ;
+    dds:hasContent "**필요 동시 처리 수 ($L = \\lambda \\times W$)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r4-c2> a dds:Component ;
+    dds:hasContent "**40개**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t14-r4-c3> a dds:Component ;
+    dds:hasContent "**80개**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r1>,
+        <https://example.org/data/component/ia-t02-11/t29-r2>,
+        <https://example.org/data/component/ia-t02-11/t29-r3>,
+        <https://example.org/data/component/ia-t02-11/t29-r4>,
+        <https://example.org/data/component/ia-t02-11/t29-r5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-11/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r1-c1>,
+        <https://example.org/data/component/ia-t02-11/t29-r1-c2>,
+        <https://example.org/data/component/ia-t02-11/t29-r1-c3>,
+        <https://example.org/data/component/ia-t02-11/t29-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t29-r1-c1> a dds:Component ;
+    dds:hasContent "자원 축"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r1-c2> a dds:Component ;
+    dds:hasContent "핵심 지표"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r1-c3> a dds:Component ;
+    dds:hasContent "포화 시 증상"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r1-c4> a dds:Component ;
+    dds:hasContent "대표 원인 및 대응"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r2-c1>,
+        <https://example.org/data/component/ia-t02-11/t29-r2-c2>,
+        <https://example.org/data/component/ia-t02-11/t29-r2-c3>,
+        <https://example.org/data/component/ia-t02-11/t29-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t29-r2-c1> a dds:Component ;
+    dds:hasContent "**CPU**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r2-c2> a dds:Component ;
+    dds:hasContent "사용률, Run Queue 길이, Load Avg"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r2-c3> a dds:Component ;
+    dds:hasContent "응답 지연 급증, 타임아웃"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r2-c4> a dds:Component ;
+    dds:hasContent "JSON 직렬화·암호화·복잡한 로직 → 수평 확장, 캐싱, 비동기화"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r3-c1>,
+        <https://example.org/data/component/ia-t02-11/t29-r3-c2>,
+        <https://example.org/data/component/ia-t02-11/t29-r3-c3>,
+        <https://example.org/data/component/ia-t02-11/t29-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t29-r3-c1> a dds:Component ;
+    dds:hasContent "**메모리 (RAM/VRAM)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r3-c2> a dds:Component ;
+    dds:hasContent "사용률, Swap, Page Fault, OOMKill"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r3-c3> a dds:Component ;
+    dds:hasContent "GC 멈춤(STW), 프로세스 강제 종료"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r3-c4> a dds:Component ;
+    dds:hasContent "캐시 무제한 증가, KV Cache 폭주 → 상한 설정, 양자화, 증설"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r4-c1>,
+        <https://example.org/data/component/ia-t02-11/t29-r4-c2>,
+        <https://example.org/data/component/ia-t02-11/t29-r4-c3>,
+        <https://example.org/data/component/ia-t02-11/t29-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t29-r4-c1> a dds:Component ;
+    dds:hasContent "**디스크 I/O**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r4-c2> a dds:Component ;
+    dds:hasContent "IOPS, 처리량(MB/s), I/O Wait"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r4-c3> a dds:Component ;
+    dds:hasContent "DB 쿼리 지연, 로그 쓰기 막힘"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r4-c4> a dds:Component ;
+    dds:hasContent "인덱스 누락, Full Table Scan → 쿼리 튜닝, 읽기 복제본, SSD"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t29-r5-c1>,
+        <https://example.org/data/component/ia-t02-11/t29-r5-c2>,
+        <https://example.org/data/component/ia-t02-11/t29-r5-c3>,
+        <https://example.org/data/component/ia-t02-11/t29-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t29-r5-c1> a dds:Component ;
+    dds:hasContent "**네트워크**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r5-c2> a dds:Component ;
+    dds:hasContent "대역폭, 패킷 드롭, TCP 재전송"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r5-c3> a dds:Component ;
+    dds:hasContent "간헐적 지연, 연결 끊김"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t29-r5-c4> a dds:Component ;
+    dds:hasContent "대용량 페이로드, NAT 포트 고갈 → 압축, Keep-Alive, CDN"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r1>,
+        <https://example.org/data/component/ia-t02-11/t46-r2>,
+        <https://example.org/data/component/ia-t02-11/t46-r3>,
+        <https://example.org/data/component/ia-t02-11/t46-r4>,
+        <https://example.org/data/component/ia-t02-11/t46-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-11/t46-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r1-c1>,
+        <https://example.org/data/component/ia-t02-11/t46-r1-c2>,
+        <https://example.org/data/component/ia-t02-11/t46-r1-c3>,
+        <https://example.org/data/component/ia-t02-11/t46-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t46-r1-c1> a dds:Component ;
+    dds:hasContent "테스트 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r1-c2> a dds:Component ;
+    dds:hasContent "부하 패턴"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 목적"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r1-c4> a dds:Component ;
+    dds:hasContent "주로 발견하는 결함"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r2-c1>,
+        <https://example.org/data/component/ia-t02-11/t46-r2-c2>,
+        <https://example.org/data/component/ia-t02-11/t46-r2-c3>,
+        <https://example.org/data/component/ia-t02-11/t46-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t46-r2-c1> a dds:Component ;
+    dds:hasContent "**Load Test (부하)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r2-c2> a dds:Component ;
+    dds:hasContent "예상 피크 수준을 일정 시간 유지"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r2-c3> a dds:Component ;
+    dds:hasContent "목표 SLA(P95/P99 지연·오류율) 충족 확인"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r2-c4> a dds:Component ;
+    dds:hasContent "스레드 풀 부족, DB 인덱스 누락"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r3-c1>,
+        <https://example.org/data/component/ia-t02-11/t46-r3-c2>,
+        <https://example.org/data/component/ia-t02-11/t46-r3-c3>,
+        <https://example.org/data/component/ia-t02-11/t46-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t46-r3-c1> a dds:Component ;
+    dds:hasContent "**Stress Test (한계)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r3-c2> a dds:Component ;
+    dds:hasContent "부하를 단계적으로 높여 한계 초과"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r3-c3> a dds:Component ;
+    dds:hasContent "파괴점(Breaking Point)과 장애 양상 파악"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r3-c4> a dds:Component ;
+    dds:hasContent "연쇄 장애, Circuit Breaker 오동작"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r4-c1>,
+        <https://example.org/data/component/ia-t02-11/t46-r4-c2>,
+        <https://example.org/data/component/ia-t02-11/t46-r4-c3>,
+        <https://example.org/data/component/ia-t02-11/t46-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t46-r4-c1> a dds:Component ;
+    dds:hasContent "**Soak Test (내구)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r4-c2> a dds:Component ;
+    dds:hasContent "중~고부하를 수 시간~수 일 유지"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r4-c3> a dds:Component ;
+    dds:hasContent "장시간 운영 안정성 검증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r4-c4> a dds:Component ;
+    dds:hasContent "메모리 누수, 커넥션 누수, 디스크 풀"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-11/t46-r5-c1>,
+        <https://example.org/data/component/ia-t02-11/t46-r5-c2>,
+        <https://example.org/data/component/ia-t02-11/t46-r5-c3>,
+        <https://example.org/data/component/ia-t02-11/t46-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-11/t46-r5-c1> a dds:Component ;
+    dds:hasContent "**Spike Test (급증)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r5-c2> a dds:Component ;
+    dds:hasContent "순간적으로 트래픽을 수 배 급증"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r5-c3> a dds:Component ;
+    dds:hasContent "오토스케일링 반응 속도·Rate Limit 검증"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-11/t46-r5-c4> a dds:Component ;
+    dds:hasContent "콜드 스타트 지연, 큐 오버플로"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

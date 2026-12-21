@@ -14,7 +14,7 @@ doc:ia-t02-readme a dds:Document ;
 <https://example.org/data/component/ia-t02-readme/p1> a dds:Component ;
     dds:hasContent """> [개념 노트 전체 목차](../README.md) · **이전:** [Track 1. 네트워크 · 보안 아키텍처](../01-network_security/README.md)
 >
-> 요구사항과 품질 속성 트레이드오프에서 출발해 분산 시스템, 데이터 저장·캐시·큐, 컨테이너, 복원력, 용량 계획, 경영과학 기반 최적화까지 다루는 응용 트랙입니다."""@ko ;
+> 요구사항과 품질 속성 트레이드오프에서 출발해 분산 시스템, 데이터 저장·캐시·큐, 이벤트 기반·MSA, 컨테이너/쿠버네티스, 복원력, 용량 계획, 경영과학 기반 자원 최적화까지 다루는 12편 응용 트랙입니다."""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -49,8 +49,7 @@ doc:ia-t02-readme a dds:Document ;
 <https://example.org/data/component/ia-t02-readme/t3-r1> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r1-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r1-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r1-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r1-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r1-c3> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
@@ -69,16 +68,10 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-readme/t3-r1-c4> a dds:Component ;
-    dds:hasContent "상태"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
 <https://example.org/data/component/ia-t02-readme/t3-r10> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r10-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r10-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r10-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r10-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r10-c3> ;
     dds:hasOrder 10 ;
     dds:hasStructure structure:TableRow .
 
@@ -88,25 +81,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r10-c2> a dds:Component ;
-    dds:hasContent "`09. Container와 Kubernetes`"@ko ;
+    dds:hasContent "[09. 컨테이너와 쿠버네티스](09-컨테이너와_쿠버네티스.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r10-c3> a dds:Component ;
-    dds:hasContent "실행 환경 격리와 자원 오케스트레이션"@ko ;
+    dds:hasContent "VM vs Container, Pod·Deployment·Service·Ingress, GPU 스케줄링, HPA/KEDA, NetworkPolicy"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r10-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r11> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r11-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r11-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r11-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r11-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r11-c3> ;
     dds:hasOrder 11 ;
     dds:hasStructure structure:TableRow .
 
@@ -116,25 +103,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r11-c2> a dds:Component ;
-    dds:hasContent "`10. Resilience Engineering`"@ko ;
+    dds:hasContent "[10. 복원력 엔지니어링](10-복원력_엔지니어링.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r11-c3> a dds:Component ;
-    dds:hasContent "장애 대응 · 서킷 브레이커 · 복원력"@ko ;
+    dds:hasContent "Timeout·Retry(Jitter)·Circuit Breaker·Bulkhead·Fallback, LLM 폴백, Chaos Engineering"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r11-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r12> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r12-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r12-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r12-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r12-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r12-c3> ;
     dds:hasOrder 12 ;
     dds:hasStructure structure:TableRow .
 
@@ -144,25 +125,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r12-c2> a dds:Component ;
-    dds:hasContent "`11. Capacity Planning`"@ko ;
+    dds:hasContent "[11. 용량 계획](11-용량_계획.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r12-c3> a dds:Component ;
-    dds:hasContent "수요 예측 및 처리 용량 계획"@ko ;
+    dds:hasContent "Little's Law, 피크·Headroom, GPU/KV Cache 사이징, 배치-지연시간 곡선, 부하 테스트"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r12-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r13> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r13-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r13-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r13-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r13-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r13-c3> ;
     dds:hasOrder 13 ;
     dds:hasStructure structure:TableRow .
 
@@ -172,25 +147,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r13-c2> a dds:Component ;
-    dds:hasContent "`12. Operations Research`"@ko ;
+    dds:hasContent "[12. 경영과학과 자원 최적화](12-경영과학과_자원_최적화.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r13-c3> a dds:Component ;
-    dds:hasContent "비용 · 성능 · 자원 배분 최적화"@ko ;
+    dds:hasContent "LP·MILP·대기행렬(M/M/c), AI 모델 라우팅 비용 최소화 수리 모델, 3대 자매 저장소 통합 관점"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r13-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r2> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r2-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r2-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r2-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r2-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r2-c3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
@@ -209,16 +178,10 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-readme/t3-r2-c4> a dds:Component ;
-    dds:hasContent "완료"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
 <https://example.org/data/component/ia-t02-readme/t3-r3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r3-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r3-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r3-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r3-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r3-c3> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
@@ -228,25 +191,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r3-c2> a dds:Component ;
-    dds:hasContent "`02. 분산 시스템 (Distributed Systems)`"@ko ;
+    dds:hasContent "[02. 분산 시스템](02-분산_시스템.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r3-c3> a dds:Component ;
-    dds:hasContent "분산 시스템의 기본 원리와 부분 장애"@ko ;
+    dds:hasContent "부분 장애, 분산 컴퓨팅 8대 오류, 논리적 시계·순서, 멱등성, 합의(Raft/Paxos), Agent 분산 상태"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r3-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r4> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r4-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r4-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r4-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r4-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r4-c3> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
@@ -256,25 +213,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r4-c2> a dds:Component ;
-    dds:hasContent "`03. CAP Theorem과 Consistency`"@ko ;
+    dds:hasContent "[03. CAP 정리와 일관성](03-CAP_정리와_일관성.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r4-c3> a dds:Component ;
-    dds:hasContent "일관성 모델과 분산 데이터 정합성"@ko ;
+    dds:hasContent "CAP · PACELC, CP vs AP, 일관성 모델(Linearizability~Eventual), AI 서비스 정합성 설계"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r4-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r5> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r5-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r5-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r5-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r5-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r5-c3> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
@@ -284,25 +235,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r5-c2> a dds:Component ;
-    dds:hasContent "`04. Database Architecture`"@ko ;
+    dds:hasContent "[04. 데이터베이스 아키텍처](04-데이터베이스_아키텍처.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r5-c3> a dds:Component ;
-    dds:hasContent "저장·인덱싱·복제·샤딩 구조"@ko ;
+    dds:hasContent "OLTP vs OLAP, B-Tree vs LSM-Tree, 복제·샤딩, Polyglot Persistence(RDB·Vector·Graph)"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r5-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r6> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r6-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r6-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r6-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r6-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r6-c3> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
@@ -312,25 +257,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r6-c2> a dds:Component ;
-    dds:hasContent "`05. Cache`"@ko ;
+    dds:hasContent "[05. 캐시 아키텍처](05-캐시_아키텍처.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r6-c3> a dds:Component ;
-    dds:hasContent "지연시간과 처리 부하 최적화 전략"@ko ;
+    dds:hasContent "Cache-Aside/Write-Through/Back, LRU/LFU, Stampede, Prompt·Semantic Cache vs KV Cache"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r6-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r7> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r7-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r7-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r7-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r7-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r7-c3> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableRow .
 
@@ -340,25 +279,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r7-c2> a dds:Component ;
-    dds:hasContent "`06. Message Queue`"@ko ;
+    dds:hasContent "[06. 메시지 큐](06-메시지_큐.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r7-c3> a dds:Component ;
-    dds:hasContent "비동기 처리와 작업 분산"@ko ;
+    dds:hasContent "Queue vs Pub/Sub, 전달 보장·Idempotent Consumer, DLQ, Backpressure, LLM 비동기 파이프라인"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r7-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r8> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r8-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r8-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r8-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r8-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r8-c3> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableRow .
 
@@ -368,25 +301,19 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r8-c2> a dds:Component ;
-    dds:hasContent "`07. Event-Driven Architecture`"@ko ;
+    dds:hasContent "[07. 이벤트 기반 아키텍처](07-이벤트_기반_아키텍처.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r8-c3> a dds:Component ;
-    dds:hasContent "사건 중심의 시스템 구성"@ko ;
+    dds:hasContent "Event Notification/Sourcing/CQRS, Saga · Outbox 패턴, Agent 감사·Work Memory 스트림"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r8-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r9> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t02-readme/t3-r9-c1>,
         <https://example.org/data/component/ia-t02-readme/t3-r9-c2>,
-        <https://example.org/data/component/ia-t02-readme/t3-r9-c3>,
-        <https://example.org/data/component/ia-t02-readme/t3-r9-c4> ;
+        <https://example.org/data/component/ia-t02-readme/t3-r9-c3> ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:TableRow .
 
@@ -396,17 +323,12 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r9-c2> a dds:Component ;
-    dds:hasContent "`08. Microservices`"@ko ;
+    dds:hasContent "[08. 마이크로서비스](08-마이크로서비스.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r9-c3> a dds:Component ;
-    dds:hasContent "서비스 분리와 의존성 관리"@ko ;
+    dds:hasContent "모놀리스 vs MSA, Bounded Context, 동기/비동기 통신, 장애 전파, AI 서비스 분리 기준"@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-t02-readme/t3-r9-c4> a dds:Component ;
-    dds:hasContent "예정"@ko ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
