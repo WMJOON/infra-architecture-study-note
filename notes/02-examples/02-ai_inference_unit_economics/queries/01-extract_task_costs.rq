@@ -1,0 +1,41 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX abc:  <http://example.org/infra/abc#>
+
+SELECT ?task ?taskLabel ?monthlyVolume ?avgInputTokens ?avgOutputTokens
+       ?infraOverhead ?escalationRate ?escalationCost ?unitRevenue
+       ?modelLabel ?modelTier ?inputPrice ?outputPrice
+       ?activeAccounts ?monthlyARPU ?fixedPlatformCOGS
+       ?toolLabel ?toolCost ?callsPerReq
+WHERE {
+    ?task a abc:TaskType ;
+          rdfs:label ?taskLabel ;
+          abc:belongsToService ?svc ;
+          abc:usesModel ?model ;
+          abc:monthlyVolume ?monthlyVolume ;
+          abc:avgInputTokens ?avgInputTokens ;
+          abc:avgOutputTokens ?avgOutputTokens ;
+          abc:infraOverheadPerReqUSD ?infraOverhead ;
+          abc:escalationRate ?escalationRate ;
+          abc:escalationCostUSD ?escalationCost ;
+          abc:unitRevenueUSD ?unitRevenue .
+
+    ?svc a abc:ServiceEconomics ;
+         abc:activeAccounts ?activeAccounts ;
+         abc:monthlyARPUUSD ?monthlyARPU ;
+         abc:fixedPlatformCOGSUSD ?fixedPlatformCOGS .
+
+    ?model a abc:Model ;
+           rdfs:label ?modelLabel ;
+           abc:modelTier ?modelTier ;
+           abc:inputPricePer1MTokensUSD ?inputPrice ;
+           abc:outputPricePer1MTokensUSD ?outputPrice .
+
+    OPTIONAL {
+        ?task abc:hasActivityDriver ?driver .
+        ?driver abc:invokesTool ?tool ;
+                abc:callsPerRequest ?callsPerReq .
+        ?tool rdfs:label ?toolLabel ;
+              abc:toolCostPerCallUSD ?toolCost .
+    }
+}
+ORDER BY ?task ?toolLabel

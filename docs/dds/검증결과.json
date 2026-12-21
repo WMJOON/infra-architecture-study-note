@@ -2,8 +2,8 @@
   "repository": "infra-architecture-study-note",
   "design_system": "PlanningSystem",
   "lang": "ko",
-  "total": 34,
-  "pass": 34,
+  "total": 41,
+  "pass": 41,
   "fail": 0,
   "documents": [
     {
@@ -241,6 +241,55 @@
       "source": "notes/04-questions/01-베스천_우회_경로와_보안_위험.md",
       "ttl": "docs/dds/Q01-베스천_우회_경로와_보안_위험.ttl",
       "doc_id": "ia-q-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/README.md",
+      "ttl": "docs/dds/examples_README.ttl",
+      "doc_id": "ia-examples-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/01-network_traffic_cost/README.md",
+      "ttl": "docs/dds/EX01-network_traffic_cost.ttl",
+      "doc_id": "ia-ex-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/02-ai_inference_unit_economics/README.md",
+      "ttl": "docs/dds/EX02-ai_inference_unit_economics.ttl",
+      "doc_id": "ia-ex-02",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/03-gpu_vs_external_api/README.md",
+      "ttl": "docs/dds/EX03-gpu_vs_external_api.ttl",
+      "doc_id": "ia-ex-03",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/05-capacity_planning/README.md",
+      "ttl": "docs/dds/EX05-capacity_planning.ttl",
+      "doc_id": "ia-ex-05",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/06-model_routing_optimization/README.md",
+      "ttl": "docs/dds/EX06-model_routing_optimization.ttl",
+      "doc_id": "ia-ex-06",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/09-network_reachability/README.md",
+      "ttl": "docs/dds/EX09-network_reachability.ttl",
+      "doc_id": "ia-ex-09",
       "status": "PASS",
       "returncode": 0
     }

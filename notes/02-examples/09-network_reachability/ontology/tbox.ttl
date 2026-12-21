@@ -1,0 +1,82 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <http://example.org/infra/network#> .
+
+net:NetworkReachabilityOntology a owl:Ontology ;
+    rdfs:label "AI Agent VPC Network Reachability & Security Governance Ontology"@en ;
+    rdfs:comment "TBox defining VPC nodes, subnets, routes, firewall rules (R), security policies (P), and observed flow logs (O)."@en .
+
+# =============================================================================
+# Classes
+# =============================================================================
+
+net:NetworkNode a owl:Class ;
+    rdfs:label "Network Node"@en .
+
+net:Subnet a owl:Class ;
+    rdfs:label "Subnet"@en .
+
+net:Route a owl:Class ;
+    rdfs:label "Network Route"@en ;
+    rdfs:comment "L3 routing reachability between subnets or nodes."@en .
+
+net:FirewallRule a owl:Class ;
+    rdfs:label "Firewall Rule (Configured Reachable Set R)"@en ;
+    rdfs:comment "Actual configured security group / firewall allow rule."@en .
+
+net:SecurityPolicy a owl:Class ;
+    rdfs:label "Security Policy (Intended Permitted Set P)"@en ;
+    rdfs:comment "Approved zero-trust security policy specifying intended allowed pairs."@en .
+
+net:ObservedTraffic a owl:Class ;
+    rdfs:label "Observed Traffic (VPC Flow Logs O)"@en ;
+    rdfs:comment "Actual observed network traffic captured from VPC Flow Logs."@en .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+net:inSubnet a owl:ObjectProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range net:Subnet .
+
+net:sourceNode a owl:ObjectProperty ;
+    rdfs:range net:NetworkNode .
+
+net:targetNode a owl:ObjectProperty ;
+    rdfs:range net:NetworkNode .
+
+net:sourceSubnet a owl:ObjectProperty ;
+    rdfs:domain net:Route ;
+    rdfs:range net:Subnet .
+
+net:targetSubnet a owl:ObjectProperty ;
+    rdfs:domain net:Route ;
+    rdfs:range net:Subnet .
+
+# =============================================================================
+# Datatype Properties
+# =============================================================================
+
+net:nodeRole a owl:DatatypeProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range xsd:string .
+
+net:subnetTier a owl:DatatypeProperty ;
+    rdfs:domain net:Subnet ;
+    rdfs:range xsd:string .
+
+net:port a owl:DatatypeProperty ;
+    rdfs:range xsd:integer .
+
+net:protocol a owl:DatatypeProperty ;
+    rdfs:range xsd:string .
+
+net:dailyConnections a owl:DatatypeProperty ;
+    rdfs:domain net:ObservedTraffic ;
+    rdfs:range xsd:integer .
+
+net:ruleDescription a owl:DatatypeProperty ;
+    rdfs:range xsd:string .

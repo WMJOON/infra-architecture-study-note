@@ -1,0 +1,94 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cap:  <http://example.org/infra/capacity#> .
+
+cap:CapacityOntology a owl:Ontology ;
+    rdfs:label "AI Agent Inference Capacity Planning Ontology"@en ;
+    rdfs:comment "TBox defining compute resources, workload profiles, SLA constraints, and sizing candidates for M/M/c queueing and Monte Carlo capacity planning."@en .
+
+# =============================================================================
+# Classes
+# =============================================================================
+
+cap:ComputeResource a owl:Class ;
+    rdfs:label "Compute Resource"@en ;
+    rdfs:comment "A single GPU inference replica unit with a known service rate and monthly cost."@en .
+
+cap:WorkloadProfile a owl:Class ;
+    rdfs:label "Workload Profile"@en ;
+    rdfs:comment "Traffic arrival profile including mean arrival rate, peak-to-average ratio (PAR), and spike behavior."@en .
+
+cap:SLAConstraint a owl:Class ;
+    rdfs:label "SLA Constraint"@en ;
+    rdfs:comment "Service level objective thresholds for P95 latency and maximum headroom utilization."@en .
+
+cap:SizingCandidate a owl:Class ;
+    rdfs:label "Sizing Candidate"@en ;
+    rdfs:comment "A candidate cluster configuration specifying the number of GPU replicas."@en .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+cap:usesResource a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:ComputeResource .
+
+cap:evaluatesWorkload a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:WorkloadProfile .
+
+cap:subjectToSLA a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:SLAConstraint .
+
+# =============================================================================
+# Datatype Properties
+# =============================================================================
+
+cap:serviceRatePerSec a owl:DatatypeProperty ;
+    rdfs:domain cap:ComputeResource ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Single replica service rate mu (requests per second)."@en .
+
+cap:monthlyCostUSD a owl:DatatypeProperty ;
+    rdfs:domain cap:ComputeResource ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Monthly reserved cost per single GPU replica in USD."@en .
+
+cap:meanArrivalRatePerSec a owl:DatatypeProperty ;
+    rdfs:domain cap:WorkloadProfile ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Average arrival rate lambda_avg (requests per second)."@en .
+
+cap:peakToAverageRatio a owl:DatatypeProperty ;
+    rdfs:domain cap:WorkloadProfile ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Peak-to-Average Ratio (PAR) multiplier."@en .
+
+cap:spikeMultiplier a owl:DatatypeProperty ;
+    rdfs:domain cap:WorkloadProfile ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Transient micro-burst multiplier during peak traffic spikes."@en .
+
+cap:spikeProbability a owl:DatatypeProperty ;
+    rdfs:domain cap:WorkloadProfile ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Fraction of peak window time spent in transient spike regime."@en .
+
+cap:maxP95LatencySec a owl:DatatypeProperty ;
+    rdfs:domain cap:SLAConstraint ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Maximum allowed P95 total response latency in seconds."@en .
+
+cap:maxHeadroomUtilization a owl:DatatypeProperty ;
+    rdfs:domain cap:SLAConstraint ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "Maximum allowed cluster utilization rho for operational headroom (e.g., 0.70)."@en .
+
+cap:replicaCount a owl:DatatypeProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of GPU replicas c in the candidate cluster."@en .

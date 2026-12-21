@@ -1,0 +1,115 @@
+{
+  "example": "02-ai_inference_unit_economics",
+  "shacl_conforms": true,
+  "service_summary": {
+    "active_accounts": 1000,
+    "monthly_arpu_usd": 350.0,
+    "total_monthly_requests": 1000000,
+    "total_monthly_revenue_usd": 350000.0,
+    "total_variable_cost_usd": 216937.0,
+    "fixed_platform_cogs_usd": 25000.0,
+    "total_cogs_usd": 241937.0,
+    "contribution_margin_usd": 133063.0,
+    "contribution_margin_pct": 38.02,
+    "gross_margin_usd": 108063.0,
+    "gross_margin_pct": 30.88,
+    "blended_unit_cost_usd": 0.21694,
+    "cost_driver_breakdown_usd": {
+      "llm_tokens": 11487.0,
+      "tool_calls": 3100.0,
+      "infra_overhead": 1350.0,
+      "human_escalation": 201000.0
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "Task_SimpleFAQ",
+      "task_label": "Simple FAQ",
+      "model_tier": "Lite",
+      "monthly_volume": 600000,
+      "volume_share_pct": 60.0,
+      "unit_revenue_usd": 0.35,
+      "llm_token_cost_usd": 0.00027,
+      "tool_call_cost_usd": 0.0,
+      "infra_overhead_cost_usd": 0.0005,
+      "escalation_expected_cost_usd": 0.05,
+      "unit_total_cost_usd": 0.05077,
+      "unit_contribution_margin_usd": 0.29923,
+      "unit_contribution_margin_pct": 85.49,
+      "monthly_revenue_usd": 210000.0,
+      "monthly_variable_cost_usd": 30462.0,
+      "monthly_contribution_margin_usd": 179538.0,
+      "tools": []
+    },
+    {
+      "task_id": "Task_OrderInquiry",
+      "task_label": "Order Inquiry (Tool Call)",
+      "model_tier": "Mid",
+      "monthly_volume": 300000,
+      "volume_share_pct": 30.0,
+      "unit_revenue_usd": 0.35,
+      "llm_token_cost_usd": 0.00525,
+      "tool_call_cost_usd": 0.005,
+      "infra_overhead_cost_usd": 0.0015,
+      "escalation_expected_cost_usd": 0.24,
+      "unit_total_cost_usd": 0.25175,
+      "unit_contribution_margin_usd": 0.09825,
+      "unit_contribution_margin_pct": 28.07,
+      "monthly_revenue_usd": 105000.0,
+      "monthly_variable_cost_usd": 75525.0,
+      "monthly_contribution_margin_usd": 29475.0,
+      "tools": [
+        {
+          "tool_label": "Carrier Tracking API",
+          "calls_per_request": 1.0,
+          "cost_per_call_usd": 0.002,
+          "unit_cost_usd": 0.002
+        },
+        {
+          "tool_label": "Order Management API",
+          "calls_per_request": 1.0,
+          "cost_per_call_usd": 0.003,
+          "unit_cost_usd": 0.003
+        }
+      ]
+    },
+    {
+      "task_id": "Task_ComplexClaim",
+      "task_label": "Complex Claim (RAG + Multi-step Reasoning)",
+      "model_tier": "Frontier",
+      "monthly_volume": 100000,
+      "volume_share_pct": 10.0,
+      "unit_revenue_usd": 0.35,
+      "llm_token_cost_usd": 0.0975,
+      "tool_call_cost_usd": 0.016,
+      "infra_overhead_cost_usd": 0.006,
+      "escalation_expected_cost_usd": 0.99,
+      "unit_total_cost_usd": 1.1095,
+      "unit_contribution_margin_usd": -0.7595,
+      "unit_contribution_margin_pct": -217.0,
+      "monthly_revenue_usd": 35000.0,
+      "monthly_variable_cost_usd": 110950.0,
+      "monthly_contribution_margin_usd": -75950.0,
+      "tools": [
+        {
+          "tool_label": "CRM Ticket & Refund Write API",
+          "calls_per_request": 1.0,
+          "cost_per_call_usd": 0.005,
+          "unit_cost_usd": 0.005
+        },
+        {
+          "tool_label": "Enterprise Vector RAG Search",
+          "calls_per_request": 2.0,
+          "cost_per_call_usd": 0.004,
+          "unit_cost_usd": 0.008
+        },
+        {
+          "tool_label": "Refund & SLA Policy Rule Engine",
+          "calls_per_request": 1.0,
+          "cost_per_call_usd": 0.003,
+          "unit_cost_usd": 0.003
+        }
+      ]
+    }
+  ]
+}

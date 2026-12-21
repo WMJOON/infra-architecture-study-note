@@ -1,0 +1,25 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX mr:   <http://example.org/infra/model-routing#>
+
+SELECT ?taskOrder ?taskLabel ?monthlyDemand ?tierOrder ?modelLabel ?costPerRequest ?quotaCap ?successRate ?latencySec ?minSuccessRate ?maxAvgLatency
+WHERE {
+    ?perf a mr:RoutingPerformance ;
+          mr:forTask ?task ;
+          mr:usesModel ?model ;
+          mr:successRate ?successRate ;
+          mr:latencySec ?latencySec .
+
+    ?task rdfs:label ?taskLabel ;
+          mr:taskOrder ?taskOrder ;
+          mr:monthlyDemand ?monthlyDemand .
+
+    ?model rdfs:label ?modelLabel ;
+           mr:tierOrder ?tierOrder ;
+           mr:costPerRequestUSD ?costPerRequest ;
+           mr:monthlyQuotaCap ?quotaCap .
+
+    ?qc a mr:QualityConstraint ;
+        mr:minOverallSuccessRate ?minSuccessRate ;
+        mr:maxAvgLatencySec ?maxAvgLatency .
+}
+ORDER BY ASC(?taskOrder) ASC(?tierOrder)

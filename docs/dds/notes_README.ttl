@@ -30,7 +30,8 @@ doc:ia-notes-readme a dds:Document ;
 <https://example.org/data/component/ia-notes-readme/t3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r1>,
         <https://example.org/data/component/ia-notes-readme/t3-r2>,
-        <https://example.org/data/component/ia-notes-readme/t3-r3> ;
+        <https://example.org/data/component/ia-notes-readme/t3-r3>,
+        <https://example.org/data/component/ia-notes-readme/t3-r4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -99,21 +100,49 @@ doc:ia-notes-readme a dds:Document ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-notes-readme/t3-r3-c1> a dds:Component ;
-    dds:hasContent "**`04-questions/`**"@ko ;
+    dds:hasContent "**`02-examples/`**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t3-r3-c2> a dds:Component ;
-    dds:hasContent "1편 (지속 추가)"@ko ;
+    dds:hasContent "4트랙 16개 로드맵 (6종 실행 예제 완료)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t3-r3-c3> a dds:Component ;
-    dds:hasContent "학습 중 떠오른 꼬리 질문 · 개념 경계 비교 · 실무 보안 의문 Q&A"@ko ;
+    dds:hasContent "온톨로지(TTL·SHACL·SPARQL) + Python/SciPy 정량 의사결정 번들 + pytest"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "[실전 의사결정 예제](02-examples/README.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r4-c1>,
+        <https://example.org/data/component/ia-notes-readme/t3-r4-c2>,
+        <https://example.org/data/component/ia-notes-readme/t3-r4-c3>,
+        <https://example.org/data/component/ia-notes-readme/t3-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-notes-readme/t3-r4-c1> a dds:Component ;
+    dds:hasContent "**`04-questions/`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r4-c2> a dds:Component ;
+    dds:hasContent "1편 (지속 추가)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r4-c3> a dds:Component ;
+    dds:hasContent "학습 중 떠오른 꼬리 질문 · 개념 경계 비교 · 실무 보안 의문 Q&A"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r4-c4> a dds:Component ;
     dds:hasContent "[꼬리 질문 목록](04-questions/README.md)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

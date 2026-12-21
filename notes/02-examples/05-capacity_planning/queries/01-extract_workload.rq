@@ -1,0 +1,24 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX cap:  <http://example.org/infra/capacity#>
+
+SELECT ?candidateLabel ?replicaCount ?unitCostUSD ?serviceRate ?meanArrivalRate ?par ?spikeMultiplier ?spikeProb ?maxP95Latency ?maxUtilization
+WHERE {
+    ?candidate a cap:SizingCandidate ;
+               rdfs:label ?candidateLabel ;
+               cap:replicaCount ?replicaCount ;
+               cap:usesResource ?resource ;
+               cap:evaluatesWorkload ?workload ;
+               cap:subjectToSLA ?sla .
+
+    ?resource cap:serviceRatePerSec ?serviceRate ;
+              cap:monthlyCostUSD ?unitCostUSD .
+
+    ?workload cap:meanArrivalRatePerSec ?meanArrivalRate ;
+              cap:peakToAverageRatio ?par ;
+              cap:spikeMultiplier ?spikeMultiplier ;
+              cap:spikeProbability ?spikeProb .
+
+    ?sla cap:maxP95LatencySec ?maxP95Latency ;
+         cap:maxHeadroomUtilization ?maxUtilization .
+}
+ORDER BY ASC(?replicaCount)

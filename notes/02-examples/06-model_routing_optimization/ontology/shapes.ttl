@@ -1,0 +1,83 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mr:  <http://example.org/infra/model-routing#> .
+
+mr:ModelTierShape a sh:NodeShape ;
+    sh:targetClass mr:ModelTier ;
+    sh:property [
+        sh:path mr:costPerRequestUSD ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "ModelTier must have a positive costPerRequestUSD." ;
+    ] ;
+    sh:property [
+        sh:path mr:monthlyQuotaCap ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "ModelTier must have monthlyQuotaCap >= 1." ;
+    ] .
+
+mr:TaskTypeShape a sh:NodeShape ;
+    sh:targetClass mr:TaskType ;
+    sh:property [
+        sh:path mr:monthlyDemand ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "TaskType must have monthlyDemand >= 1." ;
+    ] .
+
+mr:RoutingPerformanceShape a sh:NodeShape ;
+    sh:targetClass mr:RoutingPerformance ;
+    sh:property [
+        sh:path mr:forTask ;
+        sh:class mr:TaskType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path mr:usesModel ;
+        sh:class mr:ModelTier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path mr:successRate ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "successRate must be in [0.0, 1.0]." ;
+    ] ;
+    sh:property [
+        sh:path mr:latencySec ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "latencySec must be > 0." ;
+    ] .
+
+mr:QualityConstraintShape a sh:NodeShape ;
+    sh:targetClass mr:QualityConstraint ;
+    sh:property [
+        sh:path mr:minOverallSuccessRate ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+    ] ;
+    sh:property [
+        sh:path mr:maxAvgLatencySec ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+    ] .

@@ -1,0 +1,175 @@
+{
+  "example": "03-gpu_vs_external_api",
+  "shacl_conforms": true,
+  "parameters": {
+    "avg_input_tokens_per_req": 1500,
+    "avg_output_tokens_per_req": 500,
+    "avg_total_tokens_per_req": 2000,
+    "api_variable_cost_per_req_usd": 0.003,
+    "gpu_variable_cost_per_req_usd": 0.0002,
+    "gpu_base_fixed_monthly_usd": 15000.0,
+    "gpu_cluster_lease_usd": 10080.0,
+    "mlops_fixed_monthly_usd": 4920.0,
+    "gpu_max_monthly_req_at_100pct": 12000000,
+    "baseline_utilization_pct": 60
+  },
+  "single_cluster_bep": {
+    "exact_requests_per_month": 5357142.86,
+    "requests_per_month": 5357143,
+    "tokens_per_month": 10714286000,
+    "billions_tokens_per_month": 10.714
+  },
+  "cost_curve_baseline_60pct": [
+    {
+      "monthly_requests": 500000,
+      "monthly_requests_m": 0.5,
+      "monthly_tokens_b": 1.0,
+      "external_api_cost_usd": 1500.0,
+      "self_hosted_gpu_cost_usd": 15100.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": -13600.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 1000000,
+      "monthly_requests_m": 1.0,
+      "monthly_tokens_b": 2.0,
+      "external_api_cost_usd": 3000.0,
+      "self_hosted_gpu_cost_usd": 15200.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": -12200.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 2000000,
+      "monthly_requests_m": 2.0,
+      "monthly_tokens_b": 4.0,
+      "external_api_cost_usd": 6000.0,
+      "self_hosted_gpu_cost_usd": 15400.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": -9400.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 3000000,
+      "monthly_requests_m": 3.0,
+      "monthly_tokens_b": 6.0,
+      "external_api_cost_usd": 9000.0,
+      "self_hosted_gpu_cost_usd": 15600.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": -6600.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 5000000,
+      "monthly_requests_m": 5.0,
+      "monthly_tokens_b": 10.0,
+      "external_api_cost_usd": 15000.0,
+      "self_hosted_gpu_cost_usd": 16000.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": -1000.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 6000000,
+      "monthly_requests_m": 6.0,
+      "monthly_tokens_b": 12.0,
+      "external_api_cost_usd": 18000.0,
+      "self_hosted_gpu_cost_usd": 16200.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": 1800.0,
+      "recommended_option": "Self-Hosted GPU"
+    },
+    {
+      "monthly_requests": 7000000,
+      "monthly_requests_m": 7.0,
+      "monthly_tokens_b": 14.0,
+      "external_api_cost_usd": 21000.0,
+      "self_hosted_gpu_cost_usd": 16400.0,
+      "gpu_clusters_needed": 1,
+      "monthly_saving_with_gpu_usd": 4600.0,
+      "recommended_option": "Self-Hosted GPU"
+    },
+    {
+      "monthly_requests": 8000000,
+      "monthly_requests_m": 8.0,
+      "monthly_tokens_b": 16.0,
+      "external_api_cost_usd": 24000.0,
+      "self_hosted_gpu_cost_usd": 26680.0,
+      "gpu_clusters_needed": 2,
+      "monthly_saving_with_gpu_usd": -2680.0,
+      "recommended_option": "External API"
+    },
+    {
+      "monthly_requests": 10000000,
+      "monthly_requests_m": 10.0,
+      "monthly_tokens_b": 20.0,
+      "external_api_cost_usd": 30000.0,
+      "self_hosted_gpu_cost_usd": 27080.0,
+      "gpu_clusters_needed": 2,
+      "monthly_saving_with_gpu_usd": 2920.0,
+      "recommended_option": "Self-Hosted GPU"
+    },
+    {
+      "monthly_requests": 15000000,
+      "monthly_requests_m": 15.0,
+      "monthly_tokens_b": 30.0,
+      "external_api_cost_usd": 45000.0,
+      "self_hosted_gpu_cost_usd": 38160.0,
+      "gpu_clusters_needed": 3,
+      "monthly_saving_with_gpu_usd": 6840.0,
+      "recommended_option": "Self-Hosted GPU"
+    },
+    {
+      "monthly_requests": 20000000,
+      "monthly_requests_m": 20.0,
+      "monthly_tokens_b": 40.0,
+      "external_api_cost_usd": 60000.0,
+      "self_hosted_gpu_cost_usd": 39160.0,
+      "gpu_clusters_needed": 3,
+      "monthly_saving_with_gpu_usd": 20840.0,
+      "recommended_option": "Self-Hosted GPU"
+    }
+  ],
+  "utilization_sensitivity": [
+    {
+      "utilization_pct": 40,
+      "effective_capacity_per_cluster_req": 4800000,
+      "bep_clusters_required": 2,
+      "bep_fixed_cost_usd": 25080.0,
+      "bep_requests_per_month": 8957143,
+      "bep_tokens_per_month": 17914286000,
+      "bep_billions_tokens_per_month": 17.914,
+      "monthly_cost_at_10m_api_usd": 30000.0,
+      "monthly_cost_at_10m_gpu_usd": 37160.0,
+      "clusters_at_10m": 3,
+      "monthly_saving_at_10m_usd": -7160.0
+    },
+    {
+      "utilization_pct": 60,
+      "effective_capacity_per_cluster_req": 7200000,
+      "bep_clusters_required": 1,
+      "bep_fixed_cost_usd": 15000.0,
+      "bep_requests_per_month": 5357143,
+      "bep_tokens_per_month": 10714286000,
+      "bep_billions_tokens_per_month": 10.714,
+      "monthly_cost_at_10m_api_usd": 30000.0,
+      "monthly_cost_at_10m_gpu_usd": 27080.0,
+      "clusters_at_10m": 2,
+      "monthly_saving_at_10m_usd": 2920.0
+    },
+    {
+      "utilization_pct": 80,
+      "effective_capacity_per_cluster_req": 9600000,
+      "bep_clusters_required": 1,
+      "bep_fixed_cost_usd": 15000.0,
+      "bep_requests_per_month": 5357143,
+      "bep_tokens_per_month": 10714286000,
+      "bep_billions_tokens_per_month": 10.714,
+      "monthly_cost_at_10m_api_usd": 30000.0,
+      "monthly_cost_at_10m_gpu_usd": 27080.0,
+      "clusters_at_10m": 2,
+      "monthly_saving_at_10m_usd": 2920.0
+    }
+  ]
+}

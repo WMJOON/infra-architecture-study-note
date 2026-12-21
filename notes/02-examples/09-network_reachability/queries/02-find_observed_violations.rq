@@ -1,0 +1,25 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX net:  <http://example.org/infra/network#>
+
+# Detect O - P: Observed VPC Flow Log traffic that violates SecurityPolicy
+SELECT ?obs ?srcLabel ?dstLabel ?port ?protocol ?dailyConnections
+WHERE {
+    ?obs a net:ObservedTraffic ;
+         net:sourceNode ?src ;
+         net:targetNode ?dst ;
+         net:port ?port ;
+         net:protocol ?protocol ;
+         net:dailyConnections ?dailyConnections .
+
+    ?src rdfs:label ?srcLabel .
+    ?dst rdfs:label ?dstLabel .
+
+    FILTER NOT EXISTS {
+        ?pol a net:SecurityPolicy ;
+             net:sourceNode ?src ;
+             net:targetNode ?dst ;
+             net:port ?port ;
+             net:protocol ?protocol .
+    }
+}
+ORDER BY DESC(?dailyConnections) ?srcLabel ?dstLabel

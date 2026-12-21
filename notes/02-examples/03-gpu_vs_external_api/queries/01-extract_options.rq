@@ -1,0 +1,32 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX bep:  <http://example.org/infra/bep#>
+
+SELECT ?option ?optionLabel ?optionType
+       ?resLabel ?gpuCount ?maxMonthlyReq ?baselineUtil
+       ?planLabel ?gpuLease ?mlopsFixed ?inPrice ?outPrice ?varOps
+       ?workloadLabel ?avgInTokens ?avgOutTokens
+WHERE {
+    ?option a bep:InfrastructureOption ;
+            rdfs:label ?optionLabel ;
+            bep:optionType ?optionType ;
+            bep:usesResource ?res ;
+            bep:hasPricingPlan ?plan ;
+            bep:servesWorkload ?wl .
+
+    ?res rdfs:label ?resLabel ;
+         bep:gpuCountPerCluster ?gpuCount ;
+         bep:maxMonthlyRequestsAt100Pct ?maxMonthlyReq ;
+         bep:baselineUtilization ?baselineUtil .
+
+    ?plan rdfs:label ?planLabel ;
+          bep:gpuClusterMonthlyLeaseUSD ?gpuLease ;
+          bep:mlopsFixedMonthlyCostUSD ?mlopsFixed ;
+          bep:inputPricePer1MTokensUSD ?inPrice ;
+          bep:outputPricePer1MTokensUSD ?outPrice ;
+          bep:variableOpsCostPerReqUSD ?varOps .
+
+    ?wl rdfs:label ?workloadLabel ;
+        bep:avgInputTokensPerReq ?avgInTokens ;
+        bep:avgOutputTokensPerReq ?avgOutTokens .
+}
+ORDER BY ?optionType

@@ -1,0 +1,80 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <http://example.org/infra/network#> .
+
+net:DataFlowShape a sh:NodeShape ;
+    sh:targetClass net:DataFlow ;
+    sh:property [
+        sh:path net:belongsToOption ;
+        sh:class net:ArchitectureOption ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every DataFlow must belong to exactly one ArchitectureOption." ;
+    ] ;
+    sh:property [
+        sh:path net:sourceNode ;
+        sh:class net:NetworkNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every DataFlow must reference a valid source NetworkNode." ;
+    ] ;
+    sh:property [
+        sh:path net:targetNode ;
+        sh:class net:NetworkNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every DataFlow must reference a valid target NetworkNode." ;
+    ] ;
+    sh:property [
+        sh:path net:usesPricingRule ;
+        sh:class net:PricingRule ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every DataFlow must reference a valid PricingRule." ;
+    ] ;
+    sh:property [
+        sh:path net:monthlyVolumeGB ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "DataFlow monthlyVolumeGB must be strictly positive (> 0)." ;
+    ] .
+
+net:PricingRuleShape a sh:NodeShape ;
+    sh:targetClass net:PricingRule ;
+    sh:property [
+        sh:path net:unitPricePerGB ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:message "PricingRule unitPricePerGB must be non-negative (>= 0)." ;
+    ] ;
+    sh:property [
+        sh:path net:fixedMonthlyFeeUSD ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0 ;
+        sh:message "PricingRule fixedMonthlyFeeUSD must be non-negative (>= 0)." ;
+    ] .
+
+net:NetworkNodeShape a sh:NodeShape ;
+    sh:targetClass net:NetworkNode ;
+    sh:property [
+        sh:path net:locatedInRegion ;
+        sh:class net:Region ;
+        sh:minCount 1 ;
+        sh:message "Every NetworkNode must be located in a valid Region." ;
+    ] .
+
+net:ArchitectureOptionShape a sh:NodeShape ;
+    sh:targetClass net:ArchitectureOption ;
+    sh:property [
+        sh:path net:monthlyRequests ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "ArchitectureOption monthlyRequests must be a positive integer." ;
+    ] .

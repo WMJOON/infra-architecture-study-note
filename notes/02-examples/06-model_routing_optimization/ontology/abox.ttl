@@ -1,0 +1,117 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mr:   <http://example.org/infra/model-routing#> .
+
+# =============================================================================
+# Model Tiers (Small $0.001, Mid $0.004, Large $0.015 per request)
+# =============================================================================
+
+mr:Model_Small a mr:ModelTier ;
+    rdfs:label "Small" ;
+    mr:tierOrder 1 ;
+    mr:costPerRequestUSD "0.001"^^xsd:decimal ;
+    mr:monthlyQuotaCap 600000 .
+
+mr:Model_Mid a mr:ModelTier ;
+    rdfs:label "Mid" ;
+    mr:tierOrder 2 ;
+    mr:costPerRequestUSD "0.004"^^xsd:decimal ;
+    mr:monthlyQuotaCap 500000 .
+
+mr:Model_Large a mr:ModelTier ;
+    rdfs:label "Large" ;
+    mr:tierOrder 3 ;
+    mr:costPerRequestUSD "0.015"^^xsd:decimal ;
+    mr:monthlyQuotaCap 1000000 .
+
+# =============================================================================
+# Task Types (Total = 1,000,000 req/month)
+# =============================================================================
+
+mr:Task_SimpleFAQ a mr:TaskType ;
+    rdfs:label "Simple FAQ" ;
+    mr:taskOrder 1 ;
+    mr:monthlyDemand 500000 ;
+    mr:demandShare "0.50"^^xsd:decimal .
+
+mr:Task_OrderTool a mr:TaskType ;
+    rdfs:label "Order/Tool" ;
+    mr:taskOrder 2 ;
+    mr:monthlyDemand 350000 ;
+    mr:demandShare "0.35"^^xsd:decimal .
+
+mr:Task_ComplexReasoning a mr:TaskType ;
+    rdfs:label "Complex Reasoning" ;
+    mr:taskOrder 3 ;
+    mr:monthlyDemand 150000 ;
+    mr:demandShare "0.15"^^xsd:decimal .
+
+# =============================================================================
+# Global Quality & Latency Constraints
+# =============================================================================
+
+mr:ProductionQualityPolicy a mr:QualityConstraint ;
+    rdfs:label "AI Agent Routing SLA" ;
+    mr:minOverallSuccessRate "0.92"^^xsd:decimal ;
+    mr:maxAvgLatencySec "1.50"^^xsd:decimal .
+
+# =============================================================================
+# Routing Performance Matrix (3 Tasks x 3 Models = 9 Pairs)
+# =============================================================================
+
+# Simple FAQ
+mr:Perf_SimpleFAQ_Small a mr:RoutingPerformance ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Small ;
+    mr:successRate "0.94"^^xsd:decimal ;
+    mr:latencySec "0.40"^^xsd:decimal .
+
+mr:Perf_SimpleFAQ_Mid a mr:RoutingPerformance ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Mid ;
+    mr:successRate "0.97"^^xsd:decimal ;
+    mr:latencySec "0.90"^^xsd:decimal .
+
+mr:Perf_SimpleFAQ_Large a mr:RoutingPerformance ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Large ;
+    mr:successRate "0.99"^^xsd:decimal ;
+    mr:latencySec "1.80"^^xsd:decimal .
+
+# Order/Tool
+mr:Perf_OrderTool_Small a mr:RoutingPerformance ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Small ;
+    mr:successRate "0.78"^^xsd:decimal ;
+    mr:latencySec "0.60"^^xsd:decimal .
+
+mr:Perf_OrderTool_Mid a mr:RoutingPerformance ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Mid ;
+    mr:successRate "0.92"^^xsd:decimal ;
+    mr:latencySec "1.30"^^xsd:decimal .
+
+mr:Perf_OrderTool_Large a mr:RoutingPerformance ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Large ;
+    mr:successRate "0.97"^^xsd:decimal ;
+    mr:latencySec "2.40"^^xsd:decimal .
+
+# Complex Reasoning
+mr:Perf_ComplexReasoning_Small a mr:RoutingPerformance ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Small ;
+    mr:successRate "0.52"^^xsd:decimal ;
+    mr:latencySec "0.90"^^xsd:decimal .
+
+mr:Perf_ComplexReasoning_Mid a mr:RoutingPerformance ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Mid ;
+    mr:successRate "0.80"^^xsd:decimal ;
+    mr:latencySec "1.80"^^xsd:decimal .
+
+mr:Perf_ComplexReasoning_Large a mr:RoutingPerformance ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Large ;
+    mr:successRate "0.95"^^xsd:decimal ;
+    mr:latencySec "3.20"^^xsd:decimal .

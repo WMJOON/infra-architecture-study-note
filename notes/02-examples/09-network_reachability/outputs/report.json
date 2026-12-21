@@ -1,0 +1,169 @@
+{
+  "example": "09-network_reachability",
+  "before_remediation": {
+    "state": "misconfigured_before_remediation",
+    "abox_file": "abox.ttl",
+    "shacl_conforms": false,
+    "shacl_violation_count": 2,
+    "shacl_violations": [
+      {
+        "focus_node": "FW_MISCONFIG_Internet_LegacyAdmin",
+        "shape": "NoDirectPublicSSHExceptBastionShape",
+        "message": "Direct SSH (port 22) from ExternalZone is forbidden except to Bastion."
+      },
+      {
+        "focus_node": "ProdDB",
+        "shape": "DataSubnetNoUnapprovedTwoHopBypassShape",
+        "message": "DataSubnet node is reachable from ExternalZone via an unapproved intermediate node (Bastion bypass)."
+      }
+    ],
+    "sets": {
+      "R_minus_P_unauthorized_rules": [
+        {
+          "rule_id": "FW_MISCONFIG_Internet_LegacyAdmin",
+          "source": "Internet",
+          "target": "LegacyAdminServer",
+          "port": 22,
+          "protocol": "TCP"
+        },
+        {
+          "rule_id": "FW_MISCONFIG_LegacyAdmin_ProdDB",
+          "source": "LegacyAdminServer",
+          "target": "ProdDB",
+          "port": 5432,
+          "protocol": "TCP"
+        }
+      ],
+      "P_minus_R_blocked_policies": [
+        {
+          "policy_id": "Pol_Bastion_LLM",
+          "source": "Bastion",
+          "target": "LLMServer",
+          "port": 22,
+          "protocol": "TCP"
+        }
+      ],
+      "O_minus_P_observed_violations": [
+        {
+          "flow_id": "Obs_VIOLATION_Internet_LegacyAdmin",
+          "source": "Internet",
+          "target": "LegacyAdminServer",
+          "port": 22,
+          "protocol": "TCP",
+          "daily_connections": 142
+        },
+        {
+          "flow_id": "Obs_VIOLATION_LegacyAdmin_ProdDB",
+          "source": "LegacyAdminServer",
+          "target": "ProdDB",
+          "port": 5432,
+          "protocol": "TCP",
+          "daily_connections": 38
+        }
+      ]
+    },
+    "multihop_internet_to_proddb": {
+      "total_reachable_paths": 5,
+      "total_permitted_paths": 3,
+      "unauthorized_bypass_paths": [
+        {
+          "path_summary": "Internet --(:22)--> Bastion --(:22)--> LegacyAdminServer --(:5432)--> ProdDB",
+          "hops": [
+            {
+              "from": "Internet",
+              "to": "Bastion",
+              "port": 22,
+              "protocol": "TCP"
+            },
+            {
+              "from": "Bastion",
+              "to": "LegacyAdminServer",
+              "port": 22,
+              "protocol": "TCP"
+            },
+            {
+              "from": "LegacyAdminServer",
+              "to": "ProdDB",
+              "port": 5432,
+              "protocol": "TCP"
+            }
+          ],
+          "hop_count": 3,
+          "bypasses_bastion": false,
+          "bypasses_load_balancer": true
+        },
+        {
+          "path_summary": "Internet --(:22)--> LegacyAdminServer --(:5432)--> ProdDB",
+          "hops": [
+            {
+              "from": "Internet",
+              "to": "LegacyAdminServer",
+              "port": 22,
+              "protocol": "TCP"
+            },
+            {
+              "from": "LegacyAdminServer",
+              "to": "ProdDB",
+              "port": 5432,
+              "protocol": "TCP"
+            }
+          ],
+          "hop_count": 2,
+          "bypasses_bastion": true,
+          "bypasses_load_balancer": true
+        }
+      ],
+      "all_reachable_path_summaries": [
+        "Internet --(:22)--> Bastion --(:22)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB",
+        "Internet --(:22)--> Bastion --(:22)--> LegacyAdminServer --(:5432)--> ProdDB",
+        "Internet --(:22)--> Bastion --(:5432)--> ProdDB",
+        "Internet --(:22)--> LegacyAdminServer --(:5432)--> ProdDB",
+        "Internet --(:443)--> LoadBalancer --(:8080)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB"
+      ],
+      "all_permitted_path_summaries": [
+        "Internet --(:22)--> Bastion --(:22)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB",
+        "Internet --(:22)--> Bastion --(:5432)--> ProdDB",
+        "Internet --(:443)--> LoadBalancer --(:8080)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB"
+      ]
+    }
+  },
+  "after_remediation": {
+    "state": "remediated_after_fix",
+    "abox_file": "abox_remediated.ttl",
+    "shacl_conforms": true,
+    "shacl_violation_count": 0,
+    "shacl_violations": [],
+    "sets": {
+      "R_minus_P_unauthorized_rules": [],
+      "P_minus_R_blocked_policies": [],
+      "O_minus_P_observed_violations": []
+    },
+    "multihop_internet_to_proddb": {
+      "total_reachable_paths": 3,
+      "total_permitted_paths": 3,
+      "unauthorized_bypass_paths": [],
+      "all_reachable_path_summaries": [
+        "Internet --(:22)--> Bastion --(:22)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB",
+        "Internet --(:22)--> Bastion --(:5432)--> ProdDB",
+        "Internet --(:443)--> LoadBalancer --(:8080)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB"
+      ],
+      "all_permitted_path_summaries": [
+        "Internet --(:22)--> Bastion --(:22)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB",
+        "Internet --(:22)--> Bastion --(:5432)--> ProdDB",
+        "Internet --(:443)--> LoadBalancer --(:8080)--> AppAPI --(:8081)--> AgentOrchestrator --(:5432)--> ProdDB"
+      ]
+    }
+  },
+  "summary": {
+    "before_shacl_conforms": false,
+    "before_r_minus_p_count": 2,
+    "before_p_minus_r_count": 1,
+    "before_o_minus_p_count": 2,
+    "before_bypass_path_count": 2,
+    "after_shacl_conforms": true,
+    "after_r_minus_p_count": 0,
+    "after_p_minus_r_count": 0,
+    "after_o_minus_p_count": 0,
+    "after_bypass_path_count": 0
+  }
+}

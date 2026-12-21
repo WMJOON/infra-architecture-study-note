@@ -1,0 +1,24 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX net:  <http://example.org/infra/network#>
+
+# Detect P - R: Intended SecurityPolicy pairs that are currently blocked (missing FirewallRule)
+SELECT ?pol ?srcLabel ?dstLabel ?port ?protocol
+WHERE {
+    ?pol a net:SecurityPolicy ;
+         net:sourceNode ?src ;
+         net:targetNode ?dst ;
+         net:port ?port ;
+         net:protocol ?protocol .
+
+    ?src rdfs:label ?srcLabel .
+    ?dst rdfs:label ?dstLabel .
+
+    FILTER NOT EXISTS {
+        ?rule a net:FirewallRule ;
+              net:sourceNode ?src ;
+              net:targetNode ?dst ;
+              net:port ?port ;
+              net:protocol ?protocol .
+    }
+}
+ORDER BY ?srcLabel ?dstLabel ?port

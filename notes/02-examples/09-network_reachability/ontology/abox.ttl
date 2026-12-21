@@ -1,0 +1,310 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <http://example.org/infra/network#> .
+
+# =============================================================================
+# Subnets
+# =============================================================================
+
+net:ExternalZone a net:Subnet ;
+    rdfs:label "External Zone (Internet)" ;
+    net:subnetTier "external" .
+
+net:PublicSubnet a net:Subnet ;
+    rdfs:label "Public Subnet (DMZ)" ;
+    net:subnetTier "public" .
+
+net:AppSubnet a net:Subnet ;
+    rdfs:label "App Subnet (Private)" ;
+    net:subnetTier "app" .
+
+net:InferenceSubnet a net:Subnet ;
+    rdfs:label "Inference Subnet (Private GPU)" ;
+    net:subnetTier "inference" .
+
+net:DataSubnet a net:Subnet ;
+    rdfs:label "Data Subnet (Restricted)" ;
+    net:subnetTier "data" .
+
+# =============================================================================
+# Network Nodes (8 Nodes)
+# =============================================================================
+
+net:Internet a net:NetworkNode ;
+    rdfs:label "Internet" ;
+    net:inSubnet net:ExternalZone ;
+    net:nodeRole "external" .
+
+net:LoadBalancer a net:NetworkNode ;
+    rdfs:label "LoadBalancer" ;
+    net:inSubnet net:PublicSubnet ;
+    net:nodeRole "ingress" .
+
+net:Bastion a net:NetworkNode ;
+    rdfs:label "Bastion" ;
+    net:inSubnet net:PublicSubnet ;
+    net:nodeRole "bastion" .
+
+net:AppAPI a net:NetworkNode ;
+    rdfs:label "AppAPI" ;
+    net:inSubnet net:AppSubnet ;
+    net:nodeRole "application" .
+
+net:AgentOrchestrator a net:NetworkNode ;
+    rdfs:label "AgentOrchestrator" ;
+    net:inSubnet net:AppSubnet ;
+    net:nodeRole "orchestrator" .
+
+net:LegacyAdminServer a net:NetworkNode ;
+    rdfs:label "LegacyAdminServer" ;
+    net:inSubnet net:AppSubnet ;
+    net:nodeRole "legacy-admin" .
+
+net:LLMServer a net:NetworkNode ;
+    rdfs:label "LLMServer" ;
+    net:inSubnet net:InferenceSubnet ;
+    net:nodeRole "inference" .
+
+net:ProdDB a net:NetworkNode ;
+    rdfs:label "ProdDB" ;
+    net:inSubnet net:DataSubnet ;
+    net:nodeRole "database" .
+
+# =============================================================================
+# L3 Routes
+# =============================================================================
+
+net:Route_Ext_Pub a net:Route ;
+    net:sourceSubnet net:ExternalZone ;
+    net:targetSubnet net:PublicSubnet .
+
+net:Route_Pub_App a net:Route ;
+    net:sourceSubnet net:PublicSubnet ;
+    net:targetSubnet net:AppSubnet .
+
+net:Route_App_Inf a net:Route ;
+    net:sourceSubnet net:AppSubnet ;
+    net:targetSubnet net:InferenceSubnet .
+
+net:Route_App_Data a net:Route ;
+    net:sourceSubnet net:AppSubnet ;
+    net:targetSubnet net:DataSubnet .
+
+net:Route_Pub_Data a net:Route ;
+    net:sourceSubnet net:PublicSubnet ;
+    net:targetSubnet net:DataSubnet .
+
+net:Route_Pub_Inf a net:Route ;
+    net:sourceSubnet net:PublicSubnet ;
+    net:targetSubnet net:InferenceSubnet .
+
+# =============================================================================
+# Security Policies (Intended Permitted Set P)
+# =============================================================================
+
+net:Pol_Internet_LB a net:SecurityPolicy ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:LoadBalancer ;
+    net:port 443 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Public HTTPS ingress to LoadBalancer" .
+
+net:Pol_Internet_Bastion a net:SecurityPolicy ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:Bastion ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Approved SSH ingress via Bastion only" .
+
+net:Pol_LB_AppAPI a net:SecurityPolicy ;
+    net:sourceNode net:LoadBalancer ;
+    net:targetNode net:AppAPI ;
+    net:port 8080 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "LoadBalancer forwards API traffic to AppAPI" .
+
+net:Pol_AppAPI_Orchestrator a net:SecurityPolicy ;
+    net:sourceNode net:AppAPI ;
+    net:targetNode net:AgentOrchestrator ;
+    net:port 8081 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "AppAPI invokes AI Agent Orchestrator" .
+
+net:Pol_Orchestrator_LLM a net:SecurityPolicy ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:LLMServer ;
+    net:port 8000 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Orchestrator calls internal LLMServer" .
+
+net:Pol_Orchestrator_ProdDB a net:SecurityPolicy ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Orchestrator queries ProdDB" .
+
+net:Pol_Bastion_AppAPI a net:SecurityPolicy ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:AppAPI ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Admin SSH from Bastion to AppAPI" .
+
+net:Pol_Bastion_LegacyAdmin a net:SecurityPolicy ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:LegacyAdminServer ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "Admin SSH from Bastion to LegacyAdminServer" .
+
+net:Pol_Bastion_ProdDB a net:SecurityPolicy ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "DBA tunnel from Bastion to ProdDB" .
+
+net:Pol_Bastion_LLM a net:SecurityPolicy ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:LLMServer ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "MLOps SSH maintenance from Bastion to LLMServer (currently missing in FW -> P - R)" .
+
+# =============================================================================
+# Firewall Rules (Actual Configured Set R) — WITH INTENTIONAL MISCONFIGURATIONS
+# =============================================================================
+
+net:FW_Internet_LB a net:FirewallRule ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:LoadBalancer ;
+    net:port 443 ;
+    net:protocol "TCP" .
+
+net:FW_Internet_Bastion a net:FirewallRule ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:Bastion ;
+    net:port 22 ;
+    net:protocol "TCP" .
+
+net:FW_LB_AppAPI a net:FirewallRule ;
+    net:sourceNode net:LoadBalancer ;
+    net:targetNode net:AppAPI ;
+    net:port 8080 ;
+    net:protocol "TCP" .
+
+net:FW_AppAPI_Orchestrator a net:FirewallRule ;
+    net:sourceNode net:AppAPI ;
+    net:targetNode net:AgentOrchestrator ;
+    net:port 8081 ;
+    net:protocol "TCP" .
+
+net:FW_Orchestrator_LLM a net:FirewallRule ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:LLMServer ;
+    net:port 8000 ;
+    net:protocol "TCP" .
+
+net:FW_Orchestrator_ProdDB a net:FirewallRule ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" .
+
+net:FW_Bastion_AppAPI a net:FirewallRule ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:AppAPI ;
+    net:port 22 ;
+    net:protocol "TCP" .
+
+net:FW_Bastion_LegacyAdmin a net:FirewallRule ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:LegacyAdminServer ;
+    net:port 22 ;
+    net:protocol "TCP" .
+
+net:FW_Bastion_ProdDB a net:FirewallRule ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" .
+
+# [MISCONFIGURATION 1] Direct public SSH to LegacyAdminServer (Bastion bypass)
+net:FW_MISCONFIG_Internet_LegacyAdmin a net:FirewallRule ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:LegacyAdminServer ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "MISCONFIG: Temporary vendor SSH left open directly from Internet" .
+
+# [MISCONFIGURATION 2] Unauthorized lateral DB rule from LegacyAdminServer to ProdDB
+net:FW_MISCONFIG_LegacyAdmin_ProdDB a net:FirewallRule ;
+    net:sourceNode net:LegacyAdminServer ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:ruleDescription "MISCONFIG: Legacy migration rule never removed after cutover" .
+
+# Note: Bastion -> LLMServer (port 22) is intentionally omitted here to illustrate P - R.
+
+# =============================================================================
+# Observed Traffic (VPC Flow Logs O)
+# =============================================================================
+
+net:Obs_Internet_LB a net:ObservedTraffic ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:LoadBalancer ;
+    net:port 443 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 185000 .
+
+net:Obs_LB_AppAPI a net:ObservedTraffic ;
+    net:sourceNode net:LoadBalancer ;
+    net:targetNode net:AppAPI ;
+    net:port 8080 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 184200 .
+
+net:Obs_AppAPI_Orchestrator a net:ObservedTraffic ;
+    net:sourceNode net:AppAPI ;
+    net:targetNode net:AgentOrchestrator ;
+    net:port 8081 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 182500 .
+
+net:Obs_Orchestrator_LLM a net:ObservedTraffic ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:LLMServer ;
+    net:port 8000 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 179000 .
+
+net:Obs_Orchestrator_ProdDB a net:ObservedTraffic ;
+    net:sourceNode net:AgentOrchestrator ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 140000 .
+
+net:Obs_Bastion_ProdDB a net:ObservedTraffic ;
+    net:sourceNode net:Bastion ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 14 .
+
+# [OBSERVED VIOLATIONS IN O - P]
+net:Obs_VIOLATION_Internet_LegacyAdmin a net:ObservedTraffic ;
+    net:sourceNode net:Internet ;
+    net:targetNode net:LegacyAdminServer ;
+    net:port 22 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 142 .
+
+net:Obs_VIOLATION_LegacyAdmin_ProdDB a net:ObservedTraffic ;
+    net:sourceNode net:LegacyAdminServer ;
+    net:targetNode net:ProdDB ;
+    net:port 5432 ;
+    net:protocol "TCP" ;
+    net:dailyConnections 38 .

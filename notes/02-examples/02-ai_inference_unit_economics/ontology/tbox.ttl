@@ -1,0 +1,122 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix abc:  <http://example.org/infra/abc#> .
+
+<http://example.org/infra/abc>
+    a owl:Ontology ;
+    rdfs:label "AI Agent Inference Unit Economics Ontology (TBox)"@en ;
+    rdfs:comment "활동기준원가계산(ABC) 기반 AI Agent 업무 유형별 건당 원가 및 수익성 분석 온톨로지"@ko .
+
+# =============================================================================
+# Classes
+# =============================================================================
+
+abc:ServiceEconomics a owl:Class ;
+    rdfs:label "Service Economics Profile"@en ;
+    rdfs:comment "서비스 전체의 고객 수, ARPU, 공통 고정 인프라 원가 정보"@ko .
+
+abc:Model a owl:Class ;
+    rdfs:label "LLM Model"@en ;
+    rdfs:comment "추론에 사용되는 언어 모델과 토큰 단가 정보"@ko .
+
+abc:TaskType a owl:Class ;
+    rdfs:label "AI Agent Task Type"@en ;
+    rdfs:comment "AI Agent가 처리하는 업무 유형(Simple FAQ, Order Inquiry, Complex Claim 등)"@ko .
+
+abc:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "AI Agent가 업무 수행 중 호출하는 외부 API, Vector RAG, DB 도구"@ko .
+
+abc:ActivityDriver a owl:Class ;
+    rdfs:label "Activity Cost Driver"@en ;
+    rdfs:comment "특정 업무 유형이 특정 도구를 요청당 몇 회 호출하는지 정의하는 원가 동인"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+abc:usesModel a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:Model ;
+    rdfs:label "uses model"@en .
+
+abc:hasActivityDriver a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:ActivityDriver ;
+    rdfs:label "has activity driver"@en .
+
+abc:invokesTool a owl:ObjectProperty ;
+    rdfs:domain abc:ActivityDriver ;
+    rdfs:range abc:ToolCall ;
+    rdfs:label "invokes tool"@en .
+
+abc:belongsToService a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:ServiceEconomics ;
+    rdfs:label "belongs to service"@en .
+
+# =============================================================================
+# Datatype Properties
+# =============================================================================
+
+abc:modelTier a owl:DatatypeProperty ;
+    rdfs:domain abc:Model ;
+    rdfs:range xsd:string .
+
+abc:inputPricePer1MTokensUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:Model ;
+    rdfs:range xsd:decimal .
+
+abc:outputPricePer1MTokensUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:Model ;
+    rdfs:range xsd:decimal .
+
+abc:monthlyVolume a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:integer .
+
+abc:avgInputTokens a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:integer .
+
+abc:avgOutputTokens a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:integer .
+
+abc:infraOverheadPerReqUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:decimal .
+
+abc:escalationRate a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:decimal .
+
+abc:escalationCostUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:decimal .
+
+abc:unitRevenueUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:decimal .
+
+abc:toolCostPerCallUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:ToolCall ;
+    rdfs:range xsd:decimal .
+
+abc:callsPerRequest a owl:DatatypeProperty ;
+    rdfs:domain abc:ActivityDriver ;
+    rdfs:range xsd:decimal .
+
+abc:activeAccounts a owl:DatatypeProperty ;
+    rdfs:domain abc:ServiceEconomics ;
+    rdfs:range xsd:integer .
+
+abc:monthlyARPUUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:ServiceEconomics ;
+    rdfs:range xsd:decimal .
+
+abc:fixedPlatformCOGSUSD a owl:DatatypeProperty ;
+    rdfs:domain abc:ServiceEconomics ;
+    rdfs:range xsd:decimal .

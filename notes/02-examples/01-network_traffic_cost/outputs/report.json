@@ -1,0 +1,226 @@
+{
+  "example": "01-network_traffic_cost",
+  "shacl_conforms": true,
+  "flow_count": 14,
+  "options": [
+    {
+      "option_id": "Opt_Baseline",
+      "option_label": "Baseline: NAT Gateway + Cross-AZ",
+      "monthly_requests": 10000000,
+      "total_volume_gb": 115000.0,
+      "variable_cost_usd": 4100.0,
+      "fixed_cost_usd": 32.4,
+      "total_monthly_cost_usd": 4132.4,
+      "cost_by_category_usd": {
+        "NAT_Gateway": 2282.4,
+        "Cross_AZ": 500.0,
+        "Internet_Egress": 1350.0
+      },
+      "flows": [
+        {
+          "flow_id": "Flow_B1_LLM_NAT",
+          "flow_label": "External LLM API via NAT GW",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "NAT Gateway (AZ-a)",
+          "category": "NAT_Gateway",
+          "volume_gb": 30000.0,
+          "unit_price_usd_per_gb": 0.045,
+          "variable_cost_usd": 1350.0,
+          "applied_fixed_fee_usd": 32.4
+        },
+        {
+          "flow_id": "Flow_B2_Tool_NAT",
+          "flow_label": "External CRM/ERP API via NAT GW",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "NAT Gateway (AZ-a)",
+          "category": "NAT_Gateway",
+          "volume_gb": 20000.0,
+          "unit_price_usd_per_gb": 0.045,
+          "variable_cost_usd": 900.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_B3_VectorDB_CrossAZ",
+          "flow_label": "Vector DB RAG Retrieval (Cross-AZ)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Vector DB Replica (AZ-b)",
+          "category": "Cross_AZ",
+          "volume_gb": 50000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 500.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_B4_Client_Egress",
+          "flow_label": "End-User Streaming Response (Internet Egress)",
+          "source": "API Gateway / Edge",
+          "target": "End-User Clients (Internet)",
+          "category": "Internet_Egress",
+          "volume_gb": 15000.0,
+          "unit_price_usd_per_gb": 0.09,
+          "variable_cost_usd": 1350.0,
+          "applied_fixed_fee_usd": 0.0
+        }
+      ],
+      "annual_cost_usd": 49588.8,
+      "cost_per_1k_requests_usd": 0.41324,
+      "monthly_saving_vs_baseline_usd": 0.0,
+      "annual_saving_vs_baseline_usd": 0.0,
+      "saving_pct_vs_baseline": 0.0
+    },
+    {
+      "option_id": "Opt_OptionB",
+      "option_label": "Option B: VPC Private Endpoint + Same-AZ Affinity",
+      "monthly_requests": 10000000,
+      "total_volume_gb": 115000.0,
+      "variable_cost_usd": 1900.0,
+      "fixed_cost_usd": 14.4,
+      "total_monthly_cost_usd": 1914.4,
+      "cost_by_category_usd": {
+        "VPC_Endpoint": 514.4,
+        "Same_AZ_Internal": 0.0,
+        "Cross_AZ": 50.0,
+        "Internet_Egress": 1350.0
+      },
+      "flows": [
+        {
+          "flow_id": "Flow_P1_LLM_VPCE",
+          "flow_label": "External LLM API via VPC Private Endpoint",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "VPC Private Endpoint (LLM PrivateLink)",
+          "category": "VPC_Endpoint",
+          "volume_gb": 30000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 300.0,
+          "applied_fixed_fee_usd": 7.2
+        },
+        {
+          "flow_id": "Flow_P2_Tool_VPCE",
+          "flow_label": "External CRM/ERP API via VPC Private Endpoint",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "VPC Private Endpoint (CRM/ERP PrivateLink)",
+          "category": "VPC_Endpoint",
+          "volume_gb": 20000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 200.0,
+          "applied_fixed_fee_usd": 7.2
+        },
+        {
+          "flow_id": "Flow_P3_VectorDB_SameAZ",
+          "flow_label": "Vector DB RAG Retrieval (Same-AZ Affinity 90%)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Vector DB Primary (AZ-a)",
+          "category": "Same_AZ_Internal",
+          "volume_gb": 45000.0,
+          "unit_price_usd_per_gb": 0.0,
+          "variable_cost_usd": 0.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_P4_VectorDB_Failover",
+          "flow_label": "Vector DB RAG Failover (Cross-AZ 10%)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Vector DB Replica (AZ-b)",
+          "category": "Cross_AZ",
+          "volume_gb": 5000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 50.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_P5_Client_Egress",
+          "flow_label": "End-User Streaming Response (Internet Egress)",
+          "source": "API Gateway / Edge",
+          "target": "End-User Clients (Internet)",
+          "category": "Internet_Egress",
+          "volume_gb": 15000.0,
+          "unit_price_usd_per_gb": 0.09,
+          "variable_cost_usd": 1350.0,
+          "applied_fixed_fee_usd": 0.0
+        }
+      ],
+      "annual_cost_usd": 22972.8,
+      "cost_per_1k_requests_usd": 0.19144,
+      "monthly_saving_vs_baseline_usd": 2218.0,
+      "annual_saving_vs_baseline_usd": 26616.0,
+      "saving_pct_vs_baseline": 53.67
+    },
+    {
+      "option_id": "Opt_OptionC",
+      "option_label": "Option C: Self-Hosted LLM (Private) + VPC Endpoint",
+      "monthly_requests": 10000000,
+      "total_volume_gb": 115000.0,
+      "variable_cost_usd": 1600.0,
+      "fixed_cost_usd": 7.2,
+      "total_monthly_cost_usd": 1607.2,
+      "cost_by_category_usd": {
+        "Same_AZ_Internal": 0.0,
+        "VPC_Endpoint": 207.2,
+        "Cross_AZ": 50.0,
+        "Internet_Egress": 1350.0
+      },
+      "flows": [
+        {
+          "flow_id": "Flow_S1_LLM_Internal",
+          "flow_label": "Self-Hosted LLM Inference (Same-AZ Private Subnet)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Self-Hosted LLM Cluster (Private Subnet AZ-a)",
+          "category": "Same_AZ_Internal",
+          "volume_gb": 30000.0,
+          "unit_price_usd_per_gb": 0.0,
+          "variable_cost_usd": 0.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_S2_Tool_VPCE",
+          "flow_label": "External CRM/ERP API via VPC Private Endpoint",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "VPC Private Endpoint (CRM/ERP PrivateLink)",
+          "category": "VPC_Endpoint",
+          "volume_gb": 20000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 200.0,
+          "applied_fixed_fee_usd": 7.2
+        },
+        {
+          "flow_id": "Flow_S3_VectorDB_SameAZ",
+          "flow_label": "Vector DB RAG Retrieval (Same-AZ Affinity 90%)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Vector DB Primary (AZ-a)",
+          "category": "Same_AZ_Internal",
+          "volume_gb": 45000.0,
+          "unit_price_usd_per_gb": 0.0,
+          "variable_cost_usd": 0.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_S4_VectorDB_Failover",
+          "flow_label": "Vector DB RAG Failover (Cross-AZ 10%)",
+          "source": "AI Agent App Cluster (AZ-a)",
+          "target": "Vector DB Replica (AZ-b)",
+          "category": "Cross_AZ",
+          "volume_gb": 5000.0,
+          "unit_price_usd_per_gb": 0.01,
+          "variable_cost_usd": 50.0,
+          "applied_fixed_fee_usd": 0.0
+        },
+        {
+          "flow_id": "Flow_S5_Client_Egress",
+          "flow_label": "End-User Streaming Response (Internet Egress)",
+          "source": "API Gateway / Edge",
+          "target": "End-User Clients (Internet)",
+          "category": "Internet_Egress",
+          "volume_gb": 15000.0,
+          "unit_price_usd_per_gb": 0.09,
+          "variable_cost_usd": 1350.0,
+          "applied_fixed_fee_usd": 0.0
+        }
+      ],
+      "annual_cost_usd": 19286.4,
+      "cost_per_1k_requests_usd": 0.16072,
+      "monthly_saving_vs_baseline_usd": 2525.2,
+      "annual_saving_vs_baseline_usd": 30302.4,
+      "saving_pct_vs_baseline": 61.11
+    }
+  ]
+}

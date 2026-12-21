@@ -1,0 +1,112 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <http://example.org/infra/network#> .
+
+<http://example.org/infra/network>
+    a owl:Ontology ;
+    rdfs:label "AI Agent Network Traffic Cost Ontology (TBox)"@en ;
+    rdfs:comment "AI Agent 서비스의 네트워크 아키텍처 대안별 데이터 전송 경로 및 월간 트래픽 비용 산정을 위한 도메인 온톨로지"@ko .
+
+# =============================================================================
+# Classes
+# =============================================================================
+
+net:Region a owl:Class ;
+    rdfs:label "Cloud Region"@en ;
+    rdfs:comment "클라우드 리전 및 가용 영역(AZ) 컨텍스트"@ko .
+
+net:NetworkNode a owl:Class ;
+    rdfs:label "Network Node"@en ;
+    rdfs:comment "트래픽의 출발지 또는 목적지가 되는 네트워크 구성요소(앱 서버, NAT GW, VPC Endpoint, Vector DB, LLM 등)"@ko .
+
+net:PricingRule a owl:Class ;
+    rdfs:label "Pricing Rule"@en ;
+    rdfs:comment "전송 유형별 GB당 단가($/GB)와 월간 고정 인프라 비용($/month)"@ko .
+
+net:ArchitectureOption a owl:Class ;
+    rdfs:label "Architecture Option"@en ;
+    rdfs:comment "비교 대상 네트워크 아키텍처 대안"@ko .
+
+net:DataFlow a owl:Class ;
+    rdfs:label "Data Flow"@en ;
+    rdfs:comment "특정 아키텍처 대안 내에서 두 네트워크 노드 간 발생하는 월간 데이터 전송 흐름"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+net:locatedInRegion a owl:ObjectProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range net:Region ;
+    rdfs:label "located in region"@en .
+
+net:belongsToOption a owl:ObjectProperty ;
+    rdfs:domain net:DataFlow ;
+    rdfs:range net:ArchitectureOption ;
+    rdfs:label "belongs to architecture option"@en .
+
+net:sourceNode a owl:ObjectProperty ;
+    rdfs:domain net:DataFlow ;
+    rdfs:range net:NetworkNode ;
+    rdfs:label "source node"@en .
+
+net:targetNode a owl:ObjectProperty ;
+    rdfs:domain net:DataFlow ;
+    rdfs:range net:NetworkNode ;
+    rdfs:label "target node"@en .
+
+net:usesPricingRule a owl:ObjectProperty ;
+    rdfs:domain net:DataFlow ;
+    rdfs:range net:PricingRule ;
+    rdfs:label "uses pricing rule"@en .
+
+# =============================================================================
+# Datatype Properties
+# =============================================================================
+
+net:regionCode a owl:DatatypeProperty ;
+    rdfs:domain net:Region ;
+    rdfs:range xsd:string ;
+    rdfs:label "region code"@en .
+
+net:availabilityZone a owl:DatatypeProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range xsd:string ;
+    rdfs:label "availability zone"@en .
+
+net:nodeType a owl:DatatypeProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range xsd:string ;
+    rdfs:label "node type"@en .
+
+net:monthlyRequests a owl:DatatypeProperty ;
+    rdfs:domain net:ArchitectureOption ;
+    rdfs:range xsd:integer ;
+    rdfs:label "monthly requests"@en .
+
+net:monthlyVolumeGB a owl:DatatypeProperty ;
+    rdfs:domain net:DataFlow ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "monthly traffic volume (GB)"@en .
+
+net:unitPricePerGB a owl:DatatypeProperty ;
+    rdfs:domain net:PricingRule ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "unit price ($/GB)"@en .
+
+net:fixedHourlyFeeUSD a owl:DatatypeProperty ;
+    rdfs:domain net:PricingRule ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "fixed hourly fee ($/hour)"@en .
+
+net:fixedMonthlyFeeUSD a owl:DatatypeProperty ;
+    rdfs:domain net:PricingRule ;
+    rdfs:range xsd:decimal ;
+    rdfs:label "fixed monthly fee ($/month)"@en .
+
+net:trafficCategory a owl:DatatypeProperty ;
+    rdfs:domain net:PricingRule ;
+    rdfs:range xsd:string ;
+    rdfs:label "traffic category"@en .

@@ -1,0 +1,119 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix net:  <http://example.org/infra/network#> .
+
+net:NetworkPrefixes
+    sh:declare [
+        sh:prefix "net" ;
+        sh:namespace "http://example.org/infra/network#"^^xsd:anyURI ;
+    ] .
+
+# =============================================================================
+# Core Structural Shapes
+# =============================================================================
+
+net:NetworkNodeShape a sh:NodeShape ;
+    sh:targetClass net:NetworkNode ;
+    sh:property [
+        sh:path net:inSubnet ;
+        sh:class net:Subnet ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every NetworkNode must belong to exactly one Subnet." ;
+    ] .
+
+net:FirewallRuleShape a sh:NodeShape ;
+    sh:targetClass net:FirewallRule ;
+    sh:property [
+        sh:path net:sourceNode ;
+        sh:class net:NetworkNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path net:targetNode ;
+        sh:class net:NetworkNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path net:port ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 65535 ;
+    ] .
+
+# =============================================================================
+# Security Governance SHACL-SPARQL Shapes
+# =============================================================================
+
+# 1. Every DataSubnet node must have NO direct public ingress from ExternalZone
+net:DataSubnetNoDirectPublicIngressShape a sh:NodeShape ;
+    sh:targetClass net:NetworkNode ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "DataSubnet node must not have direct public ingress from ExternalZone." ;
+        sh:prefixes net:NetworkPrefixes ;
+        sh:select """
+            SELECT $this ?rule
+            WHERE {
+                $this net:inSubnet ?sub .
+                ?sub net:subnetTier "data" .
+                ?rule a net:FirewallRule ;
+                      net:sourceNode ?src ;
+                      net:targetNode $this .
+                ?src net:inSubnet ?srcSub .
+                ?srcSub net:subnetTier "external" .
+            }
+        """ ;
+    ] .
+
+# 2. No DataSubnet node may be reachable in 2 hops from ExternalZone bypassing Bastion/LoadBalancer
+net:DataSubnetNoUnapprovedTwoHopBypassShape a sh:NodeShape ;
+    sh:targetClass net:NetworkNode ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "DataSubnet node is reachable from ExternalZone via an unapproved intermediate node (Bastion bypass)." ;
+        sh:prefixes net:NetworkPrefixes ;
+        sh:select """
+            SELECT $this ?mid
+            WHERE {
+                $this net:inSubnet ?sub .
+                ?sub net:subnetTier "data" .
+                ?r1 a net:FirewallRule ;
+                    net:sourceNode ?src ;
+                    net:targetNode ?mid .
+                ?src net:inSubnet ?srcSub .
+                ?srcSub net:subnetTier "external" .
+                ?mid net:nodeRole ?midRole .
+                FILTER (?midRole != "bastion" && ?midRole != "ingress")
+                ?r2 a net:FirewallRule ;
+                    net:sourceNode ?mid ;
+                    net:targetNode $this .
+            }
+        """ ;
+    ] .
+
+# 3. Direct SSH (port 22) from ExternalZone is only allowed to a Bastion node
+net:NoDirectPublicSSHExceptBastionShape a sh:NodeShape ;
+    sh:targetClass net:FirewallRule ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Direct SSH (port 22) from ExternalZone is forbidden except to Bastion." ;
+        sh:prefixes net:NetworkPrefixes ;
+        sh:select """
+            SELECT $this ?target
+            WHERE {
+                $this net:sourceNode ?src ;
+                      net:targetNode ?target ;
+                      net:port 22 .
+                ?src net:inSubnet ?srcSub .
+                ?srcSub net:subnetTier "external" .
+                ?target net:nodeRole ?role .
+                FILTER (?role != "bastion")
+            }
+        """ ;
+    ] .

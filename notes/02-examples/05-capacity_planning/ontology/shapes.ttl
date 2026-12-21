@@ -1,0 +1,107 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cap:  <http://example.org/infra/capacity#> .
+
+cap:ComputeResourceShape a sh:NodeShape ;
+    sh:targetClass cap:ComputeResource ;
+    sh:property [
+        sh:path cap:serviceRatePerSec ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "ComputeResource must have a positive serviceRatePerSec (mu > 0)." ;
+    ] ;
+    sh:property [
+        sh:path cap:monthlyCostUSD ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "ComputeResource must have a positive monthlyCostUSD." ;
+    ] .
+
+cap:WorkloadProfileShape a sh:NodeShape ;
+    sh:targetClass cap:WorkloadProfile ;
+    sh:property [
+        sh:path cap:meanArrivalRatePerSec ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "WorkloadProfile must have a positive meanArrivalRatePerSec." ;
+    ] ;
+    sh:property [
+        sh:path cap:peakToAverageRatio ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:message "peakToAverageRatio (PAR) must be >= 1.0." ;
+    ] ;
+    sh:property [
+        sh:path cap:spikeMultiplier ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1.0 ;
+        sh:message "spikeMultiplier must be >= 1.0." ;
+    ] ;
+    sh:property [
+        sh:path cap:spikeProbability ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "spikeProbability must be in [0.0, 1.0]." ;
+    ] .
+
+cap:SLAConstraintShape a sh:NodeShape ;
+    sh:targetClass cap:SLAConstraint ;
+    sh:property [
+        sh:path cap:maxP95LatencySec ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:message "maxP95LatencySec must be > 0." ;
+    ] ;
+    sh:property [
+        sh:path cap:maxHeadroomUtilization ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minExclusive 0 ;
+        sh:maxInclusive 1.0 ;
+        sh:message "maxHeadroomUtilization must be in (0, 1.0]." ;
+    ] .
+
+cap:SizingCandidateShape a sh:NodeShape ;
+    sh:targetClass cap:SizingCandidate ;
+    sh:property [
+        sh:path cap:replicaCount ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "SizingCandidate must specify replicaCount >= 1." ;
+    ] ;
+    sh:property [
+        sh:path cap:usesResource ;
+        sh:class cap:ComputeResource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cap:evaluatesWorkload ;
+        sh:class cap:WorkloadProfile ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cap:subjectToSLA ;
+        sh:class cap:SLAConstraint ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .

@@ -1,0 +1,1017 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-ex-06 a dds:Document ;
+    skos:prefLabel "예제 06: AI Agent 모델 라우팅 최적화 (`06-model_routing_optimization`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/ia-ex-06/p1>,
+        <https://example.org/data/component/ia-ex-06/p2>,
+        <https://example.org/data/component/ia-ex-06/p3>,
+        <https://example.org/data/component/ia-ex-06/s13>,
+        <https://example.org/data/component/ia-ex-06/s20>,
+        <https://example.org/data/component/ia-ex-06/s29>,
+        <https://example.org/data/component/ia-ex-06/s34>,
+        <https://example.org/data/component/ia-ex-06/s4> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-ex-06/code22> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    T1["Simple FAQ (500,000건 / 50%)"] -->|"100.0% (500,000건)"| M1["Small ($0.001/req)"]
+    T2["Order/Tool (350,000건 / 35%)"] -->|"100.0% (350,000건)"| M2["Mid ($0.004/req)"]
+    T3["Complex Reasoning (150,000건 / 15%)"] -->|"64.44% (96,667건)"| M2
+    T3 -->|"35.56% (53,333건)"| M3["Large ($0.015/req)"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-ex-06/code35> a dds:Component ;
+    dds:codeLanguage "bash" ;
+    dds:hasContent """python3 scripts/analyze.py
+pytest tests/test_example.py -v"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-ex-06/l11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/l11-i1>,
+        <https://example.org/data/component/ia-ex-06/l11-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-ex-06/l11-i1> a dds:Component ;
+    dds:hasContent "최소 전체 가중 성공률: **92.0% 이상**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-06/l11-i2> a dds:Component ;
+    dds:hasContent "최대 평균 응답 지연시간: **1.50초 이하**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-06/l25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/l25-i1>,
+        <https://example.org/data/component/ia-ex-06/l25-i2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-ex-06/l25-i1> a dds:Component ;
+    dds:hasContent "**Naive All-Large 대비 비용 절감액**: 월 **\\$11,913.33** (연 **\\$142,959.96**), **79.42% 절감**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-06/l25-i2> a dds:Component ;
+    dds:hasContent "**평균 지연시간 단축**: 2.2200초 → **0.9997초** (55.0% 단축, SLA 1.50초 대비 충분한 여유)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-06/p1> a dds:Component ;
+    dds:hasContent "> **상위 목차:** [실전 의사결정 예제 목차](../README.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p14> a dds:Component ;
+    dds:hasContent "업무 $i$ 의 요청 중 모델 $j$ 로 라우팅하는 월간 요청 수를 $x_{ij} \\ge 0$ 라 하면, [scripts/analyze.py](scripts/analyze.py)는 `scipy.optimize.linprog(method=\"highs\")`로 다음 LP를 풉니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p15> a dds:Component ;
+    dds:hasContent """$$
+\\min_{x \\ge 0} \\sum_{i} \\sum_{j} c_{j} x_{ij}
+$$"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p16> a dds:Component ;
+    dds:hasContent "제약조건:"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p17> a dds:Component ;
+    dds:hasContent """$$
+\\sum_{j} x_{ij} = D_{i} \\quad (\\forall i), \\qquad \\sum_{i, j} s_{ij} x_{ij} \\ge 0.92 \\times 1{,}000{,}000
+$$"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p18> a dds:Component ;
+    dds:hasContent """$$
+\\sum_{i, j} l_{ij} x_{ij} \\le 1.50 \\times 1{,}000{,}000, \\qquad \\sum_{i} x_{ij} \\le Q_{j} \\quad (\\forall j)
+$$"""@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p2> a dds:Component ;
+    dds:hasContent "**AI Agent의 3개 업무 유형(총 월 100만 건)을 3개 모델 티어(Small · Mid · Large)에 배분할 때, 전체 성공률 92% 이상·평균 지연시간 1.5초 이하·모델별 쿼터 상한을 모두 만족하면서 월간 추론 비용을 최소화하는 선형계획법(LP) 최적화 예제**입니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p21> a dds:Component ;
+    dds:hasContent "[scripts/analyze.py](scripts/analyze.py) 실행 결과([outputs/report.json](outputs/report.json))는 다음과 같습니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p28> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p3> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p30> a dds:Component ;
+    dds:hasContent "HiGHS 솔버가 산출한 제약조건별 쌍대값(Dual Value / Shadow Price)은 PM이 SLA 목표를 협상할 때 직접적인 비용 근거를 제공합니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p32> a dds:Component ;
+    dds:hasContent """**PM 의사결정 요약:**
+1. 전체 요청을 Large 모델에 보내는 단일 모델 전략(\\$15,000/월)은 비용이 과다할 뿐 아니라 평균 지연시간(2.22초) SLA도 위반합니다.
+2. LP 기반 계층 라우팅을 적용하면 월 **\\$3,086.67** (79.42% 절감)로 모든 품질·지연·쿼터 제약을 동시에 만족합니다.
+3. 만약 경영진이 성공률 SLA를 92%에서 93%로 1%p 상향 요청할 경우, PM은 즉시 **"월 \\$733.33(연 \\$8,800)의 추가 추론 예산이 필요하다"** 고 정량적으로 답변할 수 있습니다."""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p33> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/p5> a dds:Component ;
+    dds:hasContent "온톨로지([ontology/abox.ttl](ontology/abox.ttl))에 선언된 업무 수요, 모델 단가·쿼터 및 업무×모델 성능 행렬은 다음과 같습니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-06/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/l11>,
+        <https://example.org/data/component/ia-ex-06/p12>,
+        <https://example.org/data/component/ia-ex-06/s10-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s10-h> a dds:Component ;
+    dds:hasContent "전역 품질 및 지연 제약"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/p14>,
+        <https://example.org/data/component/ia-ex-06/p15>,
+        <https://example.org/data/component/ia-ex-06/p16>,
+        <https://example.org/data/component/ia-ex-06/p17>,
+        <https://example.org/data/component/ia-ex-06/p18>,
+        <https://example.org/data/component/ia-ex-06/p19>,
+        <https://example.org/data/component/ia-ex-06/s13-h> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s13-h> a dds:Component ;
+    dds:hasContent "2. 선형계획법(LP) 수식 정식화"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/code22>,
+        <https://example.org/data/component/ia-ex-06/p21>,
+        <https://example.org/data/component/ia-ex-06/s20-h>,
+        <https://example.org/data/component/ia-ex-06/s23>,
+        <https://example.org/data/component/ia-ex-06/s26> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s20-h> a dds:Component ;
+    dds:hasContent "3. 최적 라우팅 구조 및 실행 결과"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s23> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/l25>,
+        <https://example.org/data/component/ia-ex-06/s23-h>,
+        <https://example.org/data/component/ia-ex-06/t24> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s23-h> a dds:Component ;
+    dds:hasContent "기준선 대비 전략 비교"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/p28>,
+        <https://example.org/data/component/ia-ex-06/s26-h>,
+        <https://example.org/data/component/ia-ex-06/t27> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s26-h> a dds:Component ;
+    dds:hasContent "최적 LP 배분 행렬"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/p30>,
+        <https://example.org/data/component/ia-ex-06/p32>,
+        <https://example.org/data/component/ia-ex-06/p33>,
+        <https://example.org/data/component/ia-ex-06/s29-h>,
+        <https://example.org/data/component/ia-ex-06/t31> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s29-h> a dds:Component ;
+    dds:hasContent "4. 잠재가격(Shadow Price) 해석과 PM 인사이트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/code35>,
+        <https://example.org/data/component/ia-ex-06/s34-h> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s34-h> a dds:Component ;
+    dds:hasContent "5. 실행 및 테스트 방법"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/p5>,
+        <https://example.org/data/component/ia-ex-06/s10>,
+        <https://example.org/data/component/ia-ex-06/s4-h>,
+        <https://example.org/data/component/ia-ex-06/s6>,
+        <https://example.org/data/component/ia-ex-06/s8> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s4-h> a dds:Component ;
+    dds:hasContent "1. 시나리오 및 입력 행렬"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/s6-h>,
+        <https://example.org/data/component/ia-ex-06/t7> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s6-h> a dds:Component ;
+    dds:hasContent "모델 티어 제원"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/s8-h>,
+        <https://example.org/data/component/ia-ex-06/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-06/s8-h> a dds:Component ;
+    dds:hasContent "업무별 월간 수요 및 모델별 성능 (성공률 / 평균 지연시간)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-06/t24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t24-r1>,
+        <https://example.org/data/component/ia-ex-06/t24-r2>,
+        <https://example.org/data/component/ia-ex-06/t24-r3>,
+        <https://example.org/data/component/ia-ex-06/t24-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-06/t24-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t24-r1-c1>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c2>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c3>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c4>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c5>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c6>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c7>,
+        <https://example.org/data/component/ia-ex-06/t24-r1-c8> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c1> a dds:Component ;
+    dds:hasContent "라우팅 전략"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c2> a dds:Component ;
+    dds:hasContent "월간 비용 (USD)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c3> a dds:Component ;
+    dds:hasContent "달성 성공률"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c4> a dds:Component ;
+    dds:hasContent "평균 지연 (초)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c5> a dds:Component ;
+    dds:hasContent "성공률 제약 ($\\ge 92\\%$)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c6> a dds:Component ;
+    dds:hasContent "지연 제약 ($\\le 1.5$ 초)"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c7> a dds:Component ;
+    dds:hasContent "쿼터 제약"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r1-c8> a dds:Component ;
+    dds:hasContent "종합 판정"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t24-r2-c1>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c2>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c3>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c4>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c5>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c6>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c7>,
+        <https://example.org/data/component/ia-ex-06/t24-r2-c8> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c1> a dds:Component ;
+    dds:hasContent "**Naive All-Small**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c2> a dds:Component ;
+    dds:hasContent "\\$1,000.00"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c3> a dds:Component ;
+    dds:hasContent "82.10%"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c4> a dds:Component ;
+    dds:hasContent "0.5450 s"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c5> a dds:Component ;
+    dds:hasContent "FAIL"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c6> a dds:Component ;
+    dds:hasContent "PASS"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c7> a dds:Component ;
+    dds:hasContent "FAIL"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r2-c8> a dds:Component ;
+    dds:hasContent "불가"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t24-r3-c1>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c2>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c3>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c4>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c5>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c6>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c7>,
+        <https://example.org/data/component/ia-ex-06/t24-r3-c8> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c1> a dds:Component ;
+    dds:hasContent "**Naive All-Large**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c2> a dds:Component ;
+    dds:hasContent "\\$15,000.00"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c3> a dds:Component ;
+    dds:hasContent "97.70%"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c4> a dds:Component ;
+    dds:hasContent "2.2200 s"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c5> a dds:Component ;
+    dds:hasContent "PASS"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c6> a dds:Component ;
+    dds:hasContent "FAIL"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c7> a dds:Component ;
+    dds:hasContent "PASS"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r3-c8> a dds:Component ;
+    dds:hasContent "불가"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t24-r4-c1>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c2>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c3>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c4>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c5>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c6>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c7>,
+        <https://example.org/data/component/ia-ex-06/t24-r4-c8> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c1> a dds:Component ;
+    dds:hasContent "**Optimal LP Routing**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c2> a dds:Component ;
+    dds:hasContent "**\\$3,086.67**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c3> a dds:Component ;
+    dds:hasContent "**92.00%**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c4> a dds:Component ;
+    dds:hasContent "**0.9997 s**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c5> a dds:Component ;
+    dds:hasContent "**PASS**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c6> a dds:Component ;
+    dds:hasContent "**PASS**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c7> a dds:Component ;
+    dds:hasContent "**PASS**"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t24-r4-c8> a dds:Component ;
+    dds:hasContent "**최적해**"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r1>,
+        <https://example.org/data/component/ia-ex-06/t27-r2>,
+        <https://example.org/data/component/ia-ex-06/t27-r3>,
+        <https://example.org/data/component/ia-ex-06/t27-r4>,
+        <https://example.org/data/component/ia-ex-06/t27-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-06/t27-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r1-c1>,
+        <https://example.org/data/component/ia-ex-06/t27-r1-c2>,
+        <https://example.org/data/component/ia-ex-06/t27-r1-c3>,
+        <https://example.org/data/component/ia-ex-06/t27-r1-c4>,
+        <https://example.org/data/component/ia-ex-06/t27-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t27-r1-c1> a dds:Component ;
+    dds:hasContent "업무 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r1-c2> a dds:Component ;
+    dds:hasContent "월간 수요"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r1-c3> a dds:Component ;
+    dds:hasContent "Small 배분 (비율)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r1-c4> a dds:Component ;
+    dds:hasContent "Mid 배분 (비율)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r1-c5> a dds:Component ;
+    dds:hasContent "Large 배분 (비율)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r2-c1>,
+        <https://example.org/data/component/ia-ex-06/t27-r2-c2>,
+        <https://example.org/data/component/ia-ex-06/t27-r2-c3>,
+        <https://example.org/data/component/ia-ex-06/t27-r2-c4>,
+        <https://example.org/data/component/ia-ex-06/t27-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t27-r2-c1> a dds:Component ;
+    dds:hasContent "**Simple FAQ**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r2-c2> a dds:Component ;
+    dds:hasContent "500,000건"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r2-c3> a dds:Component ;
+    dds:hasContent "500,000.00건 (100.00%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r2-c4> a dds:Component ;
+    dds:hasContent "0.00건 (0.00%)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r2-c5> a dds:Component ;
+    dds:hasContent "0.00건 (0.00%)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r3-c1>,
+        <https://example.org/data/component/ia-ex-06/t27-r3-c2>,
+        <https://example.org/data/component/ia-ex-06/t27-r3-c3>,
+        <https://example.org/data/component/ia-ex-06/t27-r3-c4>,
+        <https://example.org/data/component/ia-ex-06/t27-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t27-r3-c1> a dds:Component ;
+    dds:hasContent "**Order/Tool**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r3-c2> a dds:Component ;
+    dds:hasContent "350,000건"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r3-c3> a dds:Component ;
+    dds:hasContent "0.00건 (0.00%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r3-c4> a dds:Component ;
+    dds:hasContent "350,000.00건 (100.00%)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r3-c5> a dds:Component ;
+    dds:hasContent "0.00건 (0.00%)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r4-c1>,
+        <https://example.org/data/component/ia-ex-06/t27-r4-c2>,
+        <https://example.org/data/component/ia-ex-06/t27-r4-c3>,
+        <https://example.org/data/component/ia-ex-06/t27-r4-c4>,
+        <https://example.org/data/component/ia-ex-06/t27-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t27-r4-c1> a dds:Component ;
+    dds:hasContent "**Complex Reasoning**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r4-c2> a dds:Component ;
+    dds:hasContent "150,000건"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r4-c3> a dds:Component ;
+    dds:hasContent "0.00건 (0.00%)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r4-c4> a dds:Component ;
+    dds:hasContent "96,666.67건 (64.44%)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r4-c5> a dds:Component ;
+    dds:hasContent "53,333.33건 (35.56%)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t27-r5-c1>,
+        <https://example.org/data/component/ia-ex-06/t27-r5-c2>,
+        <https://example.org/data/component/ia-ex-06/t27-r5-c3>,
+        <https://example.org/data/component/ia-ex-06/t27-r5-c4>,
+        <https://example.org/data/component/ia-ex-06/t27-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t27-r5-c1> a dds:Component ;
+    dds:hasContent "**모델별 합계 (쿼터 사용률)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r5-c2> a dds:Component ;
+    dds:hasContent "**1,000,000건**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r5-c3> a dds:Component ;
+    dds:hasContent "**500,000.00건 (83.33%)**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r5-c4> a dds:Component ;
+    dds:hasContent "**446,666.67건 (89.33%)**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t27-r5-c5> a dds:Component ;
+    dds:hasContent "**53,333.33건 (5.33%)**"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t31-r1>,
+        <https://example.org/data/component/ia-ex-06/t31-r2>,
+        <https://example.org/data/component/ia-ex-06/t31-r3>,
+        <https://example.org/data/component/ia-ex-06/t31-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-06/t31-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t31-r1-c1>,
+        <https://example.org/data/component/ia-ex-06/t31-r1-c2>,
+        <https://example.org/data/component/ia-ex-06/t31-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t31-r1-c1> a dds:Component ;
+    dds:hasContent "제약조건"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r1-c2> a dds:Component ;
+    dds:hasContent "상태 (Binding 여부)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r1-c3> a dds:Component ;
+    dds:hasContent "Shadow Price 해석"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t31-r2-c1>,
+        <https://example.org/data/component/ia-ex-06/t31-r2-c2>,
+        <https://example.org/data/component/ia-ex-06/t31-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t31-r2-c1> a dds:Component ;
+    dds:hasContent "**전체 성공률 $\\ge 92\\%$**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r2-c2> a dds:Component ;
+    dds:hasContent "**Binding (경계 도달)**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r2-c3> a dds:Component ;
+    dds:hasContent "성공률 목표를 **+1%p** 상향(92% → 93%, +10,000 성공 건)할 때마다 월 추론 비용이 **+\\$733.33** 증가합니다 (성공 1건당 한계비용 \\$0.073333)."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t31-r3-c1>,
+        <https://example.org/data/component/ia-ex-06/t31-r3-c2>,
+        <https://example.org/data/component/ia-ex-06/t31-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t31-r3-c1> a dds:Component ;
+    dds:hasContent "**평균 지연시간 $\\le 1.50$ 초**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r3-c2> a dds:Component ;
+    dds:hasContent "Non-Binding (여유 0.5003초)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r3-c3> a dds:Component ;
+    dds:hasContent "Shadow Price = **\\$0.00**. 지연 상한을 완화해도 추가 비용 절감은 발생하지 않습니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t31-r4-c1>,
+        <https://example.org/data/component/ia-ex-06/t31-r4-c2>,
+        <https://example.org/data/component/ia-ex-06/t31-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t31-r4-c1> a dds:Component ;
+    dds:hasContent "**모델 쿼터 상한 (Small/Mid/Large)**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r4-c2> a dds:Component ;
+    dds:hasContent "Non-Binding (최대 89.33% 사용)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t31-r4-c3> a dds:Component ;
+    dds:hasContent "Shadow Price = **\\$0.00**. 현재 트래픽에서는 GPU/API 쿼터 증설이 불필요합니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t7-r1>,
+        <https://example.org/data/component/ia-ex-06/t7-r2>,
+        <https://example.org/data/component/ia-ex-06/t7-r3>,
+        <https://example.org/data/component/ia-ex-06/t7-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-06/t7-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t7-r1-c1>,
+        <https://example.org/data/component/ia-ex-06/t7-r1-c2>,
+        <https://example.org/data/component/ia-ex-06/t7-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t7-r1-c1> a dds:Component ;
+    dds:hasContent "모델 티어"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r1-c2> a dds:Component ;
+    dds:hasContent "요청당 단가 (USD)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r1-c3> a dds:Component ;
+    dds:hasContent "월간 쿼터 상한 (건)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t7-r2-c1>,
+        <https://example.org/data/component/ia-ex-06/t7-r2-c2>,
+        <https://example.org/data/component/ia-ex-06/t7-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t7-r2-c1> a dds:Component ;
+    dds:hasContent "**Small**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r2-c2> a dds:Component ;
+    dds:hasContent "\\$0.001"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r2-c3> a dds:Component ;
+    dds:hasContent "600,000"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t7-r3-c1>,
+        <https://example.org/data/component/ia-ex-06/t7-r3-c2>,
+        <https://example.org/data/component/ia-ex-06/t7-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t7-r3-c1> a dds:Component ;
+    dds:hasContent "**Mid**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r3-c2> a dds:Component ;
+    dds:hasContent "\\$0.004"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r3-c3> a dds:Component ;
+    dds:hasContent "500,000"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t7-r4-c1>,
+        <https://example.org/data/component/ia-ex-06/t7-r4-c2>,
+        <https://example.org/data/component/ia-ex-06/t7-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t7-r4-c1> a dds:Component ;
+    dds:hasContent "**Large**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r4-c2> a dds:Component ;
+    dds:hasContent "\\$0.015"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t7-r4-c3> a dds:Component ;
+    dds:hasContent "1,000,000"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t9-r1>,
+        <https://example.org/data/component/ia-ex-06/t9-r2>,
+        <https://example.org/data/component/ia-ex-06/t9-r3>,
+        <https://example.org/data/component/ia-ex-06/t9-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-06/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t9-r1-c1>,
+        <https://example.org/data/component/ia-ex-06/t9-r1-c2>,
+        <https://example.org/data/component/ia-ex-06/t9-r1-c3>,
+        <https://example.org/data/component/ia-ex-06/t9-r1-c4>,
+        <https://example.org/data/component/ia-ex-06/t9-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t9-r1-c1> a dds:Component ;
+    dds:hasContent "업무 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r1-c2> a dds:Component ;
+    dds:hasContent "월간 수요 (비중)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r1-c3> a dds:Component ;
+    dds:hasContent "Small (성공률 / 지연)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r1-c4> a dds:Component ;
+    dds:hasContent "Mid (성공률 / 지연)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r1-c5> a dds:Component ;
+    dds:hasContent "Large (성공률 / 지연)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t9-r2-c1>,
+        <https://example.org/data/component/ia-ex-06/t9-r2-c2>,
+        <https://example.org/data/component/ia-ex-06/t9-r2-c3>,
+        <https://example.org/data/component/ia-ex-06/t9-r2-c4>,
+        <https://example.org/data/component/ia-ex-06/t9-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**Simple FAQ**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r2-c2> a dds:Component ;
+    dds:hasContent "500,000건 (50%)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r2-c3> a dds:Component ;
+    dds:hasContent "94% / 0.40 s"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r2-c4> a dds:Component ;
+    dds:hasContent "97% / 0.90 s"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r2-c5> a dds:Component ;
+    dds:hasContent "99% / 1.80 s"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t9-r3-c1>,
+        <https://example.org/data/component/ia-ex-06/t9-r3-c2>,
+        <https://example.org/data/component/ia-ex-06/t9-r3-c3>,
+        <https://example.org/data/component/ia-ex-06/t9-r3-c4>,
+        <https://example.org/data/component/ia-ex-06/t9-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**Order/Tool**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r3-c2> a dds:Component ;
+    dds:hasContent "350,000건 (35%)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r3-c3> a dds:Component ;
+    dds:hasContent "78% / 0.60 s"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r3-c4> a dds:Component ;
+    dds:hasContent "92% / 1.30 s"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r3-c5> a dds:Component ;
+    dds:hasContent "97% / 2.40 s"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-06/t9-r4-c1>,
+        <https://example.org/data/component/ia-ex-06/t9-r4-c2>,
+        <https://example.org/data/component/ia-ex-06/t9-r4-c3>,
+        <https://example.org/data/component/ia-ex-06/t9-r4-c4>,
+        <https://example.org/data/component/ia-ex-06/t9-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-06/t9-r4-c1> a dds:Component ;
+    dds:hasContent "**Complex Reasoning**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r4-c2> a dds:Component ;
+    dds:hasContent "150,000건 (15%)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r4-c3> a dds:Component ;
+    dds:hasContent "52% / 0.90 s"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r4-c4> a dds:Component ;
+    dds:hasContent "80% / 1.80 s"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-06/t9-r4-c5> a dds:Component ;
+    dds:hasContent "95% / 3.20 s"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
