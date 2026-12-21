@@ -10,13 +10,13 @@ doc:ia-readme a dds:Document ;
     dds:hasComponent <https://example.org/data/component/ia-readme/p1>,
         <https://example.org/data/component/ia-readme/p2>,
         <https://example.org/data/component/ia-readme/p3>,
-        <https://example.org/data/component/ia-readme/s12>,
-        <https://example.org/data/component/ia-readme/s15>,
+        <https://example.org/data/component/ia-readme/s13>,
+        <https://example.org/data/component/ia-readme/s16>,
         <https://example.org/data/component/ia-readme/s4>,
         <https://example.org/data/component/ia-readme/s8> ;
     dds:usesDesignSystem design:PlanningSystem .
 
-<https://example.org/data/component/ia-readme/code13> a dds:Component ;
+<https://example.org/data/component/ia-readme/code14> a dds:Component ;
     dds:codeLanguage "text" ;
     dds:hasContent """infra-architecture-study-note/
 ├── docs/
@@ -43,27 +43,33 @@ doc:ia-readme a dds:Document ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/ia-readme/p1> a dds:Component ;
-    dds:hasContent "> **버전:** `v0.5.0` · **구성:** 개념 노트 2트랙 26편 완료 · 실전 의사결정 예제 4트랙 16종 전체 완료(형상 TTL/SHACL/SPARQL + 외부 CSV/YAML · Python/SciPy + pytest) · 꼬리 질문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes) · [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)"@ko ;
+    dds:hasContent "> **버전:** `v0.6.0` · **구성:** 개념 노트 2트랙 26편 완료 · 실전 의사결정 예제 4트랙 16종 전체 완료(핵심 Track A·B / 심화 Track C·D · 형상 TTL/SHACL/SPARQL + 외부 CSV/YAML · Python/SciPy + pytest) · 꼬리 질문 `04-questions/` · **공개 범위:** `Public` · **자매 노트:** [w3c-ontology-study-notes](https://github.com/WMJOON/w3c-ontology-study-notes) · [data-analysis-study-note](https://github.com/WMJOON/data-analysis-study-note)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-readme/p11> a dds:Component ;
-    dds:hasContent "---"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/ia-readme/p14> a dds:Component ;
-    dds:hasContent "---"@ko ;
+<https://example.org/data/component/ia-readme/p10> a dds:Component ;
+    dds:hasContent "모든 예제는 **순수 형상**(`topology/` 또는 `ontology/`의 `tbox.ttl` · `abox.ttl` · `shapes.ttl`)과 **외부 운영·가격 데이터**(`data/*.csv`, `*.yaml`)를 분리하며, `queries/*.rq` · `scripts/analyze.py` · `tests/test_example.py`를 포함해 `pytest`로 재현 검증됩니다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-readme/p17> a dds:Component ;
+<https://example.org/data/component/ia-readme/p12> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-readme/p15> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-readme/p18> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-readme/p19> a dds:Component ;
     dds:hasContent """> **릴리스 이력:**
+> - `v0.6.0` (2026-12-21) — **실전 예제 학습 순서 재구성(보안·거버넌스 우선)**: AI PM · Product Designer 관점에 맞춰 Track A(보안·거버넌스 `01~04`, 핵심) → Track B(인프라 비용·수익성 `05~08`, 핵심) → Track C(성능·자원 배분 `09~12`, 심화) → Track D(운영 안정성·품질 `13~16`, 심화)로 디렉터리·번호·상호 참조·DDS 재정렬(로직·온톨로지 변경 없음), `pytest` 54/54 · 링크 검증 · DDS/SHACL `51/51 PASS`.
 > - `v0.5.0` (2026-12-21) — **4트랙 16개 실전 의사결정 예제 전체 완간**: 잔여 7종(`04-finops_cost_attribution`, `07-cache_strategy_optimization`, `08-scaling_resource_allocation`, `12-multi_tenant_isolation`, `14-availability_reliability_cost`, `15-transaction_consistency`, `16-agent_workflow_optimization`) 신설, 전체 16종 `pytest` 54/54 PASS 및 전 문서 DDS/SHACL `51/51 PASS`.
 > - `v0.4.0` (2026-12-21) — 예제 `02·03·05·06` 형상(`topology/`)과 운영 데이터(`data/`) 분리 리팩토링 + `01↔03` 네트워크·추론 통합 BEP(NAT 경유 시 BEP `-20.4%` 단축) 연계 + 온톨로지 활용 비중 **높음** 예제 3종(`10-agent_delegation_iam`, `11-data_flow_privacy`, `13-dependency_blast_radius`) 신설, 전체 `pytest` 및 전 문서 DDS/SHACL `44/44 PASS`.
 > - `v0.3.0` (2026-12-21) — `notes/02-examples/` 4트랙 16개 예제 마스터 체계 신설 및 **우선순위 1~6번 실행 예제 6종**(`01-network_traffic_cost`, `02-ai_inference_unit_economics`, `03-gpu_vs_external_api`, `05-capacity_planning`, `06-model_routing_optimization`, `09-network_reachability`) 완비(각 TTL·SHACL·SPARQL·Python/SciPy·pytest), 전 문서 DDS/SHACL `41/41 PASS`.
@@ -93,31 +99,31 @@ doc:ia-readme a dds:Document ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-readme/p9> a dds:Component ;
-    dds:hasContent "모든 예제는 **순수 형상**(`topology/` 또는 `ontology/`의 `tbox.ttl` · `abox.ttl` · `shapes.ttl`)과 **외부 운영·가격 데이터**(`data/*.csv`, `*.yaml`)를 분리하며, `queries/*.rq` · `scripts/analyze.py` · `tests/test_example.py`를 포함해 `pytest`로 재현 검증됩니다."@ko ;
+    dds:hasContent "> **학습 우선순위 및 핵심 원칙:** 보안, 개인정보 보호, 권한 및 책임체계를 통해 **시스템이 운영될 수 있는 조건을 먼저 정의**하고(**Track A · 핵심**), 해당 제약조건을 충족하는 대안 중에서 **비용과 수익성을 최적화**한다(**Track B · 핵심**). **Track C**(성능·자원 배분)와 **Track D**(운영 안정성·품질)는 필요에 따라 참고하는 심화 학습 영역이다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-readme/s12> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/code13>,
-        <https://example.org/data/component/ia-readme/p14>,
-        <https://example.org/data/component/ia-readme/s12-h> ;
+<https://example.org/data/component/ia-readme/s13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/code14>,
+        <https://example.org/data/component/ia-readme/p15>,
+        <https://example.org/data/component/ia-readme/s13-h> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-readme/s12-h> a dds:Component ;
+<https://example.org/data/component/ia-readme/s13-h> a dds:Component ;
     dds:hasContent "3. 폴더 구조"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-readme/s15> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/p17>,
-        <https://example.org/data/component/ia-readme/p18>,
-        <https://example.org/data/component/ia-readme/s15-h>,
-        <https://example.org/data/component/ia-readme/t16> ;
+<https://example.org/data/component/ia-readme/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/p18>,
+        <https://example.org/data/component/ia-readme/p19>,
+        <https://example.org/data/component/ia-readme/s16-h>,
+        <https://example.org/data/component/ia-readme/t17> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-readme/s15-h> a dds:Component ;
+<https://example.org/data/component/ia-readme/s16-h> a dds:Component ;
     dds:hasContent "4. 빠른 바로가기"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -136,10 +142,11 @@ doc:ia-readme a dds:Document ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-readme/s8> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/p11>,
+    dds:hasChild <https://example.org/data/component/ia-readme/p10>,
+        <https://example.org/data/component/ia-readme/p12>,
         <https://example.org/data/component/ia-readme/p9>,
         <https://example.org/data/component/ia-readme/s8-h>,
-        <https://example.org/data/component/ia-readme/t10> ;
+        <https://example.org/data/component/ia-readme/t11> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
@@ -148,539 +155,641 @@ doc:ia-readme a dds:Document ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-readme/t10> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r1>,
-        <https://example.org/data/component/ia-readme/t10-r10>,
-        <https://example.org/data/component/ia-readme/t10-r11>,
-        <https://example.org/data/component/ia-readme/t10-r12>,
-        <https://example.org/data/component/ia-readme/t10-r13>,
-        <https://example.org/data/component/ia-readme/t10-r14>,
-        <https://example.org/data/component/ia-readme/t10-r15>,
-        <https://example.org/data/component/ia-readme/t10-r16>,
-        <https://example.org/data/component/ia-readme/t10-r17>,
-        <https://example.org/data/component/ia-readme/t10-r2>,
-        <https://example.org/data/component/ia-readme/t10-r3>,
-        <https://example.org/data/component/ia-readme/t10-r4>,
-        <https://example.org/data/component/ia-readme/t10-r5>,
-        <https://example.org/data/component/ia-readme/t10-r6>,
-        <https://example.org/data/component/ia-readme/t10-r7>,
-        <https://example.org/data/component/ia-readme/t10-r8>,
-        <https://example.org/data/component/ia-readme/t10-r9> ;
-    dds:hasOrder 3 ;
+<https://example.org/data/component/ia-readme/t11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r1>,
+        <https://example.org/data/component/ia-readme/t11-r10>,
+        <https://example.org/data/component/ia-readme/t11-r11>,
+        <https://example.org/data/component/ia-readme/t11-r12>,
+        <https://example.org/data/component/ia-readme/t11-r13>,
+        <https://example.org/data/component/ia-readme/t11-r14>,
+        <https://example.org/data/component/ia-readme/t11-r15>,
+        <https://example.org/data/component/ia-readme/t11-r16>,
+        <https://example.org/data/component/ia-readme/t11-r17>,
+        <https://example.org/data/component/ia-readme/t11-r2>,
+        <https://example.org/data/component/ia-readme/t11-r3>,
+        <https://example.org/data/component/ia-readme/t11-r4>,
+        <https://example.org/data/component/ia-readme/t11-r5>,
+        <https://example.org/data/component/ia-readme/t11-r6>,
+        <https://example.org/data/component/ia-readme/t11-r7>,
+        <https://example.org/data/component/ia-readme/t11-r8>,
+        <https://example.org/data/component/ia-readme/t11-r9> ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-readme/t10-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r1-c1>,
-        <https://example.org/data/component/ia-readme/t10-r1-c2>,
-        <https://example.org/data/component/ia-readme/t10-r1-c3> ;
+<https://example.org/data/component/ia-readme/t11-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r1-c1>,
+        <https://example.org/data/component/ia-readme/t11-r1-c2>,
+        <https://example.org/data/component/ia-readme/t11-r1-c3>,
+        <https://example.org/data/component/ia-readme/t11-r1-c4> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r1-c1> a dds:Component ;
-    dds:hasContent "예제"@ko ;
+<https://example.org/data/component/ia-readme/t11-r1-c1> a dds:Component ;
+    dds:hasContent "트랙"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r1-c2> a dds:Component ;
-    dds:hasContent "핵심 의사결정"@ko ;
+<https://example.org/data/component/ia-readme/t11-r1-c2> a dds:Component ;
+    dds:hasContent "예제"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r1-c3> a dds:Component ;
-    dds:hasContent "주요 산출 결과"@ko ;
+<https://example.org/data/component/ia-readme/t11-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 의사결정"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r10> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r10-c1>,
-        <https://example.org/data/component/ia-readme/t10-r10-c2>,
-        <https://example.org/data/component/ia-readme/t10-r10-c3> ;
+<https://example.org/data/component/ia-readme/t11-r1-c4> a dds:Component ;
+    dds:hasContent "주요 산출 결과"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r10-c1>,
+        <https://example.org/data/component/ia-readme/t11-r10-c2>,
+        <https://example.org/data/component/ia-readme/t11-r10-c3>,
+        <https://example.org/data/component/ia-readme/t11-r10-c4> ;
     dds:hasOrder 10 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r10-c1> a dds:Component ;
-    dds:hasContent "[09. Network Reachability](notes/02-examples/09-network_reachability/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r10-c1> a dds:Component ;
+    dds:hasContent "**Track C** (심화 · 성능/자원배분)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r10-c2> a dds:Component ;
-    dds:hasContent "베스천 우회 및 비인가 접근 경로($R - P$) 탐지"@ko ;
+<https://example.org/data/component/ia-readme/t11-r10-c2> a dds:Component ;
+    dds:hasContent "[09. Capacity Planning](notes/02-examples/09-capacity_planning/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r10-c3> a dds:Component ;
-    dds:hasContent "시정 전 SHACL 위반 2건 · 2-hop 베스천 우회 탐지 → 시정 후 `R-P=0`, `O-P=0`, SHACL PASS"@ko ;
+<https://example.org/data/component/ia-readme/t11-r10-c3> a dds:Component ;
+    dds:hasContent "피크 트래픽 대응 GPU 수량 산정 ($M/M/c$ · 몬테카를로)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r11> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r11-c1>,
-        <https://example.org/data/component/ia-readme/t10-r11-c2>,
-        <https://example.org/data/component/ia-readme/t10-r11-c3> ;
+<https://example.org/data/component/ia-readme/t11-r10-c4> a dds:Component ;
+    dds:hasContent "`c=8` P95 2.12s(FAIL) → **`c=12` 권장** (활용률 62.5%, P95 0.51s, `$26,400/월`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r11-c1>,
+        <https://example.org/data/component/ia-readme/t11-r11-c2>,
+        <https://example.org/data/component/ia-readme/t11-r11-c3>,
+        <https://example.org/data/component/ia-readme/t11-r11-c4> ;
     dds:hasOrder 11 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r11-c1> a dds:Component ;
-    dds:hasContent "[10. Agent Delegation & IAM](notes/02-examples/10-agent_delegation_iam/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r11-c1> a dds:Component ;
+    dds:hasContent "**Track C** (심화 · 성능/자원배분)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r11-c2> a dds:Component ;
-    dds:hasContent "AI Agent 최소 권한 · 위임 범위(Mandate) 위반 검증"@ko ;
+<https://example.org/data/component/ia-readme/t11-r11-c2> a dds:Component ;
+    dds:hasContent "[10. Model Routing Optimization](notes/02-examples/10-model_routing_optimization/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r11-c3> a dds:Component ;
-    dds:hasContent "시정 전 SHACL 위반 3건 · 위임 범위 위반 1건 탐지 → 시정 후 위반 0건, SHACL PASS"@ko ;
+<https://example.org/data/component/ia-readme/t11-r11-c3> a dds:Component ;
+    dds:hasContent "비용·성공률·지연 제약 기반 모델 티어 배분(LP)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r12> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r12-c1>,
-        <https://example.org/data/component/ia-readme/t10-r12-c2>,
-        <https://example.org/data/component/ia-readme/t10-r12-c3> ;
+<https://example.org/data/component/ia-readme/t11-r11-c4> a dds:Component ;
+    dds:hasContent "All-Large `$15,000/월` → Optimal LP **`$3,087/월` (-79.4%)**, SLA +1%p Shadow Price `+$733/월`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r12-c1>,
+        <https://example.org/data/component/ia-readme/t11-r12-c2>,
+        <https://example.org/data/component/ia-readme/t11-r12-c3>,
+        <https://example.org/data/component/ia-readme/t11-r12-c4> ;
     dds:hasOrder 12 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r12-c1> a dds:Component ;
-    dds:hasContent "[11. Data Flow & Privacy](notes/02-examples/11-data_flow_privacy/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r12-c1> a dds:Component ;
+    dds:hasContent "**Track C** (심화 · 성능/자원배분)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r12-c2> a dds:Component ;
-    dds:hasContent "PII 저장·전송·국외 처리 경로 및 DPA 계약 검증"@ko ;
+<https://example.org/data/component/ia-readme/t11-r12-c2> a dds:Component ;
+    dds:hasContent "[11. Cache Strategy Optimization](notes/02-examples/11-cache_strategy_optimization/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r12-c3> a dds:Component ;
-    dds:hasContent "시정 전 SHACL 위반 3건 · SPARQL PII/DPA 위반 3건 탐지 → 시정 후 위반 0건, SHACL PASS"@ko ;
+<https://example.org/data/component/ia-readme/t11-r12-c3> a dds:Component ;
+    dds:hasContent "Prompt/Semantic Cache 최적 TTL·유사도 및 PII 격리"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r13> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r13-c1>,
-        <https://example.org/data/component/ia-readme/t10-r13-c2>,
-        <https://example.org/data/component/ia-readme/t10-r13-c3> ;
+<https://example.org/data/component/ia-readme/t11-r12-c4> a dds:Component ;
+    dds:hasContent "최적 구성(`TTL 60m, sim 0.95`) 적중률 33.1%, **월 순절감 `+$1,671` (-31.5%)**, P95 `-20.6%` (PII 공유 캐시 SHACL 차단)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r13-c1>,
+        <https://example.org/data/component/ia-readme/t11-r13-c2>,
+        <https://example.org/data/component/ia-readme/t11-r13-c3>,
+        <https://example.org/data/component/ia-readme/t11-r13-c4> ;
     dds:hasOrder 13 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r13-c1> a dds:Component ;
-    dds:hasContent "[12. Multi-tenant Isolation](notes/02-examples/12-multi_tenant_isolation/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r13-c1> a dds:Component ;
+    dds:hasContent "**Track C** (심화 · 성능/자원배분)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r13-c2> a dds:Component ;
-    dds:hasContent "고객사 간 데이터·캐시·실행 환경 격리 위반 검증"@ko ;
+<https://example.org/data/component/ia-readme/t11-r13-c2> a dds:Component ;
+    dds:hasContent "[12. Scaling & Resource Allocation](notes/02-examples/12-scaling_resource_allocation/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r13-c3> a dds:Component ;
-    dds:hasContent "시정 전 SHACL 4건 · SPARQL 교차 테넌트/무파티션 캐시/전용 컴퓨팅·KMS 위반 4건 탐지 → 시정 후 0건 PASS"@ko ;
+<https://example.org/data/component/ia-readme/t11-r13-c3> a dds:Component ;
+    dds:hasContent "24시간 수요 변동 대응 Reserved·On-Demand·Spot MILP 최적화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r14> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r14-c1>,
-        <https://example.org/data/component/ia-readme/t10-r14-c2>,
-        <https://example.org/data/component/ia-readme/t10-r14-c3> ;
+<https://example.org/data/component/ia-readme/t11-r13-c4> a dds:Component ;
+    dds:hasContent "Static Peak `$38,880/월` → **Hybrid MILP `$15,930/월` (-59.0%)** (100% On-Demand 대비 `-35.7%`, Realtime Spot 0대 보장)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r14> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r14-c1>,
+        <https://example.org/data/component/ia-readme/t11-r14-c2>,
+        <https://example.org/data/component/ia-readme/t11-r14-c3>,
+        <https://example.org/data/component/ia-readme/t11-r14-c4> ;
     dds:hasOrder 14 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r14-c1> a dds:Component ;
-    dds:hasContent "[13. Dependency & Blast Radius](notes/02-examples/13-dependency_blast_radius/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r14-c1> a dds:Component ;
+    dds:hasContent "**Track D** (심화 · 안정성/품질)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r14-c2> a dds:Component ;
-    dds:hasContent "서비스 장애 전파(Hard/Soft) 및 SPOF 시간당 매출 손실 분석"@ko ;
+<https://example.org/data/component/ia-readme/t11-r14-c2> a dds:Component ;
+    dds:hasContent "[13. Dependency & Blast Radius](notes/02-examples/13-dependency_blast_radius/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r14-c3> a dds:Component ;
-    dds:hasContent "9개 서비스(6 Hard / 9 Soft) → Top SPOF `AuthService` (`$32,000/hr`), `OrderAPI` (`$18,000/hr`), `ExternalLLM` (`$12,000/hr`)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r14-c3> a dds:Component ;
+    dds:hasContent "서비스 장애 전파(Hard/Soft) 및 SPOF 시간당 매출 손실 분석"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r15> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r15-c1>,
-        <https://example.org/data/component/ia-readme/t10-r15-c2>,
-        <https://example.org/data/component/ia-readme/t10-r15-c3> ;
+<https://example.org/data/component/ia-readme/t11-r14-c4> a dds:Component ;
+    dds:hasContent "9개 서비스(6 Hard / 9 Soft) → Top SPOF `AuthService` (`$32,000/hr`), `OrderAPI` (`$18,000/hr`), `ExternalLLM` (`$12,000/hr`)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r15-c1>,
+        <https://example.org/data/component/ia-readme/t11-r15-c2>,
+        <https://example.org/data/component/ia-readme/t11-r15-c3>,
+        <https://example.org/data/component/ia-readme/t11-r15-c4> ;
     dds:hasOrder 15 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r15-c1> a dds:Component ;
-    dds:hasContent "[14. Availability & Reliability Cost](notes/02-examples/14-availability_reliability_cost/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r15-c1> a dds:Component ;
+    dds:hasContent "**Track D** (심화 · 안정성/품질)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r15-c2> a dds:Component ;
-    dds:hasContent "가용성 목표(99.95% SLA)와 이중화 총비용(TCO) 최적화"@ko ;
+<https://example.org/data/component/ia-readme/t11-r15-c2> a dds:Component ;
+    dds:hasContent "[14. Availability & Reliability Cost](notes/02-examples/14-availability_reliability_cost/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r15-c3> a dds:Component ;
-    dds:hasContent "SingleAZ `$700K/yr` → **MultiAZ Active-Active `$245K/yr` (최적, 99.976%)** → MultiRegion `$479K/yr` (99.996%, 수확체감)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r15-c3> a dds:Component ;
+    dds:hasContent "가용성 목표(99.95% SLA)와 이중화 총비용(TCO) 최적화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r16> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r16-c1>,
-        <https://example.org/data/component/ia-readme/t10-r16-c2>,
-        <https://example.org/data/component/ia-readme/t10-r16-c3> ;
+<https://example.org/data/component/ia-readme/t11-r15-c4> a dds:Component ;
+    dds:hasContent "SingleAZ `$700K/yr` → **MultiAZ Active-Active `$245K/yr` (최적, 99.976%)** → MultiRegion `$479K/yr` (99.996%, 수확체감)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r16-c1>,
+        <https://example.org/data/component/ia-readme/t11-r16-c2>,
+        <https://example.org/data/component/ia-readme/t11-r16-c3>,
+        <https://example.org/data/component/ia-readme/t11-r16-c4> ;
     dds:hasOrder 16 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r16-c1> a dds:Component ;
-    dds:hasContent "[15. Transaction Consistency](notes/02-examples/15-transaction_consistency/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r16-c1> a dds:Component ;
+    dds:hasContent "**Track D** (심화 · 안정성/품질)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r16-c2> a dds:Component ;
-    dds:hasContent "분산 Saga 보상·멱등성 키·Transactional Outbox 검증"@ko ;
+<https://example.org/data/component/ia-readme/t11-r16-c2> a dds:Component ;
+    dds:hasContent "[15. Transaction Consistency](notes/02-examples/15-transaction_consistency/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r16-c3> a dds:Component ;
-    dds:hasContent "시정 전 SHACL 위반 3건 · 월 9,657건 장애(`$261,736/월` 손실) → 시정 후 위반·정합성 손실 0건(`$3.14M/yr` 절감)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r16-c3> a dds:Component ;
+    dds:hasContent "분산 Saga 보상·멱등성 키·Transactional Outbox 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r17> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r17-c1>,
-        <https://example.org/data/component/ia-readme/t10-r17-c2>,
-        <https://example.org/data/component/ia-readme/t10-r17-c3> ;
+<https://example.org/data/component/ia-readme/t11-r16-c4> a dds:Component ;
+    dds:hasContent "시정 전 SHACL 위반 3건 · 월 9,657건 장애(`$261,736/월` 손실) → 시정 후 위반·정합성 손실 0건(`$3.14M/yr` 절감)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r17-c1>,
+        <https://example.org/data/component/ia-readme/t11-r17-c2>,
+        <https://example.org/data/component/ia-readme/t11-r17-c3>,
+        <https://example.org/data/component/ia-readme/t11-r17-c4> ;
     dds:hasOrder 17 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r17-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t11-r17-c1> a dds:Component ;
+    dds:hasContent "**Track D** (심화 · 안정성/품질)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r17-c2> a dds:Component ;
     dds:hasContent "[16. Agent Workflow Optimization](notes/02-examples/16-agent_workflow_optimization/README.md)"@ko ;
-    dds:hasOrder 1 ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r17-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t11-r17-c3> a dds:Component ;
     dds:hasContent "실행 트레이스 기반 DAG 병렬화·모델 티어·재시도 최적화"@ko ;
-    dds:hasOrder 2 ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r17-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t11-r17-c4> a dds:Component ;
     dds:hasContent "Baseline `$17,886/월`(P95 11.7s) → **Plan B `$4,564/월` (-74.5%)**, P95 **3.94s (-66.4%)**, 품질 94.7%(SLA PASS)"@ko ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r2-c1>,
-        <https://example.org/data/component/ia-readme/t10-r2-c2>,
-        <https://example.org/data/component/ia-readme/t10-r2-c3> ;
+<https://example.org/data/component/ia-readme/t11-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r2-c1>,
+        <https://example.org/data/component/ia-readme/t11-r2-c2>,
+        <https://example.org/data/component/ia-readme/t11-r2-c3>,
+        <https://example.org/data/component/ia-readme/t11-r2-c4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r2-c1> a dds:Component ;
-    dds:hasContent "[01. Network Traffic Cost](notes/02-examples/01-network_traffic_cost/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r2-c1> a dds:Component ;
+    dds:hasContent "**Track A** (핵심 · 보안/거버넌스)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r2-c2> a dds:Component ;
-    dds:hasContent "네트워크 형상(RDF) + 외부 CSV/행렬 연산($C = p^{\\top} H^{\\top} d + F$) 기반 트래픽 비용 비교"@ko ;
+<https://example.org/data/component/ia-readme/t11-r2-c2> a dds:Component ;
+    dds:hasContent "[01. Network Reachability](notes/02-examples/01-network_reachability/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r2-c3> a dds:Component ;
-    dds:hasContent "Baseline `$7,315/월` (NAT 2대+이중과금) → Private Endpoint `$529/월` (**-92.8%**) → Self-hosted `$214/월` (**-97.1%**)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r2-c3> a dds:Component ;
+    dds:hasContent "베스천 우회 및 비인가 접근 경로($R - P$) 탐지"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r3-c1>,
-        <https://example.org/data/component/ia-readme/t10-r3-c2>,
-        <https://example.org/data/component/ia-readme/t10-r3-c3> ;
+<https://example.org/data/component/ia-readme/t11-r2-c4> a dds:Component ;
+    dds:hasContent "시정 전 SHACL 위반 2건 · 2-hop 베스천 우회 탐지 → 시정 후 `R-P=0`, `O-P=0`, SHACL PASS"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r3-c1>,
+        <https://example.org/data/component/ia-readme/t11-r3-c2>,
+        <https://example.org/data/component/ia-readme/t11-r3-c3>,
+        <https://example.org/data/component/ia-readme/t11-r3-c4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r3-c1> a dds:Component ;
-    dds:hasContent "[02. AI Inference Unit Economics](notes/02-examples/02-ai_inference_unit_economics/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r3-c1> a dds:Component ;
+    dds:hasContent "**Track A** (핵심 · 보안/거버넌스)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r3-c2> a dds:Component ;
-    dds:hasContent "AI Agent 업무 유형별 건당 원가(ABC) 및 수익성"@ko ;
+<https://example.org/data/component/ia-readme/t11-r3-c2> a dds:Component ;
+    dds:hasContent "[02. Agent Delegation & IAM](notes/02-examples/02-agent_delegation_iam/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r3-c3> a dds:Component ;
-    dds:hasContent "Simple `$0.051` (+85.5%) · Order `$0.252` (+28.1%) · Complex `$1.110` (**-217% 적자**, 인간 에스컬레이션이 변동비 88%)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r3-c3> a dds:Component ;
+    dds:hasContent "AI Agent 최소 권한 · 위임 범위(Mandate) 위반 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r4-c1>,
-        <https://example.org/data/component/ia-readme/t10-r4-c2>,
-        <https://example.org/data/component/ia-readme/t10-r4-c3> ;
+<https://example.org/data/component/ia-readme/t11-r3-c4> a dds:Component ;
+    dds:hasContent "시정 전 SHACL 위반 3건 · 위임 범위 위반 1건 탐지 → 시정 후 위반 0건, SHACL PASS"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r4-c1>,
+        <https://example.org/data/component/ia-readme/t11-r4-c2>,
+        <https://example.org/data/component/ia-readme/t11-r4-c3>,
+        <https://example.org/data/component/ia-readme/t11-r4-c4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r4-c1> a dds:Component ;
-    dds:hasContent "[03. GPU vs External API](notes/02-examples/03-gpu_vs_external_api/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r4-c1> a dds:Component ;
+    dds:hasContent "**Track A** (핵심 · 보안/거버넌스)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r4-c2> a dds:Component ;
-    dds:hasContent "자체 GPU 서버 vs 외부 API 손익분기점 (01↔03 네트워크 통합 BEP 포함)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r4-c2> a dds:Component ;
+    dds:hasContent "[03. Data Flow & Privacy](notes/02-examples/03-data_flow_privacy/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r4-c3> a dds:Component ;
-    dds:hasContent "Compute 단독 1C BEP **5.36M req/월** → NAT 경유 API 포함 통합 BEP **4.27M req/월** (**-20.4% 단축**, 10M 기준 `+$10,020/월` 절감)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r4-c3> a dds:Component ;
+    dds:hasContent "PII 저장·전송·국외 처리 경로 및 DPA 계약 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r5-c1>,
-        <https://example.org/data/component/ia-readme/t10-r5-c2>,
-        <https://example.org/data/component/ia-readme/t10-r5-c3> ;
+<https://example.org/data/component/ia-readme/t11-r4-c4> a dds:Component ;
+    dds:hasContent "시정 전 SHACL 위반 3건 · SPARQL PII/DPA 위반 3건 탐지 → 시정 후 위반 0건, SHACL PASS"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r5-c1>,
+        <https://example.org/data/component/ia-readme/t11-r5-c2>,
+        <https://example.org/data/component/ia-readme/t11-r5-c3>,
+        <https://example.org/data/component/ia-readme/t11-r5-c4> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r5-c1> a dds:Component ;
-    dds:hasContent "[04. FinOps & Cost Attribution](notes/02-examples/04-finops_cost_attribution/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r5-c1> a dds:Component ;
+    dds:hasContent "**Track A** (핵심 · 보안/거버넌스)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r5-c2> a dds:Component ;
-    dds:hasContent "고객사·기능별 직접비/공통비 ABC 귀속 및 공헌이익"@ko ;
+<https://example.org/data/component/ia-readme/t11-r5-c2> a dds:Component ;
+    dds:hasContent "[04. Multi-tenant Isolation](notes/02-examples/04-multi_tenant_isolation/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r5-c3> a dds:Component ;
-    dds:hasContent "단순 균등 배분 시 흑자(`+$840`)로 보였던 `GrowthB`가 ABC 기준 **`-$2,160`(-24.0%) 적자**로 반전(숨은 Noisy Neighbor 탐지)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r5-c3> a dds:Component ;
+    dds:hasContent "고객사 간 데이터·캐시·실행 환경 격리 위반 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r6-c1>,
-        <https://example.org/data/component/ia-readme/t10-r6-c2>,
-        <https://example.org/data/component/ia-readme/t10-r6-c3> ;
+<https://example.org/data/component/ia-readme/t11-r5-c4> a dds:Component ;
+    dds:hasContent "시정 전 SHACL 4건 · SPARQL 교차 테넌트/무파티션 캐시/전용 컴퓨팅·KMS 위반 4건 탐지 → 시정 후 0건 PASS"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r6-c1>,
+        <https://example.org/data/component/ia-readme/t11-r6-c2>,
+        <https://example.org/data/component/ia-readme/t11-r6-c3>,
+        <https://example.org/data/component/ia-readme/t11-r6-c4> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r6-c1> a dds:Component ;
-    dds:hasContent "[05. Capacity Planning](notes/02-examples/05-capacity_planning/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r6-c1> a dds:Component ;
+    dds:hasContent "**Track B** (핵심 · 비용/수익성)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r6-c2> a dds:Component ;
-    dds:hasContent "피크 트래픽 대응 GPU 수량 산정 ($M/M/c$ · 몬테카를로)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r6-c2> a dds:Component ;
+    dds:hasContent "[05. Network Traffic Cost](notes/02-examples/05-network_traffic_cost/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r6-c3> a dds:Component ;
-    dds:hasContent "`c=8` P95 2.12s(FAIL) → **`c=12` 권장** (활용률 62.5%, P95 0.51s, `$26,400/월`)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r6-c3> a dds:Component ;
+    dds:hasContent "네트워크 형상(RDF) + 외부 CSV/행렬 연산($C = p^{\\top} H^{\\top} d + F$) 기반 트래픽 비용 비교"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r7-c1>,
-        <https://example.org/data/component/ia-readme/t10-r7-c2>,
-        <https://example.org/data/component/ia-readme/t10-r7-c3> ;
+<https://example.org/data/component/ia-readme/t11-r6-c4> a dds:Component ;
+    dds:hasContent "Baseline `$7,315/월` (NAT 2대+이중과금) → Private Endpoint `$529/월` (**-92.8%**) → Self-hosted `$214/월` (**-97.1%**)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r7-c1>,
+        <https://example.org/data/component/ia-readme/t11-r7-c2>,
+        <https://example.org/data/component/ia-readme/t11-r7-c3>,
+        <https://example.org/data/component/ia-readme/t11-r7-c4> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r7-c1> a dds:Component ;
-    dds:hasContent "[06. Model Routing Optimization](notes/02-examples/06-model_routing_optimization/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r7-c1> a dds:Component ;
+    dds:hasContent "**Track B** (핵심 · 비용/수익성)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r7-c2> a dds:Component ;
-    dds:hasContent "비용·성공률·지연 제약 기반 모델 티어 배분(LP)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r7-c2> a dds:Component ;
+    dds:hasContent "[06. AI Inference Unit Economics](notes/02-examples/06-ai_inference_unit_economics/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r7-c3> a dds:Component ;
-    dds:hasContent "All-Large `$15,000/월` → Optimal LP **`$3,087/월` (-79.4%)**, SLA +1%p Shadow Price `+$733/월`"@ko ;
+<https://example.org/data/component/ia-readme/t11-r7-c3> a dds:Component ;
+    dds:hasContent "AI Agent 업무 유형별 건당 원가(ABC) 및 수익성"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r8> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r8-c1>,
-        <https://example.org/data/component/ia-readme/t10-r8-c2>,
-        <https://example.org/data/component/ia-readme/t10-r8-c3> ;
+<https://example.org/data/component/ia-readme/t11-r7-c4> a dds:Component ;
+    dds:hasContent "Simple `$0.051` (+85.5%) · Order `$0.252` (+28.1%) · Complex `$1.110` (**-217% 적자**, 인간 에스컬레이션이 변동비 88%)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r8-c1>,
+        <https://example.org/data/component/ia-readme/t11-r8-c2>,
+        <https://example.org/data/component/ia-readme/t11-r8-c3>,
+        <https://example.org/data/component/ia-readme/t11-r8-c4> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r8-c1> a dds:Component ;
-    dds:hasContent "[07. Cache Strategy Optimization](notes/02-examples/07-cache_strategy_optimization/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r8-c1> a dds:Component ;
+    dds:hasContent "**Track B** (핵심 · 비용/수익성)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r8-c2> a dds:Component ;
-    dds:hasContent "Prompt/Semantic Cache 최적 TTL·유사도 및 PII 격리"@ko ;
+<https://example.org/data/component/ia-readme/t11-r8-c2> a dds:Component ;
+    dds:hasContent "[07. GPU vs External API](notes/02-examples/07-gpu_vs_external_api/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r8-c3> a dds:Component ;
-    dds:hasContent "최적 구성(`TTL 60m, sim 0.95`) 적중률 33.1%, **월 순절감 `+$1,671` (-31.5%)**, P95 `-20.6%` (PII 공유 캐시 SHACL 차단)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r8-c3> a dds:Component ;
+    dds:hasContent "자체 GPU 서버 vs 외부 API 손익분기점 (05↔07 네트워크 통합 BEP 포함)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r9> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t10-r9-c1>,
-        <https://example.org/data/component/ia-readme/t10-r9-c2>,
-        <https://example.org/data/component/ia-readme/t10-r9-c3> ;
+<https://example.org/data/component/ia-readme/t11-r8-c4> a dds:Component ;
+    dds:hasContent "Compute 단독 1C BEP **5.36M req/월** → NAT 경유 API 포함 통합 BEP **4.27M req/월** (**-20.4% 단축**, 10M 기준 `+$10,020/월` 절감)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t11-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t11-r9-c1>,
+        <https://example.org/data/component/ia-readme/t11-r9-c2>,
+        <https://example.org/data/component/ia-readme/t11-r9-c3>,
+        <https://example.org/data/component/ia-readme/t11-r9-c4> ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t10-r9-c1> a dds:Component ;
-    dds:hasContent "[08. Scaling & Resource Allocation](notes/02-examples/08-scaling_resource_allocation/README.md)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r9-c1> a dds:Component ;
+    dds:hasContent "**Track B** (핵심 · 비용/수익성)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r9-c2> a dds:Component ;
-    dds:hasContent "24시간 수요 변동 대응 Reserved·On-Demand·Spot MILP 최적화"@ko ;
+<https://example.org/data/component/ia-readme/t11-r9-c2> a dds:Component ;
+    dds:hasContent "[08. FinOps & Cost Attribution](notes/02-examples/08-finops_cost_attribution/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t10-r9-c3> a dds:Component ;
-    dds:hasContent "Static Peak `$38,880/월` → **Hybrid MILP `$15,930/월` (-59.0%)** (100% On-Demand 대비 `-35.7%`, Realtime Spot 0대 보장)"@ko ;
+<https://example.org/data/component/ia-readme/t11-r9-c3> a dds:Component ;
+    dds:hasContent "고객사·기능별 직접비/공통비 ABC 귀속 및 공헌이익"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r1>,
-        <https://example.org/data/component/ia-readme/t16-r2>,
-        <https://example.org/data/component/ia-readme/t16-r3>,
-        <https://example.org/data/component/ia-readme/t16-r4>,
-        <https://example.org/data/component/ia-readme/t16-r5>,
-        <https://example.org/data/component/ia-readme/t16-r6> ;
+<https://example.org/data/component/ia-readme/t11-r9-c4> a dds:Component ;
+    dds:hasContent "단순 균등 배분 시 흑자(`+$840`)로 보였던 `GrowthB`가 ABC 기준 **`-$2,160`(-24.0%) 적자**로 반전(숨은 Noisy Neighbor 탐지)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-readme/t17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r1>,
+        <https://example.org/data/component/ia-readme/t17-r2>,
+        <https://example.org/data/component/ia-readme/t17-r3>,
+        <https://example.org/data/component/ia-readme/t17-r4>,
+        <https://example.org/data/component/ia-readme/t17-r5>,
+        <https://example.org/data/component/ia-readme/t17-r6> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-readme/t16-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r1-c1>,
-        <https://example.org/data/component/ia-readme/t16-r1-c2>,
-        <https://example.org/data/component/ia-readme/t16-r1-c3> ;
+<https://example.org/data/component/ia-readme/t17-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r1-c1>,
+        <https://example.org/data/component/ia-readme/t17-r1-c2>,
+        <https://example.org/data/component/ia-readme/t17-r1-c3> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r1-c1> a dds:Component ;
     dds:hasContent "영역"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r1-c2> a dds:Component ;
     dds:hasContent "바로가기"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r1-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r1-c3> a dds:Component ;
     dds:hasContent "요약"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r2-c1>,
-        <https://example.org/data/component/ia-readme/t16-r2-c2>,
-        <https://example.org/data/component/ia-readme/t16-r2-c3> ;
+<https://example.org/data/component/ia-readme/t17-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r2-c1>,
+        <https://example.org/data/component/ia-readme/t17-r2-c2>,
+        <https://example.org/data/component/ia-readme/t17-r2-c3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r2-c1> a dds:Component ;
     dds:hasContent "**개념 노트**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r2-c2> a dds:Component ;
     dds:hasContent "[notes/01-concepts/README.md](notes/01-concepts/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r2-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r2-c3> a dds:Component ;
     dds:hasContent "Track 1(네트워크·보안 14편) + Track 2(시스템 아키텍처·분산 설계 12편) 전체 26편"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r3-c1>,
-        <https://example.org/data/component/ia-readme/t16-r3-c2>,
-        <https://example.org/data/component/ia-readme/t16-r3-c3> ;
+<https://example.org/data/component/ia-readme/t17-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r3-c1>,
+        <https://example.org/data/component/ia-readme/t17-r3-c2>,
+        <https://example.org/data/component/ia-readme/t17-r3-c3> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r3-c1> a dds:Component ;
     dds:hasContent "**실전 예제**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r3-c2> a dds:Component ;
     dds:hasContent "[notes/02-examples/README.md](notes/02-examples/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r3-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r3-c3> a dds:Component ;
     dds:hasContent "형상 온톨로지(TTL·SHACL·SPARQL) × 외부 데이터/정량 분석(SciPy·MILP·Monte Carlo) 실행 예제 16종 전체"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r4-c1>,
-        <https://example.org/data/component/ia-readme/t16-r4-c2>,
-        <https://example.org/data/component/ia-readme/t16-r4-c3> ;
+<https://example.org/data/component/ia-readme/t17-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r4-c1>,
+        <https://example.org/data/component/ia-readme/t17-r4-c2>,
+        <https://example.org/data/component/ia-readme/t17-r4-c3> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r4-c1> a dds:Component ;
     dds:hasContent "**꼬리 질문**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r4-c2> a dds:Component ;
     dds:hasContent "[notes/04-questions/README.md](notes/04-questions/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r4-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r4-c3> a dds:Component ;
     dds:hasContent "베스천 우회 경로 등 실무 의문점 Q&A"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r5-c1>,
-        <https://example.org/data/component/ia-readme/t16-r5-c2>,
-        <https://example.org/data/component/ia-readme/t16-r5-c3> ;
+<https://example.org/data/component/ia-readme/t17-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r5-c1>,
+        <https://example.org/data/component/ia-readme/t17-r5-c2>,
+        <https://example.org/data/component/ia-readme/t17-r5-c3> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r5-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r5-c1> a dds:Component ;
     dds:hasContent "**학습 로드맵**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r5-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r5-c2> a dds:Component ;
     dds:hasContent "[docs/01-학습_로드맵.md](docs/01-학습_로드맵.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r5-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r5-c3> a dds:Component ;
     dds:hasContent "26편 전체 학습 순서와 핵심 질문"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-readme/t16-r6-c1>,
-        <https://example.org/data/component/ia-readme/t16-r6-c2>,
-        <https://example.org/data/component/ia-readme/t16-r6-c3> ;
+<https://example.org/data/component/ia-readme/t17-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-readme/t17-r6-c1>,
+        <https://example.org/data/component/ia-readme/t17-r6-c2>,
+        <https://example.org/data/component/ia-readme/t17-r6-c3> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-readme/t16-r6-c1> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r6-c1> a dds:Component ;
     dds:hasContent "**구조화 검증**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r6-c2> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r6-c2> a dds:Component ;
     dds:hasContent "[docs/dds/구조화_결과.md](docs/dds/구조화_결과.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-readme/t16-r6-c3> a dds:Component ;
+<https://example.org/data/component/ia-readme/t17-r6-c3> a dds:Component ;
     dds:hasContent "전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`51/51 PASS`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .

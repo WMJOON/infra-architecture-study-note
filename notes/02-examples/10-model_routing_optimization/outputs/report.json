@@ -1,0 +1,166 @@
+{
+  "example": "10-model_routing_optimization",
+  "shacl_conforms": true,
+  "lp_status": {
+    "success": true,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "method": "highs"
+  },
+  "problem": {
+    "total_monthly_requests": 1000000,
+    "min_overall_success_rate": 0.92,
+    "max_avg_latency_sec": 1.5,
+    "tasks": {
+      "Simple FAQ": 500000,
+      "Order/Tool": 350000,
+      "Complex Reasoning": 150000
+    },
+    "models": {
+      "Small": {
+        "cost_per_request_usd": 0.001,
+        "monthly_quota_cap": 600000
+      },
+      "Mid": {
+        "cost_per_request_usd": 0.004,
+        "monthly_quota_cap": 500000
+      },
+      "Large": {
+        "cost_per_request_usd": 0.015,
+        "monthly_quota_cap": 1000000
+      }
+    }
+  },
+  "baselines": {
+    "naive_all_small": {
+      "monthly_cost_usd": 1000.0,
+      "achieved_success_rate": 0.821,
+      "avg_latency_sec": 0.545,
+      "model_usage": {
+        "Small": 1000000.0,
+        "Mid": 0.0,
+        "Large": 0.0
+      },
+      "constraints_satisfied": {
+        "success_rate": false,
+        "avg_latency": true,
+        "quota_caps": false,
+        "all": false
+      }
+    },
+    "naive_all_large": {
+      "monthly_cost_usd": 15000.0,
+      "achieved_success_rate": 0.977,
+      "avg_latency_sec": 2.22,
+      "model_usage": {
+        "Small": 0.0,
+        "Mid": 0.0,
+        "Large": 1000000.0
+      },
+      "constraints_satisfied": {
+        "success_rate": true,
+        "avg_latency": false,
+        "quota_caps": true,
+        "all": false
+      }
+    },
+    "optimal_lp": {
+      "monthly_cost_usd": 3086.67,
+      "achieved_success_rate": 0.92,
+      "avg_latency_sec": 0.9997,
+      "model_usage": {
+        "Small": 500000.0,
+        "Mid": 446666.67,
+        "Large": 53333.33
+      },
+      "constraints_satisfied": {
+        "success_rate": true,
+        "avg_latency": true,
+        "quota_caps": true,
+        "all": true
+      }
+    }
+  },
+  "comparison_vs_all_large": {
+    "monthly_savings_usd": 11913.33,
+    "savings_pct": 79.42,
+    "annual_savings_usd": 142959.96
+  },
+  "optimal_allocation": [
+    {
+      "task": "Simple FAQ",
+      "monthly_demand": 500000,
+      "allocations": {
+        "Small": 500000.0,
+        "Mid": 0.0,
+        "Large": 0.0
+      },
+      "shares_pct": {
+        "Small": 100.0,
+        "Mid": 0.0,
+        "Large": 0.0
+      }
+    },
+    {
+      "task": "Order/Tool",
+      "monthly_demand": 350000,
+      "allocations": {
+        "Small": 0.0,
+        "Mid": 350000.0,
+        "Large": 0.0
+      },
+      "shares_pct": {
+        "Small": 0.0,
+        "Mid": 100.0,
+        "Large": 0.0
+      }
+    },
+    {
+      "task": "Complex Reasoning",
+      "monthly_demand": 150000,
+      "allocations": {
+        "Small": 0.0,
+        "Mid": 96666.67,
+        "Large": 53333.33
+      },
+      "shares_pct": {
+        "Small": 0.0,
+        "Mid": 64.44,
+        "Large": 35.56
+      }
+    }
+  ],
+  "shadow_prices": {
+    "success_rate_constraint_dual_per_success": -0.073333,
+    "marginal_monthly_cost_per_plus_1pp_success_usd": 733.33,
+    "latency_constraint_dual_per_sec_req": -0.0,
+    "marginal_monthly_cost_per_plus_0_1s_latency_cap_usd": -0.0,
+    "task_demand_marginals_usd_per_req": {
+      "Simple FAQ": -0.067933,
+      "Order/Tool": -0.063467,
+      "Complex Reasoning": -0.054667
+    },
+    "model_quota_duals": {
+      "Small": {
+        "quota_cap": 600000,
+        "used": 500000.0,
+        "utilization_pct": 83.33,
+        "shadow_price_per_req_usd": -0.0,
+        "shadow_price_per_100k_req_usd": -0.0
+      },
+      "Mid": {
+        "quota_cap": 500000,
+        "used": 446666.67,
+        "utilization_pct": 89.33,
+        "shadow_price_per_req_usd": -0.0,
+        "shadow_price_per_100k_req_usd": -0.0
+      },
+      "Large": {
+        "quota_cap": 1000000,
+        "used": 53333.33,
+        "utilization_pct": 5.33,
+        "shadow_price_per_req_usd": -0.0,
+        "shadow_price_per_100k_req_usd": -0.0
+      }
+    }
+  }
+}

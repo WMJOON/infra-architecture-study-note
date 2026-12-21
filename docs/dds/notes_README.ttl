@@ -111,12 +111,12 @@ doc:ia-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t4-r3-c2> a dds:Component ;
-    dds:hasContent "4트랙 16종 전체 완료"@ko ;
+    dds:hasContent "4트랙 16종 전체 완료 (핵심 A·B / 심화 C·D)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t4-r3-c3> a dds:Component ;
-    dds:hasContent "형상 온톨로지(TTL·SHACL·SPARQL) + 외부 CSV/YAML · Python/SciPy 정량 의사결정 번들 + pytest"@ko ;
+    dds:hasContent "보안·거버넌스(`01~04`) → 비용·수익성(`05~08`) 우선 순서의 형상 온톨로지 + 외부 CSV/YAML · Python/SciPy 정량 번들 + pytest"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

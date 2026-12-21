@@ -1,0 +1,89 @@
+{
+  "example": "04-multi_tenant_isolation",
+  "before_remediation": {
+    "state": "before_remediation",
+    "abox_file": "topology/abox.ttl",
+    "shacl_conforms": false,
+    "shacl_violation_count": 4,
+    "shacl_violations": [
+      {
+        "focus_node": "SharedSemanticCache",
+        "shape": "PooledCachePartitionShape",
+        "message": "Unpartitioned shared cache violation: Pooled CacheNamespace must enforce hasTenantKeyPartition=true."
+      },
+      {
+        "focus_node": "TenantA_Agent",
+        "shape": "CrossTenantAccessShape",
+        "message": "Cross-tenant direct access violation: Identity accesses a Dedicated Resource owned by another Tenant."
+      },
+      {
+        "focus_node": "TenantB_Agent",
+        "shape": "DedicatedComputeComplianceShape",
+        "message": "Dedicated-tier compute violation: Identity of a tenant requiring dedicated compute is scheduled on a Pooled ExecutionPod."
+      },
+      {
+        "focus_node": "TenantB_VectorIndex",
+        "shape": "DedicatedKMSComplianceShape",
+        "message": "Dedicated-tier KMS violation: Dedicated Resource owned by a tenant requiring tenant-specific KMS has encryptedWithTenantKMS=false."
+      }
+    ],
+    "sparql_violation_count": 4,
+    "sparql_violations_by_category": {
+      "cross_tenant_direct_access": 1,
+      "dedicated_compute_violation": 1,
+      "dedicated_kms_violation": 1,
+      "unpartitioned_shared_cache": 1
+    },
+    "sparql_violations": [
+      {
+        "category": "cross_tenant_direct_access",
+        "actor_tenant": "TenantA_FinCorp",
+        "identity": "TenantA_Agent",
+        "resource": "TenantB_VectorIndex",
+        "owner_or_scope": "TenantB_HealthCo",
+        "detail": "Identity has direct access grant to another tenant's dedicated resource"
+      },
+      {
+        "category": "dedicated_compute_violation",
+        "actor_tenant": "TenantB_HealthCo",
+        "identity": "TenantB_Agent",
+        "resource": "SharedExecutionPod",
+        "owner_or_scope": "Pooled",
+        "detail": "Regulated tenant requiring dedicated compute is scheduled on a Pooled ExecutionPod"
+      },
+      {
+        "category": "dedicated_kms_violation",
+        "actor_tenant": "TenantB_HealthCo",
+        "identity": "RESOURCE_POLICY",
+        "resource": "TenantB_VectorIndex",
+        "owner_or_scope": "Dedicated",
+        "detail": "Dedicated resource of regulated tenant lacks tenant-specific KMS encryption"
+      },
+      {
+        "category": "unpartitioned_shared_cache",
+        "actor_tenant": "MULTI_TENANT",
+        "identity": "MULTIPLE_IDENTITIES",
+        "resource": "SharedSemanticCache",
+        "owner_or_scope": "Pooled",
+        "detail": "Pooled CacheNamespace accessed by multiple tenants without tenant key partitioning"
+      }
+    ]
+  },
+  "after_remediation": {
+    "state": "after_remediation",
+    "abox_file": "topology/abox_remediated.ttl",
+    "shacl_conforms": true,
+    "shacl_violation_count": 0,
+    "shacl_violations": [],
+    "sparql_violation_count": 0,
+    "sparql_violations_by_category": {},
+    "sparql_violations": []
+  },
+  "summary": {
+    "before_shacl_violations": 4,
+    "before_sparql_violations": 4,
+    "after_shacl_violations": 0,
+    "after_sparql_violations": 0,
+    "remediation_verified": true
+  }
+}

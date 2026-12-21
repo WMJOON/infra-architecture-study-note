@@ -1,0 +1,23 @@
+item_type,item_key,metric_key,value,unit,notes
+resource,res_managed_api,gpu_count_per_cluster,0,gpus,Managed external API
+resource,res_managed_api,max_monthly_req_at_100pct,1000000000,req_per_month,Effectively elastic managed capacity
+resource,res_managed_api,baseline_utilization,1.0,ratio,Managed service
+resource,res_h100_cluster,gpu_count_per_cluster,4,gpus,4x H100 80GB node
+resource,res_h100_cluster,max_monthly_req_at_100pct,12000000,req_per_month,vLLM continuous batching 100% theoretical cap
+resource,res_h100_cluster,baseline_utilization,0.60,ratio,Standard production average utilization
+plan,plan_external_api,gpu_cluster_lease_usd,0.0,usd_per_month,No GPU lease
+plan,plan_external_api,mlops_fixed_usd,0.0,usd_per_month,No dedicated MLOps overhead
+plan,plan_external_api,input_price_per_1m_usd,1.00,usd_per_1m_tokens,External LLM input token rate
+plan,plan_external_api,output_price_per_1m_usd,3.00,usd_per_1m_tokens,External LLM output token rate
+plan,plan_external_api,variable_ops_per_req_usd,0.0,usd_per_req,Included in token price
+plan,plan_self_hosted_gpu,gpu_cluster_lease_usd,10080.0,usd_per_month,4x H100 80GB reserved cluster lease
+plan,plan_self_hosted_gpu,mlops_fixed_usd,4920.0,usd_per_month,MLOps monitoring and operations fixed cost
+plan,plan_self_hosted_gpu,input_price_per_1m_usd,0.0,usd_per_1m_tokens,Self-hosted no per-token fee
+plan,plan_self_hosted_gpu,output_price_per_1m_usd,0.0,usd_per_1m_tokens,Self-hosted no per-token fee
+plan,plan_self_hosted_gpu,variable_ops_per_req_usd,0.0002,usd_per_req,Power cooling and auxiliary logging
+network_ex01,net_baseline_nat,monthly_fixed_usd,64.80,usd_per_month,Example 05 Baseline: 2 NAT GWs ($64.80/mo)
+network_ex01,net_baseline_nat,variable_per_req_usd,0.000725,usd_per_req,Example 05 Baseline: $7,250/10M req ($7,314.80 total @10M)
+network_ex01,net_private_endpoint,monthly_fixed_usd,28.80,usd_per_month,Example 05 Option B: 4 VPCE ENIs ($28.80/mo)
+network_ex01,net_private_endpoint,variable_per_req_usd,0.000050,usd_per_req,Example 05 Option B: $500/10M req ($528.80 total @10M)
+network_ex01,net_self_hosted,monthly_fixed_usd,14.40,usd_per_month,Example 05 Option C: 2 CRM VPCE ENIs ($14.40/mo)
+network_ex01,net_self_hosted,variable_per_req_usd,0.000020,usd_per_req,Example 05 Option C: $200/10M req ($214.40 total @10M)

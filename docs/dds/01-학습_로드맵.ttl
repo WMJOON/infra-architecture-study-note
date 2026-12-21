@@ -10,6 +10,7 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasComponent <https://example.org/data/component/ia-doc-01/p1>,
         <https://example.org/data/component/ia-doc-01/p2>,
         <https://example.org/data/component/ia-doc-01/p3>,
+        <https://example.org/data/component/ia-doc-01/s10>,
         <https://example.org/data/component/ia-doc-01/s4>,
         <https://example.org/data/component/ia-doc-01/s7> ;
     dds:usesDesignSystem design:PlanningSystem .
@@ -17,6 +18,11 @@ doc:ia-doc-01 a dds:Document ;
 <https://example.org/data/component/ia-doc-01/p1> a dds:Component ;
     dds:hasContent "> **상위 목차:** [README.md](../README.md) · [개념 노트 전체 목차](../notes/01-concepts/README.md)"@ko ;
     dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-doc-01/p11> a dds:Component ;
+    dds:hasContent "> **핵심 원칙:** 보안, 개인정보 보호, 권한 및 책임체계를 통해 **시스템이 운영될 수 있는 조건을 먼저 정의**한다. 이후 해당 제약조건을 충족하는 대안 중에서 **비용과 수익성을 최적화**한다."@ko ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-doc-01/p2> a dds:Component ;
@@ -34,6 +40,23 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
+<https://example.org/data/component/ia-doc-01/p9> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-doc-01/s10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/p11>,
+        <https://example.org/data/component/ia-doc-01/s10-h>,
+        <https://example.org/data/component/ia-doc-01/t12> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-doc-01/s10-h> a dds:Component ;
+    dds:hasContent "실전 의사결정 예제 학습 순서 (`notes/02-examples/`) — *완료 (16/16)*"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
 <https://example.org/data/component/ia-doc-01/s4> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-doc-01/p6>,
         <https://example.org/data/component/ia-doc-01/s4-h>,
@@ -47,7 +70,8 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-doc-01/s7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-doc-01/s7-h>,
+    dds:hasChild <https://example.org/data/component/ia-doc-01/p9>,
+        <https://example.org/data/component/ia-doc-01/s7-h>,
         <https://example.org/data/component/ia-doc-01/t8> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
@@ -56,6 +80,185 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasContent "Track 2. 시스템 아키텍처 · 분산 설계 (`notes/01-concepts/02-system_architecture/`) — *완료 (12/12)*"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-doc-01/t12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r1>,
+        <https://example.org/data/component/ia-doc-01/t12-r2>,
+        <https://example.org/data/component/ia-doc-01/t12-r3>,
+        <https://example.org/data/component/ia-doc-01/t12-r4>,
+        <https://example.org/data/component/ia-doc-01/t12-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-doc-01/t12-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r1-c1>,
+        <https://example.org/data/component/ia-doc-01/t12-r1-c2>,
+        <https://example.org/data/component/ia-doc-01/t12-r1-c3>,
+        <https://example.org/data/component/ia-doc-01/t12-r1-c4>,
+        <https://example.org/data/component/ia-doc-01/t12-r1-c5> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-doc-01/t12-r1-c1> a dds:Component ;
+    dds:hasContent "트랙"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r1-c2> a dds:Component ;
+    dds:hasContent "영역"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r1-c3> a dds:Component ;
+    dds:hasContent "학습 우선순위"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r1-c4> a dds:Component ;
+    dds:hasContent "예제 범위"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r1-c5> a dds:Component ;
+    dds:hasContent "바로가기"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r2-c1>,
+        <https://example.org/data/component/ia-doc-01/t12-r2-c2>,
+        <https://example.org/data/component/ia-doc-01/t12-r2-c3>,
+        <https://example.org/data/component/ia-doc-01/t12-r2-c4>,
+        <https://example.org/data/component/ia-doc-01/t12-r2-c5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-doc-01/t12-r2-c1> a dds:Component ;
+    dds:hasContent "**Track A**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r2-c2> a dds:Component ;
+    dds:hasContent "보안 및 거버넌스"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r2-c3> a dds:Component ;
+    dds:hasContent "**핵심 학습 영역**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r2-c4> a dds:Component ;
+    dds:hasContent "`01-network_reachability` ~ `04-multi_tenant_isolation`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r2-c5> a dds:Component ;
+    dds:hasContent "[Track A 목차](../notes/02-examples/README.md#track-a-보안-및-거버넌스-0104--핵심-학습-영역)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r3-c1>,
+        <https://example.org/data/component/ia-doc-01/t12-r3-c2>,
+        <https://example.org/data/component/ia-doc-01/t12-r3-c3>,
+        <https://example.org/data/component/ia-doc-01/t12-r3-c4>,
+        <https://example.org/data/component/ia-doc-01/t12-r3-c5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-doc-01/t12-r3-c1> a dds:Component ;
+    dds:hasContent "**Track B**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r3-c2> a dds:Component ;
+    dds:hasContent "인프라 비용 및 수익성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r3-c3> a dds:Component ;
+    dds:hasContent "**핵심 학습 영역**"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r3-c4> a dds:Component ;
+    dds:hasContent "`05-network_traffic_cost` ~ `08-finops_cost_attribution`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r3-c5> a dds:Component ;
+    dds:hasContent "[Track B 목차](../notes/02-examples/README.md#track-b-인프라-비용-및-수익성-0508--핵심-학습-영역)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r4-c1>,
+        <https://example.org/data/component/ia-doc-01/t12-r4-c2>,
+        <https://example.org/data/component/ia-doc-01/t12-r4-c3>,
+        <https://example.org/data/component/ia-doc-01/t12-r4-c4>,
+        <https://example.org/data/component/ia-doc-01/t12-r4-c5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-doc-01/t12-r4-c1> a dds:Component ;
+    dds:hasContent "**Track C**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r4-c2> a dds:Component ;
+    dds:hasContent "성능 및 자원 배분"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r4-c3> a dds:Component ;
+    dds:hasContent "심화 학습 영역"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r4-c4> a dds:Component ;
+    dds:hasContent "`09-capacity_planning` ~ `12-scaling_resource_allocation`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r4-c5> a dds:Component ;
+    dds:hasContent "[Track C 목차](../notes/02-examples/README.md#track-c-성능-및-자원-배분-0912--심화-학습-영역)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-doc-01/t12-r5-c1>,
+        <https://example.org/data/component/ia-doc-01/t12-r5-c2>,
+        <https://example.org/data/component/ia-doc-01/t12-r5-c3>,
+        <https://example.org/data/component/ia-doc-01/t12-r5-c4>,
+        <https://example.org/data/component/ia-doc-01/t12-r5-c5> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-doc-01/t12-r5-c1> a dds:Component ;
+    dds:hasContent "**Track D**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r5-c2> a dds:Component ;
+    dds:hasContent "운영 안정성 및 품질"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r5-c3> a dds:Component ;
+    dds:hasContent "심화 학습 영역"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r5-c4> a dds:Component ;
+    dds:hasContent "`13-dependency_blast_radius` ~ `16-agent_workflow_optimization`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-doc-01/t12-r5-c5> a dds:Component ;
+    dds:hasContent "[Track D 목차](../notes/02-examples/README.md#track-d-운영-안정성-및-품질-1316--심화-학습-영역)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-doc-01/t5> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-doc-01/t5-r1>,

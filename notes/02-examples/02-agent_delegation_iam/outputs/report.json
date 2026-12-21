@@ -1,0 +1,54 @@
+{
+  "example": "02-agent_delegation_iam",
+  "before_remediation": {
+    "state": "before_remediation",
+    "abox_file": "topology/abox.ttl",
+    "shacl_conforms": false,
+    "shacl_violation_count": 3,
+    "shacl_violations": [
+      {
+        "focus_node": "Cred_SupportStaticKey",
+        "shape": "nd9f343230da24c6b845dfc876cb78027b5",
+        "message": "AI Agent Credential TTL must not exceed 24 hours (short-lived Workload Identity required)."
+      },
+      {
+        "focus_node": "Cred_SupportStaticKey",
+        "shape": "ShortLivedWorkloadIdentityShape",
+        "message": "StaticAPIKey is forbidden for AI Agents; use short-lived WorkloadIdentity instead."
+      },
+      {
+        "focus_node": "HighValueRefund",
+        "shape": "HighImpactFinancialApprovalGateShape",
+        "message": "High-impact financial Action (amountLimitUsd > 1000) must be protected by a human ApprovalGate."
+      }
+    ],
+    "mandate_scope_violation_count": 1,
+    "mandate_scope_violations": [
+      {
+        "principal": "OpsDirector",
+        "mandate": "SupportMandate",
+        "agent": "SupportAgent",
+        "credential": "Cred_SupportStaticKey",
+        "unauthorized_action": "RefundDelete",
+        "target_resource": "BillingLedgerDB",
+        "risk_level": "critical"
+      }
+    ],
+    "total_violation_count": 4
+  },
+  "after_remediation": {
+    "state": "after_remediation",
+    "abox_file": "topology/abox_remediated.ttl",
+    "shacl_conforms": true,
+    "shacl_violation_count": 0,
+    "shacl_violations": [],
+    "mandate_scope_violation_count": 0,
+    "mandate_scope_violations": [],
+    "total_violation_count": 0
+  },
+  "summary": {
+    "before_total_violations": 4,
+    "after_total_violations": 0,
+    "remediation_verified": true
+  }
+}

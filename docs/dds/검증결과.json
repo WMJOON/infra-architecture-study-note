@@ -252,85 +252,85 @@
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/01-network_traffic_cost/README.md",
-      "ttl": "docs/dds/EX01-network_traffic_cost.ttl",
+      "source": "notes/02-examples/01-network_reachability/README.md",
+      "ttl": "docs/dds/EX01-network_reachability.ttl",
       "doc_id": "ia-ex-01",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/02-ai_inference_unit_economics/README.md",
-      "ttl": "docs/dds/EX02-ai_inference_unit_economics.ttl",
+      "source": "notes/02-examples/02-agent_delegation_iam/README.md",
+      "ttl": "docs/dds/EX02-agent_delegation_iam.ttl",
       "doc_id": "ia-ex-02",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/03-gpu_vs_external_api/README.md",
-      "ttl": "docs/dds/EX03-gpu_vs_external_api.ttl",
+      "source": "notes/02-examples/03-data_flow_privacy/README.md",
+      "ttl": "docs/dds/EX03-data_flow_privacy.ttl",
       "doc_id": "ia-ex-03",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/04-finops_cost_attribution/README.md",
-      "ttl": "docs/dds/EX04-finops_cost_attribution.ttl",
+      "source": "notes/02-examples/04-multi_tenant_isolation/README.md",
+      "ttl": "docs/dds/EX04-multi_tenant_isolation.ttl",
       "doc_id": "ia-ex-04",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/05-capacity_planning/README.md",
-      "ttl": "docs/dds/EX05-capacity_planning.ttl",
+      "source": "notes/02-examples/05-network_traffic_cost/README.md",
+      "ttl": "docs/dds/EX05-network_traffic_cost.ttl",
       "doc_id": "ia-ex-05",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/06-model_routing_optimization/README.md",
-      "ttl": "docs/dds/EX06-model_routing_optimization.ttl",
+      "source": "notes/02-examples/06-ai_inference_unit_economics/README.md",
+      "ttl": "docs/dds/EX06-ai_inference_unit_economics.ttl",
       "doc_id": "ia-ex-06",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/07-cache_strategy_optimization/README.md",
-      "ttl": "docs/dds/EX07-cache_strategy_optimization.ttl",
+      "source": "notes/02-examples/07-gpu_vs_external_api/README.md",
+      "ttl": "docs/dds/EX07-gpu_vs_external_api.ttl",
       "doc_id": "ia-ex-07",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/08-scaling_resource_allocation/README.md",
-      "ttl": "docs/dds/EX08-scaling_resource_allocation.ttl",
+      "source": "notes/02-examples/08-finops_cost_attribution/README.md",
+      "ttl": "docs/dds/EX08-finops_cost_attribution.ttl",
       "doc_id": "ia-ex-08",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/09-network_reachability/README.md",
-      "ttl": "docs/dds/EX09-network_reachability.ttl",
+      "source": "notes/02-examples/09-capacity_planning/README.md",
+      "ttl": "docs/dds/EX09-capacity_planning.ttl",
       "doc_id": "ia-ex-09",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/10-agent_delegation_iam/README.md",
-      "ttl": "docs/dds/EX10-agent_delegation_iam.ttl",
+      "source": "notes/02-examples/10-model_routing_optimization/README.md",
+      "ttl": "docs/dds/EX10-model_routing_optimization.ttl",
       "doc_id": "ia-ex-10",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/11-data_flow_privacy/README.md",
-      "ttl": "docs/dds/EX11-data_flow_privacy.ttl",
+      "source": "notes/02-examples/11-cache_strategy_optimization/README.md",
+      "ttl": "docs/dds/EX11-cache_strategy_optimization.ttl",
       "doc_id": "ia-ex-11",
       "status": "PASS",
       "returncode": 0
     },
     {
-      "source": "notes/02-examples/12-multi_tenant_isolation/README.md",
-      "ttl": "docs/dds/EX12-multi_tenant_isolation.ttl",
+      "source": "notes/02-examples/12-scaling_resource_allocation/README.md",
+      "ttl": "docs/dds/EX12-scaling_resource_allocation.ttl",
       "doc_id": "ia-ex-12",
       "status": "PASS",
       "returncode": 0
