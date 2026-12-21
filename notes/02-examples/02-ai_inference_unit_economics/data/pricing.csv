@@ -1,0 +1,20 @@
+item_type,item_key,metric_key,value,unit,notes
+service,ai_agent_saas,active_accounts,1000,accounts,Active enterprise accounts
+service,ai_agent_saas,monthly_arpu_usd,350.00,usd_per_account,Monthly ARPU per enterprise account
+service,ai_agent_saas,fixed_platform_cogs_usd,25000.00,usd_per_month,Shared cloud and observability platform COGS
+model,model_lite,input_price_per_1m_usd,0.15,usd_per_1m_tokens,Lite tier input token price
+model,model_lite,output_price_per_1m_usd,0.60,usd_per_1m_tokens,Lite tier output token price
+model,model_mid,input_price_per_1m_usd,1.25,usd_per_1m_tokens,Mid tier input token price
+model,model_mid,output_price_per_1m_usd,5.00,usd_per_1m_tokens,Mid tier output token price
+model,model_frontier,input_price_per_1m_usd,5.00,usd_per_1m_tokens,Frontier tier input token price
+model,model_frontier,output_price_per_1m_usd,15.00,usd_per_1m_tokens,Frontier tier output token price
+tool,tool_order_api,cost_per_call_usd,0.003,usd_per_call,Order Management API
+tool,tool_shipping_api,cost_per_call_usd,0.002,usd_per_call,Carrier Tracking API
+tool,tool_vector_rag,cost_per_call_usd,0.004,usd_per_call,Enterprise Vector RAG Search
+tool,tool_crm_write,cost_per_call_usd,0.005,usd_per_call,CRM Ticket and Refund Write API
+tool,tool_policy_engine,cost_per_call_usd,0.003,usd_per_call,Refund and SLA Policy Rule Engine
+driver,driver_order_order_api,calls_per_request,1.0,calls_per_req,Order Inquiry -> Order API (1x)
+driver,driver_order_shipping_api,calls_per_request,1.0,calls_per_req,Order Inquiry -> Shipping API (1x)
+driver,driver_claim_vector_rag,calls_per_request,2.0,calls_per_req,Complex Claim -> Vector RAG (2x multi-hop)
+driver,driver_claim_crm_write,calls_per_request,1.0,calls_per_req,Complex Claim -> CRM Write API (1x)
+driver,driver_claim_policy_engine,calls_per_request,1.0,calls_per_req,Complex Claim -> Policy Engine (1x)

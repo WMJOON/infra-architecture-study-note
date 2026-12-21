@@ -1,0 +1,86 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix abc:  <http://example.org/infra/abc#> .
+
+# SHACL Shapes: Pure Structural & Referential Integrity of ABC Topology
+
+abc:ServiceEconomicsShape a sh:NodeShape ;
+    sh:targetClass abc:ServiceEconomics ;
+    sh:property [
+        sh:path abc:serviceKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ServiceEconomics must define exactly one serviceKey." ;
+    ] .
+
+abc:ModelTierShape a sh:NodeShape ;
+    sh:targetClass abc:ModelTier ;
+    sh:property [
+        sh:path abc:modelKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ModelTier must define exactly one modelKey." ;
+    ] ;
+    sh:property [
+        sh:path abc:tierLabel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+abc:TaskTypeShape a sh:NodeShape ;
+    sh:targetClass abc:TaskType ;
+    sh:property [
+        sh:path abc:taskKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "TaskType must define exactly one taskKey for external data join." ;
+    ] ;
+    sh:property [
+        sh:path abc:belongsToService ;
+        sh:class abc:ServiceEconomics ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every TaskType must belong to exactly one ServiceEconomics profile." ;
+    ] ;
+    sh:property [
+        sh:path abc:usesModel ;
+        sh:class abc:ModelTier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every TaskType must reference exactly one ModelTier." ;
+    ] ;
+    sh:property [
+        sh:path abc:hasActivityDriver ;
+        sh:class abc:ActivityDriver ;
+    ] .
+
+abc:ActivityDriverShape a sh:NodeShape ;
+    sh:targetClass abc:ActivityDriver ;
+    sh:property [
+        sh:path abc:driverKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ActivityDriver must define exactly one driverKey." ;
+    ] ;
+    sh:property [
+        sh:path abc:invokesTool ;
+        sh:class abc:ToolCall ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ActivityDriver must reference exactly one ToolCall." ;
+    ] .
+
+abc:ToolCallShape a sh:NodeShape ;
+    sh:targetClass abc:ToolCall ;
+    sh:property [
+        sh:path abc:toolKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ToolCall must define exactly one toolKey." ;
+    ] .

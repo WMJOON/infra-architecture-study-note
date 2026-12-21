@@ -1,0 +1,4 @@
+service_key,hourly_revenue_usd,hourly_requests,business_role
+APIGateway,2000,10000,Edge portal and status APIs
+AgentOrchestrator,12000,45000,AI Agent consultation and workflow automation
+OrderAPI,18000,30000,Order checkout and payment execution

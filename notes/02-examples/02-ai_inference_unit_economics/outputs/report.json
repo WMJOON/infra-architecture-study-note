@@ -24,6 +24,7 @@
   "tasks": [
     {
       "task_id": "Task_SimpleFAQ",
+      "task_key": "task_simple_faq",
       "task_label": "Simple FAQ",
       "model_tier": "Lite",
       "monthly_volume": 600000,
@@ -43,6 +44,7 @@
     },
     {
       "task_id": "Task_OrderInquiry",
+      "task_key": "task_order_inquiry",
       "task_label": "Order Inquiry (Tool Call)",
       "model_tier": "Mid",
       "monthly_volume": 300000,
@@ -60,21 +62,24 @@
       "monthly_contribution_margin_usd": 29475.0,
       "tools": [
         {
-          "tool_label": "Carrier Tracking API",
-          "calls_per_request": 1.0,
-          "cost_per_call_usd": 0.002,
-          "unit_cost_usd": 0.002
-        },
-        {
+          "tool_key": "tool_order_api",
           "tool_label": "Order Management API",
           "calls_per_request": 1.0,
           "cost_per_call_usd": 0.003,
           "unit_cost_usd": 0.003
+        },
+        {
+          "tool_key": "tool_shipping_api",
+          "tool_label": "Carrier Tracking API",
+          "calls_per_request": 1.0,
+          "cost_per_call_usd": 0.002,
+          "unit_cost_usd": 0.002
         }
       ]
     },
     {
       "task_id": "Task_ComplexClaim",
+      "task_key": "task_complex_claim",
       "task_label": "Complex Claim (RAG + Multi-step Reasoning)",
       "model_tier": "Frontier",
       "monthly_volume": 100000,
@@ -92,22 +97,25 @@
       "monthly_contribution_margin_usd": -75950.0,
       "tools": [
         {
+          "tool_key": "tool_crm_write",
           "tool_label": "CRM Ticket & Refund Write API",
           "calls_per_request": 1.0,
           "cost_per_call_usd": 0.005,
           "unit_cost_usd": 0.005
         },
         {
-          "tool_label": "Enterprise Vector RAG Search",
-          "calls_per_request": 2.0,
-          "cost_per_call_usd": 0.004,
-          "unit_cost_usd": 0.008
-        },
-        {
+          "tool_key": "tool_policy_engine",
           "tool_label": "Refund & SLA Policy Rule Engine",
           "calls_per_request": 1.0,
           "cost_per_call_usd": 0.003,
           "unit_cost_usd": 0.003
+        },
+        {
+          "tool_key": "tool_vector_rag",
+          "tool_label": "Enterprise Vector RAG Search",
+          "calls_per_request": 2.0,
+          "cost_per_call_usd": 0.004,
+          "unit_cost_usd": 0.008
         }
       ]
     }

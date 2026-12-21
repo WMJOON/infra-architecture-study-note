@@ -22,13 +22,15 @@ def test_shacl_validation_passes():
     assert conforms, f"SHACL validation should pass, got:\n{report_text}"
 
 
-def test_bep_formula_and_crossover_invariants():
+def test_compute_only_bep_and_crossover_invariants():
     mod = _load_analyze_module()
     report = mod.analyze()
 
     p = report["parameters"]
     # Exact BEP formula: 15000 / (0.0030 - 0.0002) = 5,357,142.857 -> 5,357,143 req/mo
-    expected_bep = math.ceil(p["gpu_base_fixed_monthly_usd"] / (p["api_variable_cost_per_req_usd"] - p["gpu_variable_cost_per_req_usd"]))
+    expected_bep = math.ceil(
+        p["gpu_base_fixed_monthly_usd"] / (p["api_variable_cost_per_req_usd"] - p["gpu_variable_cost_per_req_usd"])
+    )
     assert report["single_cluster_bep"]["requests_per_month"] == expected_bep
     assert expected_bep == 5_357_143
 
@@ -54,6 +56,40 @@ def test_bep_formula_and_crossover_invariants():
     assert sens[40]["bep_clusters_required"] == 2
     assert sens[60]["bep_clusters_required"] == 1
     assert sens[80]["bep_clusters_required"] == 1
+
+
+def test_integrated_network_compute_bep():
+    mod = _load_analyze_module()
+    report = mod.analyze()
+    integ = report["integrated_network_compute_bep"]
+
+    c_only = integ["compute_only"]
+    nat = integ["api_nat_vs_gpu_selfhost"]
+    vpce = integ["api_vpce_vs_gpu_selfhost"]
+
+    # Example 01 network totals at 10M req/mo must match exactly
+    assert nat["api_network_monthly_at_10m_usd"] == 7314.80
+    assert vpce["api_network_monthly_at_10m_usd"] == 528.80
+    assert nat["gpu_network_monthly_at_10m_usd"] == 214.40
+
+    # NAT Baseline pulls GPU BEP significantly earlier (~4.27M, -20.38%)
+    assert nat["single_cluster_bep_requests_per_month"] == 4_265_222
+    assert nat["single_cluster_bep_requests_per_month"] < vpce["single_cluster_bep_requests_per_month"] < c_only["single_cluster_bep_requests_per_month"]
+
+    # Private Endpoint narrows the gap drastically (~5.30M vs 5.36M compute-only)
+    assert vpce["single_cluster_bep_requests_per_month"] == 5_295_266
+
+    # Under NAT Baseline, even at 40% utilization (4.8M cap/cluster), 1-cluster BEP (4.27M) fits in 1 cluster!
+    nat_40 = next(s for s in nat["utilization_sensitivity"] if s["utilization_pct"] == 40)
+    vpce_40 = next(s for s in vpce["utilization_sensitivity"] if s["utilization_pct"] == 40)
+    assert nat_40["bep_clusters_required"] == 1
+    assert vpce_40["bep_clusters_required"] == 2
+
+    # At 10M req/mo (60% util), integrated NAT saving is $10,020.40/mo vs $3,234.40/mo with VPCE
+    nat_60 = next(s for s in nat["utilization_sensitivity"] if s["utilization_pct"] == 60)
+    vpce_60 = next(s for s in vpce["utilization_sensitivity"] if s["utilization_pct"] == 60)
+    assert nat_60["monthly_saving_at_10m_usd"] == 10020.40
+    assert vpce_60["monthly_saving_at_10m_usd"] == 3234.40
 
     # Persisted output check
     out_path = EXAMPLE_DIR / "outputs" / "report.json"

@@ -1,0 +1,52 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix bep:  <http://example.org/infra/bep#> .
+
+# =============================================================================
+# Workload Profile (Token Counts & Demand Sweep in data/scenarios.yaml)
+# =============================================================================
+
+bep:Workload_AgentStandard a bep:Workload ;
+    rdfs:label "AI Agent Standard Inference Workload"@en ;
+    bep:workloadKey "workload_agent_standard" .
+
+# =============================================================================
+# Compute Resources (Throughput & Utilization in data/pricing.csv & scenarios.yaml)
+# =============================================================================
+
+bep:Res_ManagedAPI a bep:ComputeResource ;
+    rdfs:label "External Managed LLM API (Pay-as-you-go)"@en ;
+    bep:resourceKey "res_managed_api" .
+
+bep:Res_H100Cluster a bep:ComputeResource ;
+    rdfs:label "Self-Hosted 4x H100 80GB Inference Cluster (vLLM)"@en ;
+    bep:resourceKey "res_h100_cluster" .
+
+# =============================================================================
+# Pricing Plans (Rates & Fixed Costs in data/pricing.csv)
+# =============================================================================
+
+bep:Plan_ExternalAPI a bep:PricingPlan ;
+    rdfs:label "External LLM API Token Pricing"@en ;
+    bep:planKey "plan_external_api" .
+
+bep:Plan_SelfHostedGPU a bep:PricingPlan ;
+    rdfs:label "Self-Hosted GPU Reserved Plan"@en ;
+    bep:planKey "plan_self_hosted_gpu" .
+
+# =============================================================================
+# Infrastructure Options
+# =============================================================================
+
+bep:Opt_ExternalAPI a bep:InfrastructureOption ;
+    rdfs:label "External LLM API"@en ;
+    bep:optionType "external_api" ;
+    bep:usesResource bep:Res_ManagedAPI ;
+    bep:hasPricingPlan bep:Plan_ExternalAPI ;
+    bep:servesWorkload bep:Workload_AgentStandard .
+
+bep:Opt_SelfHostedGPU a bep:InfrastructureOption ;
+    rdfs:label "Self-Hosted GPU Cluster (4x H100)"@en ;
+    bep:optionType "self_hosted_gpu" ;
+    bep:usesResource bep:Res_H100Cluster ;
+    bep:hasPricingPlan bep:Plan_SelfHostedGPU ;
+    bep:servesWorkload bep:Workload_AgentStandard .

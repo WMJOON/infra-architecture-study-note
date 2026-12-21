@@ -1,0 +1,106 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix priv: <http://example.org/infra/privacy#> .
+
+# =============================================================================
+# ABox (Remediated): Masking Gateway & DPA Safeguards Applied
+# (a) Act_AgentPromptInference applies PIIMaskingGateway before ExternalLLM_US
+# (b) ExternalAnalytics_US covered by DPA_AnalyticsVendor
+# =============================================================================
+
+# Data Categories
+priv:PII a priv:DataCategory ;
+    rdfs:label "PII" .
+
+priv:Sensitive a priv:DataCategory ;
+    rdfs:label "Sensitive" .
+
+priv:Public a priv:DataCategory ;
+    rdfs:label "Public" .
+
+# Data Assets
+priv:CustomerPhone a priv:DataAsset ;
+    rdfs:label "CustomerPhone" ;
+    priv:hasCategory priv:PII ;
+    priv:storageRegion "KR" .
+
+priv:ResidentID a priv:DataAsset ;
+    rdfs:label "ResidentID" ;
+    priv:hasCategory priv:PII ;
+    priv:storageRegion "KR" .
+
+priv:MedicalInquiryNote a priv:DataAsset ;
+    rdfs:label "MedicalInquiryNote" ;
+    priv:hasCategory priv:Sensitive ;
+    priv:storageRegion "KR" .
+
+priv:ProductFAQ a priv:DataAsset ;
+    rdfs:label "ProductFAQ" ;
+    priv:hasCategory priv:Public ;
+    priv:storageRegion "KR" .
+
+# Safeguards
+priv:TLS13_Encryption a priv:EncryptionSafeguard ;
+    rdfs:label "TLS13_Encryption" .
+
+priv:PIIMaskingGateway a priv:MaskingSafeguard ;
+    rdfs:label "PIIMaskingGateway" .
+
+priv:DPA_ExternalLLM a priv:DPASafeguard ;
+    rdfs:label "DPA_ExternalLLM" .
+
+priv:DPA_AnalyticsVendor a priv:DPASafeguard ;
+    rdfs:label "DPA_AnalyticsVendor" .
+
+# Transfer Rules
+priv:Rule_ExternalLLM_PII a priv:TransferRule ;
+    rdfs:label "Rule_ExternalLLM_PII" ;
+    priv:requiresSafeguardType priv:MaskingSafeguard, priv:DPASafeguard, priv:EncryptionSafeguard .
+
+priv:Rule_ExternalVendor_Sensitive a priv:TransferRule ;
+    rdfs:label "Rule_ExternalVendor_Sensitive" ;
+    priv:requiresSafeguardType priv:MaskingSafeguard, priv:DPASafeguard, priv:EncryptionSafeguard .
+
+# Recipients
+priv:InternalCRM a priv:InternalRecipient ;
+    rdfs:label "InternalCRM" ;
+    priv:jurisdiction "KR" .
+
+priv:ExternalLLM_US a priv:ExternalLLM ;
+    rdfs:label "ExternalLLM_US" ;
+    priv:jurisdiction "US" ;
+    priv:coveredByDPA priv:DPA_ExternalLLM .
+
+# FIXED (b): DPA executed with ExternalAnalytics_US
+priv:ExternalAnalytics_US a priv:AnalyticsVendor ;
+    rdfs:label "ExternalAnalytics_US" ;
+    priv:jurisdiction "US" ;
+    priv:coveredByDPA priv:DPA_AnalyticsVendor .
+
+# Processing Activities
+priv:Act_FAQInference a priv:ProcessingActivity ;
+    rdfs:label "Act_FAQInference" ;
+    priv:consumesAsset priv:ProductFAQ ;
+    priv:sendsTo priv:ExternalLLM_US ;
+    priv:appliesSafeguard priv:TLS13_Encryption .
+
+priv:Act_CRMUpdate a priv:ProcessingActivity ;
+    rdfs:label "Act_CRMUpdate" ;
+    priv:consumesAsset priv:CustomerPhone ;
+    priv:sendsTo priv:InternalCRM ;
+    priv:appliesSafeguard priv:TLS13_Encryption .
+
+# FIXED (a): PIIMaskingGateway applied before ExternalLLM_US
+priv:Act_AgentPromptInference a priv:ProcessingActivity ;
+    rdfs:label "Act_AgentPromptInference" ;
+    priv:consumesAsset priv:CustomerPhone, priv:ResidentID ;
+    priv:sendsTo priv:ExternalLLM_US ;
+    priv:governedByRule priv:Rule_ExternalLLM_PII ;
+    priv:appliesSafeguard priv:TLS13_Encryption, priv:PIIMaskingGateway .
+
+priv:Act_ChurnAnalyticsExport a priv:ProcessingActivity ;
+    rdfs:label "Act_ChurnAnalyticsExport" ;
+    priv:consumesAsset priv:MedicalInquiryNote ;
+    priv:sendsTo priv:ExternalAnalytics_US ;
+    priv:governedByRule priv:Rule_ExternalVendor_Sensitive ;
+    priv:appliesSafeguard priv:TLS13_Encryption, priv:PIIMaskingGateway .

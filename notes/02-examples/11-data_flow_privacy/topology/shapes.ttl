@@ -1,0 +1,90 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix priv: <http://example.org/infra/privacy#> .
+
+priv:PrivacyPrefixes
+    sh:declare [
+        sh:prefix "priv" ;
+        sh:namespace "http://example.org/infra/privacy#"^^xsd:anyURI ;
+    ] .
+
+# =============================================================================
+# Core Structural Shapes
+# =============================================================================
+
+priv:DataAssetShape a sh:NodeShape ;
+    sh:targetClass priv:DataAsset ;
+    sh:property [
+        sh:path priv:hasCategory ;
+        sh:class priv:DataCategory ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every DataAsset must have exactly one DataCategory." ;
+    ] .
+
+priv:ProcessingActivityShape a sh:NodeShape ;
+    sh:targetClass priv:ProcessingActivity ;
+    sh:property [
+        sh:path priv:consumesAsset ;
+        sh:class priv:DataAsset ;
+        sh:minCount 1 ;
+        sh:message "Every ProcessingActivity must consume at least one DataAsset." ;
+    ] ;
+    sh:property [
+        sh:path priv:sendsTo ;
+        sh:class priv:Recipient ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every ProcessingActivity must send to exactly one Recipient." ;
+    ] .
+
+# =============================================================================
+# Privacy & Cross-Border Governance Shapes
+# =============================================================================
+
+# 1. Raw PII/Sensitive data sent to any ExternalRecipient (incl. ExternalLLM) must apply a MaskingSafeguard
+priv:ExternalPiiMaskingRequiredShape a sh:NodeShape ;
+    sh:targetClass priv:ProcessingActivity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "ProcessingActivity sending PII or Sensitive data to an ExternalRecipient must apply a MaskingSafeguard." ;
+        sh:prefixes priv:PrivacyPrefixes ;
+        sh:select """
+            SELECT $this ?asset ?recipient
+            WHERE {
+                $this priv:consumesAsset ?asset ;
+                      priv:sendsTo ?recipient .
+                ?asset priv:hasCategory ?cat .
+                FILTER (?cat IN (priv:PII, priv:Sensitive))
+                ?recipient a priv:ExternalRecipient .
+                FILTER NOT EXISTS {
+                    $this priv:appliesSafeguard ?sg .
+                    ?sg a priv:MaskingSafeguard .
+                }
+            }
+        """ ;
+    ] .
+
+# 2. Any ExternalRecipient receiving PII or Sensitive data must be covered by a DPASafeguard
+priv:ExternalVendorDPARequiredShape a sh:NodeShape ;
+    sh:targetClass priv:ProcessingActivity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "ExternalRecipient receiving PII or Sensitive data must be covered by a Data Processing Agreement (DPASafeguard)." ;
+        sh:prefixes priv:PrivacyPrefixes ;
+        sh:select """
+            SELECT $this ?asset ?recipient
+            WHERE {
+                $this priv:consumesAsset ?asset ;
+                      priv:sendsTo ?recipient .
+                ?asset priv:hasCategory ?cat .
+                FILTER (?cat IN (priv:PII, priv:Sensitive))
+                ?recipient a priv:ExternalRecipient .
+                FILTER NOT EXISTS {
+                    ?recipient priv:coveredByDPA ?dpa .
+                    ?dpa a priv:DPASafeguard .
+                }
+            }
+        """ ;
+    ] .

@@ -1,0 +1,10 @@
+task_key,model_key,success_rate,latency_sec
+simple_faq,small,0.94,0.40
+simple_faq,mid,0.97,0.90
+simple_faq,large,0.99,1.80
+order_tool,small,0.78,0.60
+order_tool,mid,0.92,1.30
+order_tool,large,0.97,2.40
+complex_reasoning,small,0.52,0.90
+complex_reasoning,mid,0.80,1.80
+complex_reasoning,large,0.95,3.20

@@ -312,7 +312,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t12-r4-c3> a dds:Component ;
-    dds:hasContent "자체 GPU 추론 서버 vs 외부 API 손익분기점"@ko ;
+    dds:hasContent "자체 GPU 추론 서버 vs 외부 API 손익분기점 (01↔03 네트워크 통합 BEP 포함)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -322,7 +322,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t12-r4-c5> a dds:Component ;
-    dds:hasContent "손익분기점(BEP) · 가동률 민감도"@ko ;
+    dds:hasContent "손익분기점(BEP) · 가동률·네트워크 민감도"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
@@ -685,12 +685,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r3-c2> a dds:Component ;
-    dds:hasContent "`10-agent_delegation_iam`"@ko ;
+    dds:hasContent "[10-agent_delegation_iam](10-agent_delegation_iam/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r3-c3> a dds:Component ;
-    dds:hasContent "AI Agent 최소 권한 및 위임 범위 위반 검증"@ko ;
+    dds:hasContent "AI Agent 최소 권한 및 위임 범위(Mandate) 위반 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -700,12 +700,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r3-c5> a dds:Component ;
-    dds:hasContent "정책 추론 · SHACL"@ko ;
+    dds:hasContent "정책 추론 · SPARQL · SHACL"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r3-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -725,12 +725,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r4-c2> a dds:Component ;
-    dds:hasContent "`11-data_flow_privacy`"@ko ;
+    dds:hasContent "[11-data_flow_privacy](11-data_flow_privacy/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r4-c3> a dds:Component ;
-    dds:hasContent "개인정보의 저장·전송·외부 처리 경로 검증"@ko ;
+    dds:hasContent "개인정보(PII)의 저장·전송·국외 처리 및 DPA 경로 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -740,12 +740,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r4-c5> a dds:Component ;
-    dds:hasContent "데이터 계보 · 제약 검증"@ko ;
+    dds:hasContent "데이터 계보 · SPARQL · SHACL 제약 검증"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r4-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -854,12 +854,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r2-c2> a dds:Component ;
-    dds:hasContent "`13-dependency_blast_radius`"@ko ;
+    dds:hasContent "[13-dependency_blast_radius](13-dependency_blast_radius/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r2-c3> a dds:Component ;
-    dds:hasContent "서비스 장애 발생 시 영향 범위 분석"@ko ;
+    dds:hasContent "서비스 장애 발생 시 Hard/Soft 전파 및 SPOF 매출 영향 분석"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -869,12 +869,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r2-c5> a dds:Component ;
-    dds:hasContent "그래프 탐색 · 장애 전파"@ko ;
+    dds:hasContent "SPARQL · BFS 그래프 탐색 · 장애 전파"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r2-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 

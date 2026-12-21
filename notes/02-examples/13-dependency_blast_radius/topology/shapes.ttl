@@ -1,0 +1,64 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dep:  <http://example.org/infra/dependency#> .
+
+dep:DepPrefixes
+    sh:declare [
+        sh:prefix "dep" ;
+        sh:namespace "http://example.org/infra/dependency#"^^xsd:anyURI ;
+    ] .
+
+# =============================================================================
+# Structural & Topology Integrity Shapes
+# =============================================================================
+
+dep:ServiceShape a sh:NodeShape ;
+    sh:targetClass dep:Service ;
+    sh:property [
+        sh:path dep:serviceKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Service must define exactly one serviceKey." ;
+    ] ;
+    sh:property [
+        sh:path dep:criticalityTier ;
+        sh:datatype xsd:string ;
+        sh:in ( "tier-0" "tier-1" "tier-2" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Service must have a valid criticalityTier (tier-0, tier-1, or tier-2)." ;
+    ] ;
+    sh:property [
+        sh:path dep:isCustomerFacing ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+dep:DependencyShape a sh:NodeShape ;
+    sh:targetClass dep:Dependency ;
+    sh:property [
+        sh:path dep:callerService ;
+        sh:class dep:Service ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:disjoint dep:calleeService ;
+        sh:message "Every Dependency must have exactly one callerService distinct from calleeService (no self-dependency)." ;
+    ] ;
+    sh:property [
+        sh:path dep:calleeService ;
+        sh:class dep:Service ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+dep:SoftDependencyFallbackShape a sh:NodeShape ;
+    sh:targetClass dep:SoftDependency ;
+    sh:property [
+        sh:path dep:fallbackMechanism ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every SoftDependency must document its fallbackMechanism or circuit breaker." ;
+    ] .

@@ -1,38 +1,38 @@
 #!/usr/bin/env python3
 """
 Example 06: AI Agent Model Routing Optimization (Linear Programming via SciPy HiGHS)
-1. Validate ontology (tbox.ttl + abox.ttl) against shapes.ttl via pySHACL.
-2. Extract task-model routing matrix and SLA constraints via SPARQL.
-3. Formulate and solve LP using scipy.optimize.linprog(method="highs").
-4. Compare Naive All-Large, Naive All-Small, and Optimal LP Routing,
-   including shadow prices (dual values) for binding constraints.
-5. Output structured report to outputs/report.json.
+- Topology (RDF/OWL + SHACL): Pure TaskType, ModelTier, RoutingCapability links, QualityConstraint policy keys
+- External Data (CSV / YAML): Success rates & latencies (data/routing_matrix.csv), costs/quotas/SLA (data/constraints.yaml)
+- Computation (SciPy HiGHS): LP cost minimization + Naive baselines + Shadow prices -> outputs/report.json
 """
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 from typing import Any
 
 import numpy as np
+import yaml
 from pyshacl import validate
 from rdflib import Graph
 from scipy.optimize import linprog
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ONTOLOGY_DIR = BASE_DIR / "ontology"
+TOPOLOGY_DIR = BASE_DIR / "topology"
+DATA_DIR = BASE_DIR / "data"
 QUERY_PATH = BASE_DIR / "queries" / "01-extract_routing_matrix.rq"
 OUTPUT_PATH = BASE_DIR / "outputs" / "report.json"
 
 
 def load_and_validate() -> tuple[Graph, bool, str]:
     data_graph = Graph()
-    data_graph.parse(ONTOLOGY_DIR / "tbox.ttl", format="turtle")
-    data_graph.parse(ONTOLOGY_DIR / "abox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "tbox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "abox.ttl", format="turtle")
 
     shapes_graph = Graph()
-    shapes_graph.parse(ONTOLOGY_DIR / "shapes.ttl", format="turtle")
+    shapes_graph.parse(TOPOLOGY_DIR / "shapes.ttl", format="turtle")
 
     conforms, _, results_text = validate(
         data_graph,
@@ -41,6 +41,19 @@ def load_and_validate() -> tuple[Graph, bool, str]:
         abort_on_first=False,
     )
     return data_graph, bool(conforms), str(results_text)
+
+
+def load_external_data() -> tuple[dict[tuple[str, str], tuple[float, float]], dict[str, Any]]:
+    perf_by_key: dict[tuple[str, str], tuple[float, float]] = {}
+    with (DATA_DIR / "routing_matrix.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            perf_by_key[(row["task_key"], row["model_key"])] = (
+                float(row["success_rate"]),
+                float(row["latency_sec"]),
+            )
+
+    constraints_cfg = yaml.safe_load((DATA_DIR / "constraints.yaml").read_text(encoding="utf-8"))
+    return perf_by_key, constraints_cfg
 
 
 def evaluate_policy(
@@ -83,10 +96,11 @@ def run_analysis() -> dict[str, Any]:
     if not conforms:
         raise ValueError(f"SHACL validation failed:\n{validation_text}")
 
+    perf_by_key, constraints_cfg = load_external_data()
     query_str = QUERY_PATH.read_text(encoding="utf-8")
     rows = list(data_graph.query(query_str))
     if not rows:
-        raise ValueError("SPARQL query returned no routing matrix rows.")
+        raise ValueError("SPARQL query returned no routing capability rows.")
 
     tasks_dict: dict[str, int] = {}
     models_dict: dict[str, tuple[float, int]] = {}
@@ -95,13 +109,21 @@ def run_analysis() -> dict[str, Any]:
     max_avg_latency = 0.0
 
     for row in rows:
+        t_key = str(row.taskKey)
         t_name = str(row.taskLabel)
+        m_key = str(row.modelKey)
         m_name = str(row.modelLabel)
-        tasks_dict[t_name] = int(row.monthlyDemand)
-        models_dict[m_name] = (float(row.costPerRequest), int(row.quotaCap))
-        perf_map[(t_name, m_name)] = (float(row.successRate), float(row.latencySec))
-        min_success_rate = float(row.minSuccessRate)
-        max_avg_latency = float(row.maxAvgLatency)
+        p_key = str(row.policyKey)
+
+        t_cfg = constraints_cfg["tasks"][t_key]
+        m_cfg = constraints_cfg["models"][m_key]
+        p_cfg = constraints_cfg["policies"][p_key]
+
+        tasks_dict[t_name] = int(t_cfg["monthly_demand"])
+        models_dict[m_name] = (float(m_cfg["cost_per_request_usd"]), int(m_cfg["monthly_quota_cap"]))
+        perf_map[(t_name, m_name)] = perf_by_key[(t_key, m_key)]
+        min_success_rate = float(p_cfg["min_overall_success_rate"])
+        max_avg_latency = float(p_cfg["max_avg_latency_sec"])
 
     task_names = list(tasks_dict.keys())
     model_names = list(models_dict.keys())
@@ -123,19 +145,13 @@ def run_analysis() -> dict[str, Any]:
             success_mat[i, j] = sr
             latency_mat[i, j] = lat
 
-    # Decision vector x flattened in row-major order: x[i * n_m + j] = requests of task i on model j
     c_obj = cost_mat.flatten()
 
-    # Equality constraints: sum_j x_{ij} == demand_i for each task i
     A_eq = np.zeros((n_t, n_vars), dtype=np.float64)
     b_eq = demands.copy()
     for i in range(n_t):
         A_eq[i, i * n_m : (i + 1) * n_m] = 1.0
 
-    # Inequality constraints (A_ub @ x <= b_ub):
-    # Row 0: -sum_{i,j} s_{ij} x_{ij} <= -min_success_rate * total_demand
-    # Row 1:  sum_{i,j} l_{ij} x_{ij} <=  max_avg_latency * total_demand
-    # Rows 2..2+n_m-1: sum_i x_{ij} <= quota_j for each model j
     A_ub_rows = [
         -success_mat.flatten(),
         latency_mat.flatten(),
@@ -168,7 +184,6 @@ def run_analysis() -> dict[str, Any]:
 
     opt_alloc = res.x.reshape((n_t, n_m))
 
-    # Baselines: Naive All-Large & Naive All-Small
     all_small_alloc = np.zeros((n_t, n_m), dtype=np.float64)
     all_small_alloc[:, 0] = demands
     all_large_alloc = np.zeros((n_t, n_m), dtype=np.float64)
@@ -192,12 +207,9 @@ def run_analysis() -> dict[str, Any]:
         (savings_vs_large_usd / eval_large["monthly_cost_usd"]) * 100.0, 2
     )
 
-    # Shadow prices (dual values from HiGHS)
     ineq_duals = [float(v) for v in res.ineqlin.marginals]
     eq_duals = [float(v) for v in res.eqlin.marginals]
 
-    # Note: Row 0 is -sum(s*x) <= -min_s * N. Increasing RHS by +1 means reducing required successes by 1.
-    # So increasing min_success_rate by +0.01 (+1%p = +10,000 successful reqs) changes cost by (-ineq_duals[0]) * 10,000.
     cost_per_1pp_success_usd = round(-ineq_duals[0] * (0.01 * total_demand), 2)
     cost_per_01s_latency_usd = round(ineq_duals[1] * (0.1 * total_demand), 2)
 

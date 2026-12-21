@@ -1,0 +1,16 @@
+resources:
+  gpu_l40s_replica:
+    service_rate_rps: 6.0
+    unit_monthly_cost_usd: 2200.0
+
+workloads:
+  ai_agent_peak_workload:
+    mean_arrival_rate_rps: 18.0
+    peak_to_average_ratio: 2.5
+    spike_multiplier: 1.30
+    spike_probability: 0.15
+
+slas:
+  production_sla:
+    max_p95_latency_sec: 2.0
+    max_headroom_utilization: 0.70

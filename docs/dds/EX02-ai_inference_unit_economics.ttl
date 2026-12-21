@@ -6,14 +6,13 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ia-ex-02 a dds:Document ;
-    skos:prefLabel "Example 02: AI Agent 업무 유형별 건당 원가 및 수익성 분석 (ABC)"@ko ;
+    skos:prefLabel "02. AI Agent Inference Unit Economics — 활동기준원가계산(ABC) 기반 건당 원가 및 수익성 분석"@ko ;
     dds:hasComponent <https://example.org/data/component/ia-ex-02/p1>,
         <https://example.org/data/component/ia-ex-02/p2>,
-        <https://example.org/data/component/ia-ex-02/p3>,
         <https://example.org/data/component/ia-ex-02/s12>,
         <https://example.org/data/component/ia-ex-02/s18>,
         <https://example.org/data/component/ia-ex-02/s25>,
-        <https://example.org/data/component/ia-ex-02/s4>,
+        <https://example.org/data/component/ia-ex-02/s3>,
         <https://example.org/data/component/ia-ex-02/s8> ;
     dds:usesDesignSystem design:PlanningSystem .
 
@@ -25,13 +24,6 @@ doc:ia-ex-02 a dds:Document ;
     y-axis "건당 원가 (USD)" 0 --> 1.2
     bar [0.05077, 0.25175, 1.10950]"""@ko ;
     dds:hasOrder 3 ;
-    dds:hasStructure structure:CodeBlock .
-
-<https://example.org/data/component/ia-ex-02/code19> a dds:Component ;
-    dds:codeLanguage "bash" ;
-    dds:hasContent """python3 scripts/analyze.py
-pytest -v"""@ko ;
-    dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
 <https://example.org/data/component/ia-ex-02/code9> a dds:Component ;
@@ -64,31 +56,54 @@ pytest -v"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
-<https://example.org/data/component/ia-ex-02/l26> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-02/l26-i1>,
-        <https://example.org/data/component/ia-ex-02/l26-i2>,
-        <https://example.org/data/component/ia-ex-02/l26-i3> ;
+<https://example.org/data/component/ia-ex-02/l27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/l27-i1>,
+        <https://example.org/data/component/ia-ex-02/l27-i2>,
+        <https://example.org/data/component/ia-ex-02/l27-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered true .
 
-<https://example.org/data/component/ia-ex-02/l26-i1> a dds:Component ;
-    dds:hasContent "**균일 요금제(Flat-rate)의 교차 보조 위험**: 전체 평균으로는 공헌이익률 38.02%(매출총이익률 30.88%)로 흑자이지만, **Complex Claim은 1건 처리할 때마다 \\$0.7595의 적자(-217.0%)** 가 발생합니다. Simple FAQ의 흑자(월 +\\$179,538)가 Complex Claim의 적자(월 -\\$75,950)를 메우는 구조이므로, 고난도 업무 비중이 높은 대형 고객이 유입되면 서비스 전체가 적자로 전환됩니다."@ko ;
+<https://example.org/data/component/ia-ex-02/l27-i1> a dds:Component ;
+    dds:hasContent "**균일 요금제(Flat-rate)의 교차 보조 위험**: 전체 평균으로는 공헌이익률 38.02%(매출총이익률 30.88%)로 흑자이지만, **Complex Claim은 1건 처리할 때마다 `$0.7595`의 적자(-217.0%)** 가 발생합니다. Simple FAQ의 흑자(월 `+$179,538`)가 Complex Claim의 적자(월 `-$75,950`)를 메우는 구조이므로, 고난도 업무 비중이 높은 대형 고객이 유입되면 서비스 전체가 적자로 전환됩니다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-ex-02/l26-i2> a dds:Component ;
-    dds:hasContent "**토큰 단가 협상보다 에스컬레이션율(Deflection Rate) 개선이 16배 중요**: 월 변동원가 \\$216,937 중 LLM 토큰 비용은 \\$11,487(5.3%)에 불과한 반면, **인간 에스컬레이션 비용이 \\$191,000(88.0%)** 을 차지합니다. Complex Claim의 에스컬레이션율을 22%에서 12%로 10%p만 낮춰도 월 **\\$45,000** 이 절감되어 매출총이익률이 30.88%에서 43.7%로 급등합니다."@ko ;
+<https://example.org/data/component/ia-ex-02/l27-i2> a dds:Component ;
+    dds:hasContent "**토큰 단가 협상보다 에스컬레이션율(Deflection Rate) 개선이 16배 중요**: 월 변동원가 `$216,937` 중 LLM 토큰 비용은 `$11,487`(5.3%)에 불과한 반면, **인간 에스컬레이션 비용이 `$191,000`(88.0%)** 을 차지합니다. Complex Claim의 에스컬레이션율을 22%에서 12%로 10%p만 낮춰도 월 **`$45,000`** 이 절감되어 매출총이익률이 30.88%에서 43.7%로 급등합니다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-ex-02/l26-i3> a dds:Component ;
+<https://example.org/data/component/ia-ex-02/l27-i3> a dds:Component ;
     dds:hasContent "**권장 과금(Pricing) 구조**: 단일 좌석/요청 정액제 대신 **업무 티어별 크레딧 차감제**(예: Simple FAQ 1크레딧, Order Inquiry 3크레딧, Complex Claim 10크레딧) 또는 **성공적 자동 해결(Resolved Ticket) 기반 성과 과금**으로 전환해야 원가와 매출의 정합성을 확보할 수 있습니다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
+<https://example.org/data/component/ia-ex-02/l6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/l6-i1>,
+        <https://example.org/data/component/ia-ex-02/l6-i2>,
+        <https://example.org/data/component/ia-ex-02/l6-i3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-ex-02/l6-i1> a dds:Component ;
+    dds:hasContent "**`topology/` (RDF/OWL + SHACL):** `TaskType → ModelTier` 및 `TaskType → ActivityDriver → ToolCall` 의 순수 구조 관계와 조인 키만 선언합니다. 단가와 월간 트래픽 수치는 TTL에 넣지 않습니다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-02/l6-i2> a dds:Component ;
+    dds:hasContent "**`data/` (CSV):** 업무별 요청량·토큰량·에스컬레이션율(`task_metrics.csv`), 모델 토큰 단가·도구 호출 단가·ARPU·고정 플랫폼 원가(`pricing.csv`)를 정형 데이터로 관리합니다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-02/l6-i3> a dds:Component ;
+    dds:hasContent "**`scripts/analyze.py` (SPARQL + NumPy):** SPARQL로 추출한 업무-모델-도구 토폴로지에 외부 CSV를 조인하고, 4대 원가 동인 행렬로 건당 원가·공헌이익·매출총이익을 계산합니다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
 <https://example.org/data/component/ia-ex-02/p1> a dds:Component ;
-    dds:hasContent "> **상위 목차:** [실전 의사결정 예제](../README.md) · [학습 노트 목차](../../README.md)"@ko ;
+    dds:hasContent "> **상위 목차:** [실전 의사결정 예제](../README.md) · [학습 노트 목차](../../README.md) · **온톨로지 활용 비중:** 중간 (업무-모델-도구 구조 선언 + 행렬 집계)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
@@ -114,8 +129,13 @@ $$"""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
+<https://example.org/data/component/ia-ex-02/p19> a dds:Component ;
+    dds:hasContent "> 실행 명령: `python3 scripts/analyze.py` · 회귀 테스트: `pytest --import-mode=importlib tests/test_example.py` (**2 passed**) · SHACL: **PASS**"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
 <https://example.org/data/component/ia-ex-02/p2> a dds:Component ;
-    dds:hasContent "활동기준원가계산(ABC, Activity-Based Costing)을 온톨로지(OWL/RDF · SHACL · SPARQL)로 모델링하여 **AI Agent 서비스**의 3가지 업무 유형(단순 FAQ, 주문 조회, 복합 클레임)별 건당 원가 구조, 공헌이익(Contribution Margin), 매출총이익(Gross Margin)을 정량 분석합니다."@ko ;
+    dds:hasContent "---"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -124,35 +144,30 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-02/p3> a dds:Component ;
-    dds:hasContent "---"@ko ;
-    dds:hasOrder 3 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/ia-ex-02/p5> a dds:Component ;
+<https://example.org/data/component/ia-ex-02/p4> a dds:Component ;
     dds:hasContent "AI Agent SaaS 제품에서 전체 평균 마진율(Blended Margin)만 보면 수익성이 건전해 보일 수 있습니다. 그러나 업무 유형마다 사용하는 LLM 티어, 입출력 토큰량, 외부 도구(Tool Call) 호출 횟수, 그리고 **인간 상담원 에스컬레이션 비율**이 크게 다릅니다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-02/p6> a dds:Component ;
-    dds:hasContent "본 예제는 기업 고객 1,000개사(월 ARPU \\$350, 월 총매출 \\$350,000, 월 100만 요청, 요청당 배분 매출 \\$0.35, 공통 고정 플랫폼 원가 \\$25,000/월)를 가정하고 3개 업무 유형의 실제 단위 경제성(Unit Economics)을 분해합니다."@ko ;
+<https://example.org/data/component/ia-ex-02/p5> a dds:Component ;
+    dds:hasContent "본 예제는 기업 고객 1,000개사(월 ARPU `$350`, 월 총매출 `$350,000`, 월 100만 요청, 요청당 배분 매출 `$0.35`, 공통 고정 플랫폼 원가 `$25,000/월`)를 기준으로 3개 업무 유형의 단위 경제성(Unit Economics)을 분해하며, **구조(Topology)와 운영 수치(Data)를 엄격히 분리**합니다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-ex-02/p7> a dds:Component ;
     dds:hasContent "---"@ko ;
-    dds:hasOrder 4 ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-ex-02/s12> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-02/s12-h>,
         <https://example.org/data/component/ia-ex-02/s14>,
         <https://example.org/data/component/ia-ex-02/t13> ;
-    dds:hasOrder 6 ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-02/s12-h> a dds:Component ;
-    dds:hasContent "3. 온톨로지 및 실행 파이프라인"@ko ;
+    dds:hasContent "3. 토폴로지 · 데이터 · 실행 파이프라인"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -170,11 +185,11 @@ $$"""@ko ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-02/s18> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-02/code19>,
+    dds:hasChild <https://example.org/data/component/ia-ex-02/p19>,
         <https://example.org/data/component/ia-ex-02/s18-h>,
         <https://example.org/data/component/ia-ex-02/s20>,
         <https://example.org/data/component/ia-ex-02/s22> ;
-    dds:hasOrder 7 ;
+    dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-02/s18-h> a dds:Component ;
@@ -206,26 +221,50 @@ $$"""@ko ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-02/s25> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-02/l26>,
-        <https://example.org/data/component/ia-ex-02/s25-h> ;
-    dds:hasOrder 8 ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/s25-h>,
+        <https://example.org/data/component/ia-ex-02/s26>,
+        <https://example.org/data/component/ia-ex-02/s28> ;
+    dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-02/s25-h> a dds:Component ;
-    dds:hasContent "5. PM 가격 정책 및 수익성 의사결정 시사점"@ko ;
+    dds:hasContent "5. PM 의사결정 요약과 온톨로지 적용 트레이드오프"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-ex-02/s4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-02/p5>,
-        <https://example.org/data/component/ia-ex-02/p6>,
-        <https://example.org/data/component/ia-ex-02/p7>,
-        <https://example.org/data/component/ia-ex-02/s4-h> ;
-    dds:hasOrder 4 ;
+<https://example.org/data/component/ia-ex-02/s26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/l27>,
+        <https://example.org/data/component/ia-ex-02/s26-h> ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-ex-02/s4-h> a dds:Component ;
-    dds:hasContent "1. 비즈니스 의사결정 문제"@ko ;
+<https://example.org/data/component/ia-ex-02/s26-h> a dds:Component ;
+    dds:hasContent "① PM 가격 정책 및 수익성 시사점"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-02/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/s28-h>,
+        <https://example.org/data/component/ia-ex-02/t29> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-02/s28-h> a dds:Component ;
+    dds:hasContent "② 온톨로지 적용 vs 단순 CSV/Python 비교"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-02/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/l6>,
+        <https://example.org/data/component/ia-ex-02/p4>,
+        <https://example.org/data/component/ia-ex-02/p5>,
+        <https://example.org/data/component/ia-ex-02/p7>,
+        <https://example.org/data/component/ia-ex-02/s3-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-02/s3-h> a dds:Component ;
+    dds:hasContent "1. 비즈니스 질문과 관심사 분리"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -234,7 +273,7 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-02/code9>,
         <https://example.org/data/component/ia-ex-02/p11>,
         <https://example.org/data/component/ia-ex-02/s8-h> ;
-    dds:hasOrder 5 ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-02/s8-h> a dds:Component ;
@@ -249,7 +288,9 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-02/t13-r4>,
         <https://example.org/data/component/ia-ex-02/t13-r5>,
         <https://example.org/data/component/ia-ex-02/t13-r6>,
-        <https://example.org/data/component/ia-ex-02/t13-r7> ;
+        <https://example.org/data/component/ia-ex-02/t13-r7>,
+        <https://example.org/data/component/ia-ex-02/t13-r8>,
+        <https://example.org/data/component/ia-ex-02/t13-r9> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -276,12 +317,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r2-c1> a dds:Component ;
-    dds:hasContent "[`ontology/tbox.ttl`](ontology/tbox.ttl)"@ko ;
+    dds:hasContent "[`topology/tbox.ttl`](topology/tbox.ttl)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r2-c2> a dds:Component ;
-    dds:hasContent "`ServiceEconomics`, `Model`, `TaskType`, `ToolCall`, `ActivityDriver` 클래스 및 원가 동인 속성 정의"@ko ;
+    dds:hasContent "`ServiceEconomics`, `ModelTier`, `TaskType`, `ToolCall`, `ActivityDriver` 클래스 및 조인 키 속성 정의"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -292,12 +333,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r3-c1> a dds:Component ;
-    dds:hasContent "[`ontology/abox.ttl`](ontology/abox.ttl)"@ko ;
+    dds:hasContent "[`topology/abox.ttl`](topology/abox.ttl)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r3-c2> a dds:Component ;
-    dds:hasContent "3개 LLM 티어(Lite/Mid/Frontier), 5개 Tool API, 5개 Activity Driver, 3개 업무 유형의 운영 수치 선언"@ko ;
+    dds:hasContent "3개 LLM 티어(Lite/Mid/Frontier), 5개 Tool API, 5개 Activity Driver, 3개 업무 유형의 순수 구조 선언"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -308,12 +349,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r4-c1> a dds:Component ;
-    dds:hasContent "[`ontology/shapes.ttl`](ontology/shapes.ttl)"@ko ;
+    dds:hasContent "[`topology/shapes.ttl`](topology/shapes.ttl)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r4-c2> a dds:Component ;
-    dds:hasContent "토큰 수·월간 요청량 > 0, 에스컬레이션 비율 `[0, 1]`, 단가 >= 0, 모델·도구 참조 무결성 SHACL 검증"@ko ;
+    dds:hasContent "업무-서비스-모델-도구 참조 무결성과 필수 조인 키(`taskKey`, `modelKey`, `toolKey`, `driverKey`) SHACL 검증"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -324,12 +365,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r5-c1> a dds:Component ;
-    dds:hasContent "[`queries/01-extract_task_costs.rq`](queries/01-extract_task_costs.rq)"@ko ;
+    dds:hasContent "[`data/task_metrics.csv`](data/task_metrics.csv)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r5-c2> a dds:Component ;
-    dds:hasContent "업무 유형별 모델 단가, 토큰량, 에스컬레이션, 선택적(`OPTIONAL`) 도구 호출 정보를 추출하는 SPARQL 질의"@ko ;
+    dds:hasContent "업무별 월간 요청량, 입출력 토큰 수, 인프라 오버헤드, 에스컬레이션율·단가, 건당 배분 매출"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -340,12 +381,12 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r6-c1> a dds:Component ;
-    dds:hasContent "[`scripts/analyze.py`](scripts/analyze.py)"@ko ;
+    dds:hasContent "[`data/pricing.csv`](data/pricing.csv)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r6-c2> a dds:Component ;
-    dds:hasContent "SHACL 검증 -> SPARQL 추출 -> ABC 건당 원가·공헌이익·매출총이익 계산 -> `outputs/report.json` 저장"@ko ;
+    dds:hasContent "서비스 ARPU·고정 COGS, 모델 티어별 1M 토큰 단가, Tool API 호출 단가, Activity Driver 호출 횟수"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -356,11 +397,43 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t13-r7-c1> a dds:Component ;
-    dds:hasContent "[`tests/test_example.py`](tests/test_example.py)"@ko ;
+    dds:hasContent "[`queries/01-extract_task_costs.rq`](queries/01-extract_task_costs.rq)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t13-r7-c2> a dds:Component ;
+    dds:hasContent "업무 유형별 모델 티어 및 선택적(`OPTIONAL`) 도구 호출 토폴로지 키를 추출하는 SPARQL 질의"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t13-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t13-r8-c1>,
+        <https://example.org/data/component/ia-ex-02/t13-r8-c2> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t13-r8-c1> a dds:Component ;
+    dds:hasContent "[`scripts/analyze.py`](scripts/analyze.py)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t13-r8-c2> a dds:Component ;
+    dds:hasContent "SHACL 검증 → SPARQL 구조 추출 → CSV 조인 → NumPy ABC 원가·공헌이익·매출총이익 계산 → `outputs/report.json`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t13-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t13-r9-c1>,
+        <https://example.org/data/component/ia-ex-02/t13-r9-c2> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t13-r9-c1> a dds:Component ;
+    dds:hasContent "[`tests/test_example.py`](tests/test_example.py)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t13-r9-c2> a dds:Component ;
     dds:hasContent "SHACL 통과, 건당 원가 순서(`Simple < Order < Complex`), 공헌이익·매출총이익 정합성 회귀 검증"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
@@ -394,7 +467,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c10> a dds:Component ;
-    dds:hasContent "건당 공헌이익 ($)"@ko ;
+    dds:hasContent "건당 공헌이익 (USD)"@ko ;
     dds:hasOrder 10 ;
     dds:hasStructure structure:TableCell .
 
@@ -414,32 +487,32 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c4> a dds:Component ;
-    dds:hasContent "LLM 토큰 ($)"@ko ;
+    dds:hasContent "LLM 토큰 (USD)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c5> a dds:Component ;
-    dds:hasContent "도구 호출 ($)"@ko ;
+    dds:hasContent "도구 호출 (USD)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c6> a dds:Component ;
-    dds:hasContent "인프라 ($)"@ko ;
+    dds:hasContent "인프라 (USD)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c7> a dds:Component ;
-    dds:hasContent "에스컬레이션 ($)"@ko ;
+    dds:hasContent "에스컬레이션 (USD)"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c8> a dds:Component ;
-    dds:hasContent "건당 총원가 ($)"@ko ;
+    dds:hasContent "건당 총원가 (USD)"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t21-r1-c9> a dds:Component ;
-    dds:hasContent "건당 매출 ($)"@ko ;
+    dds:hasContent "건당 매출 (USD)"@ko ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:TableCell .
 
@@ -732,7 +805,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-02/t23-r2-c1> a dds:Component ;
-    dds:hasContent "**월간 총매출 (1,000 accounts x \\$350 ARPU)**"@ko ;
+    dds:hasContent "**월간 총매출 (1,000 accounts x `$350` ARPU)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
@@ -747,7 +820,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t23-r2-c4> a dds:Component ;
-    dds:hasContent "요청당 평균 배분 매출 \\$0.35"@ko ;
+    dds:hasContent "요청당 평균 배분 매출 `$0.35`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
@@ -775,7 +848,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-02/t23-r3-c4> a dds:Component ;
-    dds:hasContent "요청당 혼합 원가 \\$0.21694"@ko ;
+    dds:hasContent "요청당 혼합 원가 `$0.21694`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
@@ -945,5 +1018,101 @@ $$"""@ko ;
 <https://example.org/data/component/ia-ex-02/t23-r9-c4> a dds:Component ;
     dds:hasContent "공통 클라우드·모니터링 고정비"@ko ;
     dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t29-r1>,
+        <https://example.org/data/component/ia-ex-02/t29-r2>,
+        <https://example.org/data/component/ia-ex-02/t29-r3>,
+        <https://example.org/data/component/ia-ex-02/t29-r4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-ex-02/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t29-r1-c1>,
+        <https://example.org/data/component/ia-ex-02/t29-r1-c2>,
+        <https://example.org/data/component/ia-ex-02/t29-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t29-r1-c1> a dds:Component ;
+    dds:hasContent "관점"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r1-c2> a dds:Component ;
+    dds:hasContent "온톨로지 구조 + 외부 CSV/NumPy"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r1-c3> a dds:Component ;
+    dds:hasContent "단순 CSV + Python 스크립트"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t29-r2-c1>,
+        <https://example.org/data/component/ia-ex-02/t29-r2-c2>,
+        <https://example.org/data/component/ia-ex-02/t29-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t29-r2-c1> a dds:Component ;
+    dds:hasContent "**유리한 상황**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r2-c2> a dds:Component ;
+    dds:hasContent "업무 유형·멀티스텝 Tool 체인·모델 티어가 수십 개로 늘어나고, **권한 감사·장애 영향 분석과 동일한 서비스 그래프를 공유**할 때"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r2-c3> a dds:Component ;
+    dds:hasContent "업무 3~5개 수준의 단발성 단가표·마진 시뮬레이션"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t29-r3-c1>,
+        <https://example.org/data/component/ia-ex-02/t29-r3-c2>,
+        <https://example.org/data/component/ia-ex-02/t29-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t29-r3-c1> a dds:Component ;
+    dds:hasContent "**장점**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r3-c2> a dds:Component ;
+    dds:hasContent "SHACL이 모델 미지정 업무나 끊어진 Tool 참조를 사전 차단하고, 단가·볼륨 변경 시 `data/*.csv`만 교체해 재계산 가능"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r3-c3> a dds:Component ;
+    dds:hasContent "스키마 정의 없이 판다스/엑셀로 즉시 집계 가능"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-02/t29-r4-c1>,
+        <https://example.org/data/component/ia-ex-02/t29-r4-c2>,
+        <https://example.org/data/component/ia-ex-02/t29-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-ex-02/t29-r4-c1> a dds:Component ;
+    dds:hasContent "**주의점**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r4-c2> a dds:Component ;
+    dds:hasContent "업무-도구 관계가 단순 고정형이라면 TBox/SHACL 유지가 과잉 설계가 될 수 있음"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-02/t29-r4-c3> a dds:Component ;
+    dds:hasContent "업무별 도구 매핑이 코드에 하드코딩되면 신규 Tool 추가 시 원가 누락 위험이 커짐"@ko ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

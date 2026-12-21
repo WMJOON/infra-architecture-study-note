@@ -1,0 +1,69 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cap:  <http://example.org/infra/capacity#> .
+
+cap:CapacityTopology a owl:Ontology ;
+    rdfs:label "AI Agent Inference Capacity Planning Topology (TBox)"@en ;
+    rdfs:comment "용량 산정을 위한 순수 구조 온톨로지 (도착률·PAR·처리율·SLA 임계치·복제본 수·단가는 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure Only)
+# =============================================================================
+
+cap:ComputeResource a owl:Class ;
+    rdfs:label "Compute Resource"@en ;
+    rdfs:comment "단일 GPU 추론 복제본 리소스 유형"@ko .
+
+cap:WorkloadProfile a owl:Class ;
+    rdfs:label "Workload Profile"@en ;
+    rdfs:comment "피크 및 스파이크 트래픽 워크로드 프로필"@ko .
+
+cap:SLAConstraint a owl:Class ;
+    rdfs:label "SLA Constraint"@en ;
+    rdfs:comment "지연시간 및 가동률 Headroom SLA 정책"@ko .
+
+cap:SizingCandidate a owl:Class ;
+    rdfs:label "Sizing Candidate"@en ;
+    rdfs:comment "평가 대상 클러스터 사이징 후보"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+cap:usesResource a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:ComputeResource .
+
+cap:evaluatesWorkload a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:WorkloadProfile .
+
+cap:subjectToSLA a owl:ObjectProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range cap:SLAConstraint .
+
+# =============================================================================
+# Datatype Properties (Join Keys Only)
+# =============================================================================
+
+cap:resourceKey a owl:DatatypeProperty ;
+    rdfs:domain cap:ComputeResource ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 workload.yaml과 조인하는 리소스 키"@ko .
+
+cap:workloadKey a owl:DatatypeProperty ;
+    rdfs:domain cap:WorkloadProfile ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 workload.yaml과 조인하는 워크로드 키"@ko .
+
+cap:slaKey a owl:DatatypeProperty ;
+    rdfs:domain cap:SLAConstraint ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 workload.yaml과 조인하는 SLA 정책 키"@ko .
+
+cap:candidateKey a owl:DatatypeProperty ;
+    rdfs:domain cap:SizingCandidate ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 candidates.csv와 조인하는 후보 키"@ko .

@@ -1,47 +1,37 @@
 #!/usr/bin/env python3
 """
-Example 03: 자체 GPU 추론 클러스터 vs 외부 LLM API 손익분기점(BEP) 및 가동률 민감도 분석
-- TBox + ABox 로드 -> SHACL 검증 -> SPARQL 추출 -> 수요별 비용 곡선·정확한 BEP·가동률 민감도 산출 -> outputs/report.json
+Example 03: Self-Hosted GPU vs External LLM API BEP Analysis (+ 01<->03 Integrated Network+Compute BEP)
+- Topology (RDF/OWL + SHACL): Pure InfrastructureOption -> ComputeResource / PricingPlan / Workload structure
+- External Data (CSV / YAML): Pricing, capacity, utilization scenarios, and Example 01 network costs
+- Computation (NumPy): Compute-only BEP, utilization sensitivity, and Integrated Network+Compute BEP
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import yaml
 from pyshacl import validate
 from rdflib import Graph
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ONTOLOGY_DIR = BASE_DIR / "ontology"
+TOPOLOGY_DIR = BASE_DIR / "topology"
+DATA_DIR = BASE_DIR / "data"
 QUERIES_DIR = BASE_DIR / "queries"
 OUTPUTS_DIR = BASE_DIR / "outputs"
-
-DEMAND_LEVELS_REQ = [
-    500_000,
-    1_000_000,
-    2_000_000,
-    3_000_000,
-    5_000_000,
-    6_000_000,
-    7_000_000,
-    8_000_000,
-    10_000_000,
-    15_000_000,
-    20_000_000,
-]
-
-UTILIZATION_LEVELS = [0.40, 0.60, 0.80]
 
 
 def load_and_validate() -> tuple[Graph, bool, str]:
     data_graph = Graph()
-    data_graph.parse(ONTOLOGY_DIR / "tbox.ttl", format="turtle")
-    data_graph.parse(ONTOLOGY_DIR / "abox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "tbox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "abox.ttl", format="turtle")
 
     shapes_graph = Graph()
-    shapes_graph.parse(ONTOLOGY_DIR / "shapes.ttl", format="turtle")
+    shapes_graph.parse(TOPOLOGY_DIR / "shapes.ttl", format="turtle")
 
     conforms, _, report_text = validate(
         data_graph,
@@ -52,30 +42,51 @@ def load_and_validate() -> tuple[Graph, bool, str]:
     return data_graph, bool(conforms), str(report_text)
 
 
-def extract_options(data_graph: Graph) -> dict[str, dict[str, Any]]:
+def load_external_data() -> tuple[dict[tuple[str, str], dict[str, float]], dict[str, Any]]:
+    pricing: dict[tuple[str, str], dict[str, float]] = {}
+    with (DATA_DIR / "pricing.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            key = (row["item_type"], row["item_key"])
+            pricing.setdefault(key, {})[row["metric_key"]] = float(row["value"])
+
+    scenarios = yaml.safe_load((DATA_DIR / "scenarios.yaml").read_text(encoding="utf-8"))
+    return pricing, scenarios
+
+
+def extract_options(
+    data_graph: Graph,
+    pricing: dict[tuple[str, str], dict[str, float]],
+    scenarios: dict[str, Any],
+) -> dict[str, dict[str, Any]]:
     query_text = (QUERIES_DIR / "01-extract_options.rq").read_text(encoding="utf-8")
     options: dict[str, dict[str, Any]] = {}
     for row in data_graph.query(query_text):
         opt_type = str(row.optionType)
-        avg_in = int(row.avgInTokens)
-        avg_out = int(row.avgOutTokens)
-        in_price = float(row.inPrice)
-        out_price = float(row.outPrice)
-        var_ops = float(row.varOps)
+        res_p = pricing[("resource", str(row.resKey))]
+        plan_p = pricing[("plan", str(row.planKey))]
+        wl = scenarios["workloads"][str(row.workloadKey)]
+
+        avg_in = int(wl["avg_input_tokens_per_req"])
+        avg_out = int(wl["avg_output_tokens_per_req"])
+        in_price = float(plan_p["input_price_per_1m_usd"])
+        out_price = float(plan_p["output_price_per_1m_usd"])
+        var_ops = float(plan_p["variable_ops_per_req_usd"])
         var_per_req = (avg_in / 1_000_000.0) * in_price + (avg_out / 1_000_000.0) * out_price + var_ops
 
         options[opt_type] = {
             "option_id": str(row.option).split("#")[-1],
             "option_label": str(row.optionLabel),
             "option_type": opt_type,
+            "resource_key": str(row.resKey),
             "resource_label": str(row.resLabel),
-            "gpu_count_per_cluster": int(row.gpuCount),
-            "max_monthly_req_at_100pct": int(row.maxMonthlyReq),
-            "baseline_utilization": float(row.baselineUtil),
+            "gpu_count_per_cluster": int(res_p["gpu_count_per_cluster"]),
+            "max_monthly_req_at_100pct": int(res_p["max_monthly_req_at_100pct"]),
+            "baseline_utilization": float(res_p["baseline_utilization"]),
+            "plan_key": str(row.planKey),
             "plan_label": str(row.planLabel),
-            "gpu_cluster_lease_usd": float(row.gpuLease),
-            "mlops_fixed_usd": float(row.mlopsFixed),
-            "base_fixed_monthly_usd": float(row.gpuLease) + float(row.mlopsFixed),
+            "gpu_cluster_lease_usd": float(plan_p["gpu_cluster_lease_usd"]),
+            "mlops_fixed_usd": float(plan_p["mlops_fixed_usd"]),
+            "base_fixed_monthly_usd": float(plan_p["gpu_cluster_lease_usd"]) + float(plan_p["mlops_fixed_usd"]),
             "input_price_per_1m_usd": in_price,
             "output_price_per_1m_usd": out_price,
             "variable_ops_per_req_usd": var_ops,
@@ -88,26 +99,36 @@ def extract_options(data_graph: Graph) -> dict[str, dict[str, Any]]:
 
 
 def compute_gpu_monthly_cost(
-    gpu_opt: dict[str, Any], requests_per_month: int, utilization: float
+    gpu_opt: dict[str, Any],
+    requests_per_month: int,
+    utilization: float,
+    net_fixed_usd: float = 0.0,
+    net_var_per_req_usd: float = 0.0,
 ) -> tuple[float, int, float]:
     eff_cap_per_cluster = gpu_opt["max_monthly_req_at_100pct"] * utilization
     clusters_needed = max(1, math.ceil(requests_per_month / eff_cap_per_cluster))
-    fixed_cost = clusters_needed * gpu_opt["gpu_cluster_lease_usd"] + gpu_opt["mlops_fixed_usd"]
-    var_cost = requests_per_month * gpu_opt["variable_cost_per_req_usd"]
+    fixed_cost = clusters_needed * gpu_opt["gpu_cluster_lease_usd"] + gpu_opt["mlops_fixed_usd"] + net_fixed_usd
+    var_cost = requests_per_month * (gpu_opt["variable_cost_per_req_usd"] + net_var_per_req_usd)
     return fixed_cost + var_cost, clusters_needed, eff_cap_per_cluster
 
 
 def compute_bep_for_utilization(
-    api_opt: dict[str, Any], gpu_opt: dict[str, Any], utilization: float
+    api_opt: dict[str, Any],
+    gpu_opt: dict[str, Any],
+    utilization: float,
+    api_net_fixed_usd: float = 0.0,
+    api_net_var_per_req_usd: float = 0.0,
+    gpu_net_fixed_usd: float = 0.0,
+    gpu_net_var_per_req_usd: float = 0.0,
 ) -> dict[str, Any]:
     """
-    클러스터 단위 계단형 고정비(step-fixed cost)를 고려한 최소 손익분기점(BEP) 계산:
-    k개 클러스터의 고정비 F_k = k * lease + mlops 일 때,
-    연속 해 Q_k = (F_k - F_api) / (v_api - v_gpu) 가 k개 클러스터 유효 처리량 (k * C_eff) 이하이면
-    해당 k에서 최초 BEP 달성.
+    클러스터 단위 계단형 고정비(step-fixed cost)와 네트워크 비용(선택)을 고려한 최소 손익분기점(BEP) 계산:
+    k개 클러스터 고정비 F_gpu(k) = k * lease + mlops + F_net_gpu,
+    API 고정비 F_api = F_net_api 일 때,
+    Q_k = (F_gpu(k) - F_api) / ((v_api + v_net_api) - (v_gpu + v_net_gpu))
     """
-    v_api = api_opt["variable_cost_per_req_usd"]
-    v_gpu = gpu_opt["variable_cost_per_req_usd"]
+    v_api = api_opt["variable_cost_per_req_usd"] + api_net_var_per_req_usd
+    v_gpu = gpu_opt["variable_cost_per_req_usd"] + gpu_net_var_per_req_usd
     margin_per_req = v_api - v_gpu
     if margin_per_req <= 0:
         raise ValueError("GPU variable cost must be lower than API variable cost for BEP to exist.")
@@ -120,19 +141,22 @@ def compute_bep_for_utilization(
     bep_fixed_usd = None
 
     for k in range(1, 20):
-        f_k = k * gpu_opt["gpu_cluster_lease_usd"] + gpu_opt["mlops_fixed_usd"]
-        q_k = f_k / margin_per_req
+        f_gpu_k = k * gpu_opt["gpu_cluster_lease_usd"] + gpu_opt["mlops_fixed_usd"] + gpu_net_fixed_usd
+        delta_fixed = f_gpu_k - api_net_fixed_usd
+        q_k = delta_fixed / margin_per_req
         if q_k <= k * eff_cap_per_cluster:
             bep_requests = math.ceil(q_k)
             bep_clusters = k
-            bep_fixed_usd = f_k
+            bep_fixed_usd = f_gpu_k
             break
 
     if bep_requests is None or bep_clusters is None or bep_fixed_usd is None:
         raise RuntimeError(f"No feasible BEP found within 20 clusters at utilization={utilization:.0%}.")
 
-    cost_at_10m_api = 10_000_000 * v_api
-    cost_at_10m_gpu, clusters_10m, _ = compute_gpu_monthly_cost(gpu_opt, 10_000_000, utilization)
+    cost_at_10m_api = api_net_fixed_usd + 10_000_000 * v_api
+    cost_at_10m_gpu, clusters_10m, _ = compute_gpu_monthly_cost(
+        gpu_opt, 10_000_000, utilization, gpu_net_fixed_usd, gpu_net_var_per_req_usd
+    )
 
     return {
         "utilization_pct": int(round(utilization * 100)),
@@ -154,26 +178,40 @@ def analyze() -> dict[str, Any]:
     if not conforms:
         raise RuntimeError(f"SHACL validation failed:\n{report_text}")
 
-    options = extract_options(data_graph)
+    pricing, scenarios = load_external_data()
+    options = extract_options(data_graph, pricing, scenarios)
     if "external_api" not in options or "self_hosted_gpu" not in options:
-        raise RuntimeError("Both external_api and self_hosted_gpu options must exist in ontology.")
+        raise RuntimeError("Both external_api and self_hosted_gpu options must exist in topology.")
 
     api_opt = options["external_api"]
     gpu_opt = options["self_hosted_gpu"]
     base_util = gpu_opt["baseline_utilization"]
     tokens_per_req = api_opt["avg_total_tokens_per_req"]
+    demand_levels = [int(d) for d in scenarios["demand_levels_req"]]
+    utilization_levels = [float(u) for u in scenarios["utilization_levels"]]
 
-    # 1-cluster theoretical continuous BEP
+    # (a) Compute-Only 1-cluster theoretical continuous BEP
     single_cluster_bep_exact = gpu_opt["base_fixed_monthly_usd"] / (
         api_opt["variable_cost_per_req_usd"] - gpu_opt["variable_cost_per_req_usd"]
     )
     single_cluster_bep_req = math.ceil(single_cluster_bep_exact)
 
-    # Demand sweep at baseline utilization (60%)
+    # Demand sweep at baseline utilization (60%) using NumPy vectorization
+    req_arr = np.array(demand_levels, dtype=float)
+    api_costs_arr = req_arr * api_opt["variable_cost_per_req_usd"]
+    eff_cap_60 = gpu_opt["max_monthly_req_at_100pct"] * base_util
+    clusters_arr = np.maximum(1, np.ceil(req_arr / eff_cap_60)).astype(int)
+    gpu_costs_arr = (
+        clusters_arr * gpu_opt["gpu_cluster_lease_usd"]
+        + gpu_opt["mlops_fixed_usd"]
+        + req_arr * gpu_opt["variable_cost_per_req_usd"]
+    )
+
     cost_curve: list[dict[str, Any]] = []
-    for req in DEMAND_LEVELS_REQ:
-        api_cost = req * api_opt["variable_cost_per_req_usd"]
-        gpu_cost, clusters, _ = compute_gpu_monthly_cost(gpu_opt, req, base_util)
+    for idx, req in enumerate(demand_levels):
+        api_cost = float(api_costs_arr[idx])
+        gpu_cost = float(gpu_costs_arr[idx])
+        clusters = int(clusters_arr[idx])
         diff = api_cost - gpu_cost
         winner = "Self-Hosted GPU" if gpu_cost < api_cost else "External API"
         cost_curve.append(
@@ -189,10 +227,49 @@ def analyze() -> dict[str, Any]:
             }
         )
 
-    # Utilization sensitivity (40% / 60% / 80%)
+    # Utilization sensitivity (40% / 60% / 80%) - Compute-only
     sensitivity = [
-        compute_bep_for_utilization(api_opt, gpu_opt, u) for u in UTILIZATION_LEVELS
+        compute_bep_for_utilization(api_opt, gpu_opt, u) for u in utilization_levels
     ]
+
+    # (b) Integrated Network (Example 01) + Compute (Example 03) BEP
+    integrated_bep: dict[str, Any] = {}
+    for sc in scenarios["network_integration_scenarios"]:
+        api_nk = sc["api_network_key"]
+        gpu_nk = sc["gpu_network_key"]
+        api_nf = pricing[("network_ex01", api_nk)]["monthly_fixed_usd"] if api_nk else 0.0
+        api_nv = pricing[("network_ex01", api_nk)]["variable_per_req_usd"] if api_nk else 0.0
+        gpu_nf = pricing[("network_ex01", gpu_nk)]["monthly_fixed_usd"] if gpu_nk else 0.0
+        gpu_nv = pricing[("network_ex01", gpu_nk)]["variable_per_req_usd"] if gpu_nk else 0.0
+
+        v_api_tot = api_opt["variable_cost_per_req_usd"] + api_nv
+        v_gpu_tot = gpu_opt["variable_cost_per_req_usd"] + gpu_nv
+        delta_fixed_1c = (gpu_opt["base_fixed_monthly_usd"] + gpu_nf) - api_nf
+        bep_1c_exact = delta_fixed_1c / (v_api_tot - v_gpu_tot)
+        bep_1c_req = math.ceil(bep_1c_exact)
+
+        bep_shift_req = bep_1c_req - single_cluster_bep_req
+        bep_shift_pct = round((bep_shift_req / single_cluster_bep_req) * 100.0, 2)
+
+        util_sens = [
+            compute_bep_for_utilization(
+                api_opt, gpu_opt, u, api_nf, api_nv, gpu_nf, gpu_nv
+            )
+            for u in utilization_levels
+        ]
+
+        integrated_bep[sc["id"]] = {
+            "label": sc["label"],
+            "api_network_monthly_at_10m_usd": round(api_nf + 10_000_000 * api_nv, 2),
+            "gpu_network_monthly_at_10m_usd": round(gpu_nf + 10_000_000 * gpu_nv, 2),
+            "api_total_variable_per_req_usd": round(v_api_tot, 6),
+            "gpu_total_variable_per_req_usd": round(v_gpu_tot, 6),
+            "single_cluster_bep_requests_per_month": bep_1c_req,
+            "single_cluster_bep_billions_tokens": round((bep_1c_req * tokens_per_req) / 1e9, 3),
+            "bep_shift_vs_compute_only_req": bep_shift_req,
+            "bep_shift_vs_compute_only_pct": bep_shift_pct,
+            "utilization_sensitivity": util_sens,
+        }
 
     report = {
         "example": "03-gpu_vs_external_api",
@@ -217,6 +294,7 @@ def analyze() -> dict[str, Any]:
         },
         "cost_curve_baseline_60pct": cost_curve,
         "utilization_sensitivity": sensitivity,
+        "integrated_network_compute_bep": integrated_bep,
     }
 
     OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
@@ -227,28 +305,20 @@ def analyze() -> dict[str, Any]:
 
 def print_summary(report: dict[str, Any]) -> None:
     bep_1 = report["single_cluster_bep"]
-    print("=== Example 03: Self-Hosted GPU vs External LLM API (BEP) ===")
+    print("=== Example 03: Self-Hosted GPU vs External LLM API (Compute + 01<->03 Integrated BEP) ===")
     print(
         f"SHACL Conforms: {report['shacl_conforms']} | "
-        f"1-Cluster BEP: {bep_1['requests_per_month']:,} req/mo ({bep_1['billions_tokens_per_month']:.3f}B tokens/mo)"
+        f"Compute-Only 1-Cluster BEP: {bep_1['requests_per_month']:,} req/mo ({bep_1['billions_tokens_per_month']:.3f}B tokens/mo)"
     )
-    print("\n[Demand Sweep @ 60% GPU Utilization]")
-    print(f"{'Requests (M)':>12} {'API ($/mo)':>13} {'GPU ($/mo)':>13} {'Clusters':>9} {'Winner':>18}")
-    print("-" * 70)
-    for row in report["cost_curve_baseline_60pct"]:
+    print("\n[01<->03 Integrated Network + Compute BEP Comparison]")
+    for sc_id, sc in report["integrated_network_compute_bep"].items():
+        s60 = next(s for s in sc["utilization_sensitivity"] if s["utilization_pct"] == 60)
+        s40 = next(s for s in sc["utilization_sensitivity"] if s["utilization_pct"] == 40)
         print(
-            f"{row['monthly_requests_m']:>12.1f} "
-            f"{row['external_api_cost_usd']:>13,.2f} "
-            f"{row['self_hosted_gpu_cost_usd']:>13,.2f} "
-            f"{row['gpu_clusters_needed']:>9d} "
-            f"{row['recommended_option']:>18}"
-        )
-    print("\n[GPU Utilization Sensitivity]")
-    for s in report["utilization_sensitivity"]:
-        print(
-            f"Util {s['utilization_pct']:>2}% -> BEP: {s['bep_requests_per_month']:,} req/mo "
-            f"({s['bep_billions_tokens_per_month']:.3f}B tok/mo, {s['bep_clusters_required']} cluster(s)) | "
-            f"@10M saving: ${s['monthly_saving_at_10m_usd']:+,.2f}/mo"
+            f"- {sc['label']}: 1C BEP={sc['single_cluster_bep_requests_per_month']:,} req/mo "
+            f"({sc['bep_shift_vs_compute_only_pct']:+.2f}%) | "
+            f"40% util BEP={s40['bep_requests_per_month']:,} ({s40['bep_clusters_required']}C) | "
+            f"@10M(60%) saving=${s60['monthly_saving_at_10m_usd']:+,.2f}/mo"
         )
 
 

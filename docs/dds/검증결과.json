@@ -2,8 +2,8 @@
   "repository": "infra-architecture-study-note",
   "design_system": "PlanningSystem",
   "lang": "ko",
-  "total": 41,
-  "pass": 41,
+  "total": 44,
+  "pass": 44,
   "fail": 0,
   "documents": [
     {
@@ -290,6 +290,27 @@
       "source": "notes/02-examples/09-network_reachability/README.md",
       "ttl": "docs/dds/EX09-network_reachability.ttl",
       "doc_id": "ia-ex-09",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/10-agent_delegation_iam/README.md",
+      "ttl": "docs/dds/EX10-agent_delegation_iam.ttl",
+      "doc_id": "ia-ex-10",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/11-data_flow_privacy/README.md",
+      "ttl": "docs/dds/EX11-data_flow_privacy.ttl",
+      "doc_id": "ia-ex-11",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/13-dependency_blast_radius/README.md",
+      "ttl": "docs/dds/EX13-dependency_blast_radius.ttl",
+      "doc_id": "ia-ex-13",
       "status": "PASS",
       "returncode": 0
     }

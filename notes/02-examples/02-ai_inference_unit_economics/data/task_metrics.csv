@@ -1,0 +1,4 @@
+task_key,monthly_volume,avg_input_tokens,avg_output_tokens,infra_overhead_usd,escalation_rate,escalation_cost_usd,unit_revenue_usd
+task_simple_faq,600000,800,250,0.0005,0.02,2.50,0.35
+task_order_inquiry,300000,2200,500,0.0015,0.08,3.00,0.35
+task_complex_claim,100000,12000,2500,0.0060,0.22,4.50,0.35

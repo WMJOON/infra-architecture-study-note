@@ -1,0 +1,25 @@
+PREFIX iam:  <http://example.org/infra/iam#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Detect Actions technically granted to an AI Agent via its Credential
+# that exceed the authorized scope of its delegated Mandate.
+SELECT ?principalLabel ?mandateLabel ?agentLabel ?credLabel ?actionLabel ?resourceLabel ?riskLevel
+WHERE {
+    ?mandate a iam:Mandate ;
+             rdfs:label ?mandateLabel ;
+             iam:grantedBy ?principal ;
+             iam:delegatedTo ?agent .
+    ?principal rdfs:label ?principalLabel .
+    ?agent rdfs:label ?agentLabel ;
+           iam:usesCredential ?cred .
+    ?cred rdfs:label ?credLabel ;
+          iam:grantsAction ?action .
+    ?action rdfs:label ?actionLabel ;
+            iam:targetsResource ?resource ;
+            iam:riskLevel ?riskLevel .
+    ?resource rdfs:label ?resourceLabel .
+    FILTER NOT EXISTS {
+        ?mandate iam:allowsAction ?action .
+    }
+}
+ORDER BY ?agentLabel ?actionLabel

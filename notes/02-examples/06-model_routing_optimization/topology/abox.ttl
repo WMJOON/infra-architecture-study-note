@@ -1,0 +1,88 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mr:   <http://example.org/infra/model-routing#> .
+
+# =============================================================================
+# Model Tiers (Costs & Quotas in data/constraints.yaml)
+# =============================================================================
+
+mr:Model_Small a mr:ModelTier ;
+    rdfs:label "Small" ;
+    mr:modelKey "small" ;
+    mr:tierOrder 1 .
+
+mr:Model_Mid a mr:ModelTier ;
+    rdfs:label "Mid" ;
+    mr:modelKey "mid" ;
+    mr:tierOrder 2 .
+
+mr:Model_Large a mr:ModelTier ;
+    rdfs:label "Large" ;
+    mr:modelKey "large" ;
+    mr:tierOrder 3 .
+
+# =============================================================================
+# Task Types (Monthly Demands in data/constraints.yaml)
+# =============================================================================
+
+mr:Task_SimpleFAQ a mr:TaskType ;
+    rdfs:label "Simple FAQ" ;
+    mr:taskKey "simple_faq" ;
+    mr:taskOrder 1 .
+
+mr:Task_OrderTool a mr:TaskType ;
+    rdfs:label "Order/Tool" ;
+    mr:taskKey "order_tool" ;
+    mr:taskOrder 2 .
+
+mr:Task_ComplexReasoning a mr:TaskType ;
+    rdfs:label "Complex Reasoning" ;
+    mr:taskKey "complex_reasoning" ;
+    mr:taskOrder 3 .
+
+# =============================================================================
+# Global Quality & Latency Policy (Thresholds in data/constraints.yaml)
+# =============================================================================
+
+mr:ProductionQualityPolicy a mr:QualityConstraint ;
+    rdfs:label "AI Agent Routing SLA" ;
+    mr:policyKey "production_routing_sla" .
+
+# =============================================================================
+# Routing Capability Links (Success Rates & Latencies in data/routing_matrix.csv)
+# =============================================================================
+
+mr:Cap_SimpleFAQ_Small a mr:RoutingCapability ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Small .
+
+mr:Cap_SimpleFAQ_Mid a mr:RoutingCapability ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Mid .
+
+mr:Cap_SimpleFAQ_Large a mr:RoutingCapability ;
+    mr:forTask mr:Task_SimpleFAQ ;
+    mr:usesModel mr:Model_Large .
+
+mr:Cap_OrderTool_Small a mr:RoutingCapability ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Small .
+
+mr:Cap_OrderTool_Mid a mr:RoutingCapability ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Mid .
+
+mr:Cap_OrderTool_Large a mr:RoutingCapability ;
+    mr:forTask mr:Task_OrderTool ;
+    mr:usesModel mr:Model_Large .
+
+mr:Cap_ComplexReasoning_Small a mr:RoutingCapability ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Small .
+
+mr:Cap_ComplexReasoning_Mid a mr:RoutingCapability ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Mid .
+
+mr:Cap_ComplexReasoning_Large a mr:RoutingCapability ;
+    mr:forTask mr:Task_ComplexReasoning ;
+    mr:usesModel mr:Model_Large .

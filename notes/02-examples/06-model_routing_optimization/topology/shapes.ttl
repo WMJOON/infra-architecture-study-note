@@ -1,0 +1,64 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix mr:  <http://example.org/infra/model-routing#> .
+
+# SHACL Shapes: Pure Structural & Referential Integrity
+
+mr:ModelTierShape a sh:NodeShape ;
+    sh:targetClass mr:ModelTier ;
+    sh:property [
+        sh:path mr:modelKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ModelTier must define exactly one modelKey." ;
+    ] ;
+    sh:property [
+        sh:path mr:tierOrder ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+    ] .
+
+mr:TaskTypeShape a sh:NodeShape ;
+    sh:targetClass mr:TaskType ;
+    sh:property [
+        sh:path mr:taskKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "TaskType must define exactly one taskKey." ;
+    ] ;
+    sh:property [
+        sh:path mr:taskOrder ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+    ] .
+
+mr:RoutingCapabilityShape a sh:NodeShape ;
+    sh:targetClass mr:RoutingCapability ;
+    sh:property [
+        sh:path mr:forTask ;
+        sh:class mr:TaskType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path mr:usesModel ;
+        sh:class mr:ModelTier ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+mr:QualityConstraintShape a sh:NodeShape ;
+    sh:targetClass mr:QualityConstraint ;
+    sh:property [
+        sh:path mr:policyKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "QualityConstraint must define exactly one policyKey." ;
+    ] .

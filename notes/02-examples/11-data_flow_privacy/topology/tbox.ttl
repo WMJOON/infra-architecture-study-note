@@ -1,0 +1,99 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix priv: <http://example.org/infra/privacy#> .
+
+# =============================================================================
+# TBox: Personal Data / PII Lineage & External LLM Privacy Governance Ontology
+# =============================================================================
+
+priv:DataAsset a owl:Class ;
+    rdfs:label "Data Asset" ;
+    rdfs:comment "A dataset, field, or record consumed by an AI Agent processing activity." .
+
+priv:DataCategory a owl:Class ;
+    rdfs:label "Data Category" ;
+    rdfs:comment "Classification level of a DataAsset (PII, Sensitive, Public)." .
+
+priv:ProcessingActivity a owl:Class ;
+    rdfs:label "Processing Activity" ;
+    rdfs:comment "Data flow step consuming DataAssets and transmitting them to a Recipient." .
+
+priv:Recipient a owl:Class ;
+    rdfs:label "Recipient" ;
+    rdfs:comment "Target system or third-party vendor receiving data." .
+
+priv:InternalRecipient a owl:Class ;
+    rdfs:subClassOf priv:Recipient ;
+    rdfs:label "Internal Recipient" .
+
+priv:ExternalRecipient a owl:Class ;
+    rdfs:subClassOf priv:Recipient ;
+    rdfs:label "External Recipient" .
+
+priv:ExternalLLM a owl:Class ;
+    rdfs:subClassOf priv:ExternalRecipient ;
+    rdfs:label "External LLM" .
+
+priv:AnalyticsVendor a owl:Class ;
+    rdfs:subClassOf priv:ExternalRecipient ;
+    rdfs:label "External Analytics Vendor" .
+
+priv:TransferRule a owl:Class ;
+    rdfs:label "Transfer Rule" ;
+    rdfs:comment "Governance rule binding a DataCategory and Recipient class to required Safeguards." .
+
+priv:Safeguard a owl:Class ;
+    rdfs:label "Safeguard" ;
+    rdfs:comment "Technical or contractual privacy control." .
+
+priv:MaskingSafeguard a owl:Class ;
+    rdfs:subClassOf priv:Safeguard ;
+    rdfs:label "Masking Safeguard" .
+
+priv:DPASafeguard a owl:Class ;
+    rdfs:subClassOf priv:Safeguard ;
+    rdfs:label "Data Processing Agreement (DPA)" .
+
+priv:EncryptionSafeguard a owl:Class ;
+    rdfs:subClassOf priv:Safeguard ;
+    rdfs:label "Encryption Safeguard" .
+
+# Object Properties
+priv:hasCategory a owl:ObjectProperty ;
+    rdfs:domain priv:DataAsset ;
+    rdfs:range priv:DataCategory .
+
+priv:consumesAsset a owl:ObjectProperty ;
+    rdfs:domain priv:ProcessingActivity ;
+    rdfs:range priv:DataAsset .
+
+priv:sendsTo a owl:ObjectProperty ;
+    rdfs:domain priv:ProcessingActivity ;
+    rdfs:range priv:Recipient .
+
+priv:appliesSafeguard a owl:ObjectProperty ;
+    rdfs:domain priv:ProcessingActivity ;
+    rdfs:range priv:Safeguard .
+
+priv:coveredByDPA a owl:ObjectProperty ;
+    rdfs:domain priv:Recipient ;
+    rdfs:range priv:DPASafeguard .
+
+priv:governedByRule a owl:ObjectProperty ;
+    rdfs:domain priv:ProcessingActivity ;
+    rdfs:range priv:TransferRule .
+
+priv:requiresSafeguardType a owl:ObjectProperty ;
+    rdfs:domain priv:TransferRule ;
+    rdfs:range owl:Class .
+
+# Datatype Properties
+priv:jurisdiction a owl:DatatypeProperty ;
+    rdfs:domain priv:Recipient ;
+    rdfs:range xsd:string .
+
+priv:storageRegion a owl:DatatypeProperty ;
+    rdfs:domain priv:DataAsset ;
+    rdfs:range xsd:string .

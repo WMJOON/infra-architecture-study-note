@@ -1,0 +1,47 @@
+PREFIX priv: <http://example.org/infra/privacy#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Detect unmasked PII/Sensitive flows to external recipients AND external transfers missing a DPA
+SELECT ?activityLabel ?assetLabel ?categoryLabel ?recipientLabel ?jurisdiction ?violationType
+WHERE {
+    {
+        ?act a priv:ProcessingActivity ;
+             rdfs:label ?activityLabel ;
+             priv:consumesAsset ?asset ;
+             priv:sendsTo ?recipient .
+        ?asset rdfs:label ?assetLabel ;
+               priv:hasCategory ?cat .
+        ?cat rdfs:label ?categoryLabel .
+        FILTER (?cat IN (priv:PII, priv:Sensitive))
+        ?recipient a ?recType ;
+                   rdfs:label ?recipientLabel ;
+                   priv:jurisdiction ?jurisdiction .
+        ?recType rdfs:subClassOf* priv:ExternalRecipient .
+        FILTER NOT EXISTS {
+            ?act priv:appliesSafeguard ?sg .
+            ?sg a priv:MaskingSafeguard .
+        }
+        BIND("UNMASKED_PII_EXTERNAL_FLOW" AS ?violationType)
+    }
+    UNION
+    {
+        ?act a priv:ProcessingActivity ;
+             rdfs:label ?activityLabel ;
+             priv:consumesAsset ?asset ;
+             priv:sendsTo ?recipient .
+        ?asset rdfs:label ?assetLabel ;
+               priv:hasCategory ?cat .
+        ?cat rdfs:label ?categoryLabel .
+        FILTER (?cat IN (priv:PII, priv:Sensitive))
+        ?recipient a ?recType ;
+                   rdfs:label ?recipientLabel ;
+                   priv:jurisdiction ?jurisdiction .
+        ?recType rdfs:subClassOf* priv:ExternalRecipient .
+        FILTER NOT EXISTS {
+            ?recipient priv:coveredByDPA ?dpa .
+            ?dpa a priv:DPASafeguard .
+        }
+        BIND("MISSING_DPA_EXTERNAL_VENDOR" AS ?violationType)
+    }
+}
+ORDER BY ?violationType ?activityLabel ?assetLabel

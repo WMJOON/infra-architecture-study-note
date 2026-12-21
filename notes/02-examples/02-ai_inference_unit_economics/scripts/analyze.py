@@ -1,30 +1,35 @@
 #!/usr/bin/env python3
 """
-Example 02: AI Agent 활동기준원가계산(ABC) 기반 업무 유형별 건당 원가 및 수익성 분석
-- TBox + ABox 로드 -> SHACL 검증 -> SPARQL 추출 -> ABC 건당 원가·공헌이익·매출총이익 산정 -> outputs/report.json
+Example 02: AI Agent Inference Unit Economics (Activity-Based Costing)
+- Topology (RDF/OWL + SHACL): Pure TaskType -> ModelTier -> ActivityDriver -> ToolCall structure
+- External Data (CSV): Task volumes/tokens/escalation (data/task_metrics.csv) & pricing (data/pricing.csv)
+- Computation (NumPy): Unit ABC cost breakdown, Contribution Margin, Gross Margin -> outputs/report.json
 """
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 from pyshacl import validate
 from rdflib import Graph
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ONTOLOGY_DIR = BASE_DIR / "ontology"
+TOPOLOGY_DIR = BASE_DIR / "topology"
+DATA_DIR = BASE_DIR / "data"
 QUERIES_DIR = BASE_DIR / "queries"
 OUTPUTS_DIR = BASE_DIR / "outputs"
 
 
 def load_and_validate() -> tuple[Graph, bool, str]:
     data_graph = Graph()
-    data_graph.parse(ONTOLOGY_DIR / "tbox.ttl", format="turtle")
-    data_graph.parse(ONTOLOGY_DIR / "abox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "tbox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "abox.ttl", format="turtle")
 
     shapes_graph = Graph()
-    shapes_graph.parse(ONTOLOGY_DIR / "shapes.ttl", format="turtle")
+    shapes_graph.parse(TOPOLOGY_DIR / "shapes.ttl", format="turtle")
 
     conforms, _, report_text = validate(
         data_graph,
@@ -35,31 +40,45 @@ def load_and_validate() -> tuple[Graph, bool, str]:
     return data_graph, bool(conforms), str(report_text)
 
 
-def extract_task_rows(data_graph: Graph) -> list[dict[str, Any]]:
+def load_external_data() -> tuple[dict[str, dict[str, float]], dict[tuple[str, str], dict[str, float]]]:
+    task_metrics: dict[str, dict[str, float]] = {}
+    with (DATA_DIR / "task_metrics.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            task_metrics[row["task_key"]] = {
+                "monthly_volume": int(row["monthly_volume"]),
+                "avg_input_tokens": int(row["avg_input_tokens"]),
+                "avg_output_tokens": int(row["avg_output_tokens"]),
+                "infra_overhead_usd": float(row["infra_overhead_usd"]),
+                "escalation_rate": float(row["escalation_rate"]),
+                "escalation_cost_usd": float(row["escalation_cost_usd"]),
+                "unit_revenue_usd": float(row["unit_revenue_usd"]),
+            }
+
+    pricing: dict[tuple[str, str], dict[str, float]] = {}
+    with (DATA_DIR / "pricing.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            key = (row["item_type"], row["item_key"])
+            pricing.setdefault(key, {})[row["metric_key"]] = float(row["value"])
+
+    return task_metrics, pricing
+
+
+def extract_topology_rows(data_graph: Graph) -> list[dict[str, Any]]:
     query_text = (QUERIES_DIR / "01-extract_task_costs.rq").read_text(encoding="utf-8")
     rows: list[dict[str, Any]] = []
     for row in data_graph.query(query_text):
         rows.append(
             {
+                "service_key": str(row.serviceKey),
                 "task_id": str(row.task).split("#")[-1],
+                "task_key": str(row.taskKey),
                 "task_label": str(row.taskLabel),
-                "monthly_volume": int(row.monthlyVolume),
-                "avg_input_tokens": int(row.avgInputTokens),
-                "avg_output_tokens": int(row.avgOutputTokens),
-                "infra_overhead_usd": float(row.infraOverhead),
-                "escalation_rate": float(row.escalationRate),
-                "escalation_cost_usd": float(row.escalationCost),
-                "unit_revenue_usd": float(row.unitRevenue),
+                "model_key": str(row.modelKey),
                 "model_label": str(row.modelLabel),
                 "model_tier": str(row.modelTier),
-                "input_price_per_1m": float(row.inputPrice),
-                "output_price_per_1m": float(row.outputPrice),
-                "active_accounts": int(row.activeAccounts),
-                "monthly_arpu_usd": float(row.monthlyARPU),
-                "fixed_platform_cogs_usd": float(row.fixedPlatformCOGS),
+                "driver_key": str(row.driverKey) if row.driverKey is not None else None,
+                "tool_key": str(row.toolKey) if row.toolKey is not None else None,
                 "tool_label": str(row.toolLabel) if row.toolLabel is not None else None,
-                "tool_cost_per_call_usd": float(row.toolCost) if row.toolCost is not None else 0.0,
-                "calls_per_request": float(row.callsPerReq) if row.callsPerReq is not None else 0.0,
             }
         )
     return rows
@@ -70,89 +89,102 @@ def analyze() -> dict[str, Any]:
     if not conforms:
         raise RuntimeError(f"SHACL validation failed:\n{report_text}")
 
-    rows = extract_task_rows(data_graph)
+    rows = extract_topology_rows(data_graph)
     if not rows:
-        raise RuntimeError("SPARQL query returned no task rows.")
+        raise RuntimeError("SPARQL query returned no task topology rows.")
+
+    task_metrics, pricing = load_external_data()
 
     tasks_map: dict[str, dict[str, Any]] = {}
     service_meta: dict[str, Any] = {}
 
     for r in rows:
+        svc_p = pricing[("service", r["service_key"])]
         service_meta = {
-            "active_accounts": r["active_accounts"],
-            "monthly_arpu_usd": r["monthly_arpu_usd"],
-            "monthly_revenue_from_arpu_usd": round(r["active_accounts"] * r["monthly_arpu_usd"], 2),
-            "fixed_platform_cogs_usd": r["fixed_platform_cogs_usd"],
+            "service_key": r["service_key"],
+            "active_accounts": int(svc_p["active_accounts"]),
+            "monthly_arpu_usd": float(svc_p["monthly_arpu_usd"]),
+            "monthly_revenue_from_arpu_usd": round(svc_p["active_accounts"] * svc_p["monthly_arpu_usd"], 2),
+            "fixed_platform_cogs_usd": float(svc_p["fixed_platform_cogs_usd"]),
         }
+
         tid = r["task_id"]
         if tid not in tasks_map:
+            tm = task_metrics[r["task_key"]]
+            mp = pricing[("model", r["model_key"])]
             llm_cost = (
-                (r["avg_input_tokens"] / 1_000_000.0) * r["input_price_per_1m"]
-                + (r["avg_output_tokens"] / 1_000_000.0) * r["output_price_per_1m"]
+                (tm["avg_input_tokens"] / 1_000_000.0) * mp["input_price_per_1m_usd"]
+                + (tm["avg_output_tokens"] / 1_000_000.0) * mp["output_price_per_1m_usd"]
             )
-            esc_cost = r["escalation_rate"] * r["escalation_cost_usd"]
+            esc_cost = tm["escalation_rate"] * tm["escalation_cost_usd"]
             tasks_map[tid] = {
                 "task_id": tid,
+                "task_key": r["task_key"],
                 "task_label": r["task_label"],
                 "model_tier": r["model_tier"],
                 "model_label": r["model_label"],
-                "monthly_volume": r["monthly_volume"],
-                "avg_input_tokens": r["avg_input_tokens"],
-                "avg_output_tokens": r["avg_output_tokens"],
-                "unit_revenue_usd": r["unit_revenue_usd"],
+                "monthly_volume": int(tm["monthly_volume"]),
+                "avg_input_tokens": int(tm["avg_input_tokens"]),
+                "avg_output_tokens": int(tm["avg_output_tokens"]),
+                "unit_revenue_usd": tm["unit_revenue_usd"],
                 "llm_token_cost_usd": llm_cost,
                 "tool_call_cost_usd": 0.0,
-                "infra_overhead_cost_usd": r["infra_overhead_usd"],
+                "infra_overhead_cost_usd": tm["infra_overhead_usd"],
                 "escalation_expected_cost_usd": esc_cost,
-                "escalation_rate": r["escalation_rate"],
+                "escalation_rate": tm["escalation_rate"],
                 "tools": [],
             }
 
-        if r["tool_label"] is not None:
-            t_cost = r["tool_cost_per_call_usd"] * r["calls_per_request"]
+        if r["tool_key"] is not None and r["driver_key"] is not None:
+            calls_per_req = pricing[("driver", r["driver_key"])]["calls_per_request"]
+            cost_per_call = pricing[("tool", r["tool_key"])]["cost_per_call_usd"]
+            t_cost = cost_per_call * calls_per_req
             tasks_map[tid]["tool_call_cost_usd"] += t_cost
             tasks_map[tid]["tools"].append(
                 {
+                    "tool_key": r["tool_key"],
                     "tool_label": r["tool_label"],
-                    "calls_per_request": r["calls_per_request"],
-                    "cost_per_call_usd": r["tool_cost_per_call_usd"],
+                    "calls_per_request": calls_per_req,
+                    "cost_per_call_usd": cost_per_call,
                     "unit_cost_usd": round(t_cost, 6),
                 }
             )
 
-    total_volume = sum(t["monthly_volume"] for t in tasks_map.values())
-    total_revenue = 0.0
-    total_variable_cost = 0.0
-    total_llm_cost = 0.0
-    total_tool_cost = 0.0
-    total_infra_cost = 0.0
-    total_escalation_cost = 0.0
+    task_list = list(tasks_map.values())
+    volumes = np.array([t["monthly_volume"] for t in task_list], dtype=float)
+    unit_revs = np.array([t["unit_revenue_usd"] for t in task_list], dtype=float)
+    # 4-driver unit cost matrix (n_tasks x 4): [LLM, Tool, Infra, Escalation]
+    driver_matrix = np.array(
+        [
+            [
+                t["llm_token_cost_usd"],
+                t["tool_call_cost_usd"],
+                t["infra_overhead_cost_usd"],
+                t["escalation_expected_cost_usd"],
+            ]
+            for t in task_list
+        ],
+        dtype=float,
+    )
+    unit_totals = driver_matrix.sum(axis=1)
+    driver_monthly_totals = volumes @ driver_matrix  # (4,)
+    total_volume = int(volumes.sum())
+    total_revenue = float(volumes @ unit_revs)
+    total_variable_cost = float(volumes @ unit_totals)
 
     task_results: list[dict[str, Any]] = []
-    for t in tasks_map.values():
-        unit_total = (
-            t["llm_token_cost_usd"]
-            + t["tool_call_cost_usd"]
-            + t["infra_overhead_cost_usd"]
-            + t["escalation_expected_cost_usd"]
-        )
+    for idx, t in enumerate(task_list):
+        unit_total = float(unit_totals[idx])
         unit_cm = t["unit_revenue_usd"] - unit_total
         unit_cm_pct = (unit_cm / t["unit_revenue_usd"]) * 100.0 if t["unit_revenue_usd"] > 0 else 0.0
-
         monthly_rev = t["monthly_volume"] * t["unit_revenue_usd"]
         monthly_var_cost = t["monthly_volume"] * unit_total
         monthly_cm = monthly_rev - monthly_var_cost
 
-        total_revenue += monthly_rev
-        total_variable_cost += monthly_var_cost
-        total_llm_cost += t["monthly_volume"] * t["llm_token_cost_usd"]
-        total_tool_cost += t["monthly_volume"] * t["tool_call_cost_usd"]
-        total_infra_cost += t["monthly_volume"] * t["infra_overhead_cost_usd"]
-        total_escalation_cost += t["monthly_volume"] * t["escalation_expected_cost_usd"]
-
         task_results.append(
             {
                 "task_id": t["task_id"],
+                "task_key": t["task_key"],
                 "task_label": t["task_label"],
                 "model_tier": t["model_tier"],
                 "monthly_volume": t["monthly_volume"],
@@ -172,7 +204,6 @@ def analyze() -> dict[str, Any]:
             }
         )
 
-    # Order tasks by unit_total_cost_usd ascending for clear presentation
     task_results.sort(key=lambda x: x["unit_total_cost_usd"])
 
     contribution_margin = total_revenue - total_variable_cost
@@ -198,10 +229,10 @@ def analyze() -> dict[str, Any]:
             "gross_margin_pct": round(gross_margin_pct, 2),
             "blended_unit_cost_usd": round(total_variable_cost / total_volume, 5),
             "cost_driver_breakdown_usd": {
-                "llm_tokens": round(total_llm_cost, 2),
-                "tool_calls": round(total_tool_cost, 2),
-                "infra_overhead": round(total_infra_cost, 2),
-                "human_escalation": round(total_escalation_cost, 2),
+                "llm_tokens": round(float(driver_monthly_totals[0]), 2),
+                "tool_calls": round(float(driver_monthly_totals[1]), 2),
+                "infra_overhead": round(float(driver_monthly_totals[2]), 2),
+                "human_escalation": round(float(driver_monthly_totals[3]), 2),
             },
         },
         "tasks": task_results,

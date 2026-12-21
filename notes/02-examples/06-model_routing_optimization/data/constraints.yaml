@@ -1,0 +1,23 @@
+models:
+  small:
+    cost_per_request_usd: 0.001
+    monthly_quota_cap: 600000
+  mid:
+    cost_per_request_usd: 0.004
+    monthly_quota_cap: 500000
+  large:
+    cost_per_request_usd: 0.015
+    monthly_quota_cap: 1000000
+
+tasks:
+  simple_faq:
+    monthly_demand: 500000
+  order_tool:
+    monthly_demand: 350000
+  complex_reasoning:
+    monthly_demand: 150000
+
+policies:
+  production_routing_sla:
+    min_overall_success_rate: 0.92
+    max_avg_latency_sec: 1.50

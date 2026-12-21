@@ -1,0 +1,103 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix iam:  <http://example.org/infra/iam#> .
+
+# =============================================================================
+# TBox: AI Agent Delegation & Least-Privilege IAM Ontology
+# Chain: Principal -> Mandate -> Actor (AIAgent) -> Credential -> Action -> Resource
+# =============================================================================
+
+iam:Principal a owl:Class ;
+    rdfs:label "Principal" ;
+    rdfs:comment "Human owner or organizational authority delegating a Mandate to an AI Agent." .
+
+iam:Mandate a owl:Class ;
+    rdfs:label "Mandate" ;
+    rdfs:comment "Formal delegation scope specifying which Actions an Actor is authorized to perform." .
+
+iam:Actor a owl:Class ;
+    rdfs:label "Actor" ;
+    rdfs:comment "An entity executing actions using credentials." .
+
+iam:AIAgent a owl:Class ;
+    rdfs:subClassOf iam:Actor ;
+    rdfs:label "AI Agent" ;
+    rdfs:comment "Autonomous AI Agent operating under a delegated Mandate." .
+
+iam:Credential a owl:Class ;
+    rdfs:label "Credential" ;
+    rdfs:comment "Authentication artifact held by an Actor that grants technical Actions." .
+
+iam:WorkloadIdentity a owl:Class ;
+    rdfs:subClassOf iam:Credential ;
+    rdfs:label "Workload Identity" ;
+    rdfs:comment "Short-lived federated identity token (OIDC/SPIFFE, TTL <= 24h)." .
+
+iam:StaticAPIKey a owl:Class ;
+    rdfs:subClassOf iam:Credential ;
+    rdfs:label "Static API Key" ;
+    rdfs:comment "Long-lived static secret key (discouraged for AI Agents)." .
+
+iam:Action a owl:Class ;
+    rdfs:label "Action" ;
+    rdfs:comment "Operation performed against a Resource." .
+
+iam:Resource a owl:Class ;
+    rdfs:label "Resource" ;
+    rdfs:comment "Protected backend system, database, or API." .
+
+iam:ApprovalGate a owl:Class ;
+    rdfs:label "Approval Gate" ;
+    rdfs:comment "Human-in-the-loop (HITL) approval checkpoint for high-impact actions." .
+
+# Object Properties
+iam:grantedBy a owl:ObjectProperty ;
+    rdfs:domain iam:Mandate ;
+    rdfs:range iam:Principal .
+
+iam:delegatedTo a owl:ObjectProperty ;
+    rdfs:domain iam:Mandate ;
+    rdfs:range iam:Actor .
+
+iam:allowsAction a owl:ObjectProperty ;
+    rdfs:domain iam:Mandate ;
+    rdfs:range iam:Action .
+
+iam:usesCredential a owl:ObjectProperty ;
+    rdfs:domain iam:Actor ;
+    rdfs:range iam:Credential .
+
+iam:grantsAction a owl:ObjectProperty ;
+    rdfs:domain iam:Credential ;
+    rdfs:range iam:Action .
+
+iam:targetsResource a owl:ObjectProperty ;
+    rdfs:domain iam:Action ;
+    rdfs:range iam:Resource .
+
+iam:protectedByGate a owl:ObjectProperty ;
+    rdfs:domain iam:Action ;
+    rdfs:range iam:ApprovalGate .
+
+# Datatype Properties
+iam:ttlHours a owl:DatatypeProperty ;
+    rdfs:domain iam:Credential ;
+    rdfs:range xsd:integer .
+
+iam:amountLimitUsd a owl:DatatypeProperty ;
+    rdfs:domain iam:Action ;
+    rdfs:range xsd:decimal .
+
+iam:riskLevel a owl:DatatypeProperty ;
+    rdfs:domain iam:Action ;
+    rdfs:range xsd:string .
+
+iam:resourceSensitivity a owl:DatatypeProperty ;
+    rdfs:domain iam:Resource ;
+    rdfs:range xsd:string .
+
+iam:approverRole a owl:DatatypeProperty ;
+    rdfs:domain iam:ApprovalGate ;
+    rdfs:range xsd:string .

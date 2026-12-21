@@ -171,5 +171,163 @@
       "clusters_at_10m": 2,
       "monthly_saving_at_10m_usd": 2920.0
     }
-  ]
+  ],
+  "integrated_network_compute_bep": {
+    "compute_only": {
+      "label": "Compute-Only (네트워크 비용 제외)",
+      "api_network_monthly_at_10m_usd": 0.0,
+      "gpu_network_monthly_at_10m_usd": 0.0,
+      "api_total_variable_per_req_usd": 0.003,
+      "gpu_total_variable_per_req_usd": 0.0002,
+      "single_cluster_bep_requests_per_month": 5357143,
+      "single_cluster_bep_billions_tokens": 10.714,
+      "bep_shift_vs_compute_only_req": 0,
+      "bep_shift_vs_compute_only_pct": 0.0,
+      "utilization_sensitivity": [
+        {
+          "utilization_pct": 40,
+          "effective_capacity_per_cluster_req": 4800000,
+          "bep_clusters_required": 2,
+          "bep_fixed_cost_usd": 25080.0,
+          "bep_requests_per_month": 8957143,
+          "bep_tokens_per_month": 17914286000,
+          "bep_billions_tokens_per_month": 17.914,
+          "monthly_cost_at_10m_api_usd": 30000.0,
+          "monthly_cost_at_10m_gpu_usd": 37160.0,
+          "clusters_at_10m": 3,
+          "monthly_saving_at_10m_usd": -7160.0
+        },
+        {
+          "utilization_pct": 60,
+          "effective_capacity_per_cluster_req": 7200000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15000.0,
+          "bep_requests_per_month": 5357143,
+          "bep_tokens_per_month": 10714286000,
+          "bep_billions_tokens_per_month": 10.714,
+          "monthly_cost_at_10m_api_usd": 30000.0,
+          "monthly_cost_at_10m_gpu_usd": 27080.0,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 2920.0
+        },
+        {
+          "utilization_pct": 80,
+          "effective_capacity_per_cluster_req": 9600000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15000.0,
+          "bep_requests_per_month": 5357143,
+          "bep_tokens_per_month": 10714286000,
+          "bep_billions_tokens_per_month": 10.714,
+          "monthly_cost_at_10m_api_usd": 30000.0,
+          "monthly_cost_at_10m_gpu_usd": 27080.0,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 2920.0
+        }
+      ]
+    },
+    "api_nat_vs_gpu_selfhost": {
+      "label": "Integrated: API(NAT Baseline) vs GPU(Self-Hosted Net)",
+      "api_network_monthly_at_10m_usd": 7314.8,
+      "gpu_network_monthly_at_10m_usd": 214.4,
+      "api_total_variable_per_req_usd": 0.003725,
+      "gpu_total_variable_per_req_usd": 0.00022,
+      "single_cluster_bep_requests_per_month": 4265222,
+      "single_cluster_bep_billions_tokens": 8.53,
+      "bep_shift_vs_compute_only_req": -1091921,
+      "bep_shift_vs_compute_only_pct": -20.38,
+      "utilization_sensitivity": [
+        {
+          "utilization_pct": 40,
+          "effective_capacity_per_cluster_req": 4800000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15014.4,
+          "bep_requests_per_month": 4265222,
+          "bep_tokens_per_month": 8530444000,
+          "bep_billions_tokens_per_month": 8.53,
+          "monthly_cost_at_10m_api_usd": 37314.8,
+          "monthly_cost_at_10m_gpu_usd": 37374.4,
+          "clusters_at_10m": 3,
+          "monthly_saving_at_10m_usd": -59.6
+        },
+        {
+          "utilization_pct": 60,
+          "effective_capacity_per_cluster_req": 7200000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15014.4,
+          "bep_requests_per_month": 4265222,
+          "bep_tokens_per_month": 8530444000,
+          "bep_billions_tokens_per_month": 8.53,
+          "monthly_cost_at_10m_api_usd": 37314.8,
+          "monthly_cost_at_10m_gpu_usd": 27294.4,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 10020.4
+        },
+        {
+          "utilization_pct": 80,
+          "effective_capacity_per_cluster_req": 9600000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15014.4,
+          "bep_requests_per_month": 4265222,
+          "bep_tokens_per_month": 8530444000,
+          "bep_billions_tokens_per_month": 8.53,
+          "monthly_cost_at_10m_api_usd": 37314.8,
+          "monthly_cost_at_10m_gpu_usd": 27294.4,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 10020.4
+        }
+      ]
+    },
+    "api_vpce_vs_gpu_selfhost": {
+      "label": "Integrated: API(Private Endpoint) vs GPU(Self-Hosted Net)",
+      "api_network_monthly_at_10m_usd": 528.8,
+      "gpu_network_monthly_at_10m_usd": 214.4,
+      "api_total_variable_per_req_usd": 0.00305,
+      "gpu_total_variable_per_req_usd": 0.00022,
+      "single_cluster_bep_requests_per_month": 5295266,
+      "single_cluster_bep_billions_tokens": 10.591,
+      "bep_shift_vs_compute_only_req": -61877,
+      "bep_shift_vs_compute_only_pct": -1.16,
+      "utilization_sensitivity": [
+        {
+          "utilization_pct": 40,
+          "effective_capacity_per_cluster_req": 4800000,
+          "bep_clusters_required": 2,
+          "bep_fixed_cost_usd": 25094.4,
+          "bep_requests_per_month": 8857103,
+          "bep_tokens_per_month": 17714206000,
+          "bep_billions_tokens_per_month": 17.714,
+          "monthly_cost_at_10m_api_usd": 30528.8,
+          "monthly_cost_at_10m_gpu_usd": 37374.4,
+          "clusters_at_10m": 3,
+          "monthly_saving_at_10m_usd": -6845.6
+        },
+        {
+          "utilization_pct": 60,
+          "effective_capacity_per_cluster_req": 7200000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15014.4,
+          "bep_requests_per_month": 5295266,
+          "bep_tokens_per_month": 10590532000,
+          "bep_billions_tokens_per_month": 10.591,
+          "monthly_cost_at_10m_api_usd": 30528.8,
+          "monthly_cost_at_10m_gpu_usd": 27294.4,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 3234.4
+        },
+        {
+          "utilization_pct": 80,
+          "effective_capacity_per_cluster_req": 9600000,
+          "bep_clusters_required": 1,
+          "bep_fixed_cost_usd": 15014.4,
+          "bep_requests_per_month": 5295266,
+          "bep_tokens_per_month": 10590532000,
+          "bep_billions_tokens_per_month": 10.591,
+          "monthly_cost_at_10m_api_usd": 30528.8,
+          "monthly_cost_at_10m_gpu_usd": 27294.4,
+          "clusters_at_10m": 2,
+          "monthly_saving_at_10m_usd": 3234.4
+        }
+      ]
+    }
+  }
 }

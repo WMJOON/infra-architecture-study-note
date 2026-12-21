@@ -1,0 +1,169 @@
+{
+  "example": "13-dependency_blast_radius",
+  "shacl_conforms": true,
+  "service_count": 9,
+  "dependency_count": 15,
+  "hard_dependency_count": 6,
+  "soft_dependency_count": 9,
+  "total_platform_hourly_revenue_usd": 32000.0,
+  "top_spof": "AuthService",
+  "spof_analysis": [
+    {
+      "service_key": "AuthService",
+      "criticality_tier": "tier-0",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 3,
+      "hard_dependents": [
+        "APIGateway",
+        "AgentOrchestrator",
+        "OrderAPI"
+      ],
+      "hard_hourly_impact_usd": 32000.0,
+      "hard_hourly_impact_requests": 85000,
+      "degraded_radius_count": 0,
+      "degraded_dependents": [],
+      "degraded_hourly_exposure_usd": 0,
+      "degraded_hourly_exposure_requests": 0
+    },
+    {
+      "service_key": "OrderAPI",
+      "criticality_tier": "tier-1",
+      "is_customer_facing": true,
+      "direct_hourly_revenue_usd": 18000.0,
+      "hard_blast_radius_count": 0,
+      "hard_dependents": [],
+      "hard_hourly_impact_usd": 18000.0,
+      "hard_hourly_impact_requests": 30000,
+      "degraded_radius_count": 1,
+      "degraded_dependents": [
+        "APIGateway"
+      ],
+      "degraded_hourly_exposure_usd": 2000.0,
+      "degraded_hourly_exposure_requests": 10000
+    },
+    {
+      "service_key": "ExternalLLM",
+      "criticality_tier": "tier-1",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 2,
+      "hard_dependents": [
+        "AgentOrchestrator",
+        "LLMGateway"
+      ],
+      "hard_hourly_impact_usd": 12000.0,
+      "hard_hourly_impact_requests": 45000,
+      "degraded_radius_count": 1,
+      "degraded_dependents": [
+        "APIGateway"
+      ],
+      "degraded_hourly_exposure_usd": 2000.0,
+      "degraded_hourly_exposure_requests": 10000
+    },
+    {
+      "service_key": "LLMGateway",
+      "criticality_tier": "tier-1",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 1,
+      "hard_dependents": [
+        "AgentOrchestrator"
+      ],
+      "hard_hourly_impact_usd": 12000.0,
+      "hard_hourly_impact_requests": 45000,
+      "degraded_radius_count": 1,
+      "degraded_dependents": [
+        "APIGateway"
+      ],
+      "degraded_hourly_exposure_usd": 2000.0,
+      "degraded_hourly_exposure_requests": 10000
+    },
+    {
+      "service_key": "VectorDB",
+      "criticality_tier": "tier-1",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 1,
+      "hard_dependents": [
+        "AgentOrchestrator"
+      ],
+      "hard_hourly_impact_usd": 12000.0,
+      "hard_hourly_impact_requests": 45000,
+      "degraded_radius_count": 1,
+      "degraded_dependents": [
+        "APIGateway"
+      ],
+      "degraded_hourly_exposure_usd": 2000.0,
+      "degraded_hourly_exposure_requests": 10000
+    },
+    {
+      "service_key": "AgentOrchestrator",
+      "criticality_tier": "tier-1",
+      "is_customer_facing": true,
+      "direct_hourly_revenue_usd": 12000.0,
+      "hard_blast_radius_count": 0,
+      "hard_dependents": [],
+      "hard_hourly_impact_usd": 12000.0,
+      "hard_hourly_impact_requests": 45000,
+      "degraded_radius_count": 1,
+      "degraded_dependents": [
+        "APIGateway"
+      ],
+      "degraded_hourly_exposure_usd": 2000.0,
+      "degraded_hourly_exposure_requests": 10000
+    },
+    {
+      "service_key": "APIGateway",
+      "criticality_tier": "tier-0",
+      "is_customer_facing": true,
+      "direct_hourly_revenue_usd": 2000.0,
+      "hard_blast_radius_count": 0,
+      "hard_dependents": [],
+      "hard_hourly_impact_usd": 2000.0,
+      "hard_hourly_impact_requests": 10000,
+      "degraded_radius_count": 0,
+      "degraded_dependents": [],
+      "degraded_hourly_exposure_usd": 0,
+      "degraded_hourly_exposure_requests": 0
+    },
+    {
+      "service_key": "AuditLogger",
+      "criticality_tier": "tier-2",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 0,
+      "hard_dependents": [],
+      "hard_hourly_impact_usd": 0.0,
+      "hard_hourly_impact_requests": 0,
+      "degraded_radius_count": 4,
+      "degraded_dependents": [
+        "APIGateway",
+        "AgentOrchestrator",
+        "LLMGateway",
+        "OrderAPI"
+      ],
+      "degraded_hourly_exposure_usd": 32000.0,
+      "degraded_hourly_exposure_requests": 85000
+    },
+    {
+      "service_key": "RedisCache",
+      "criticality_tier": "tier-2",
+      "is_customer_facing": false,
+      "direct_hourly_revenue_usd": 0.0,
+      "hard_blast_radius_count": 0,
+      "hard_dependents": [],
+      "hard_hourly_impact_usd": 0.0,
+      "hard_hourly_impact_requests": 0,
+      "degraded_radius_count": 4,
+      "degraded_dependents": [
+        "APIGateway",
+        "AgentOrchestrator",
+        "LLMGateway",
+        "OrderAPI"
+      ],
+      "degraded_hourly_exposure_usd": 32000.0,
+      "degraded_hourly_exposure_requests": 85000
+    }
+  ]
+}

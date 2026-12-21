@@ -1,0 +1,50 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix cap:  <http://example.org/infra/capacity#> .
+
+# =============================================================================
+# Compute Resource, Workload Profile, and SLA (Parameters in data/workload.yaml)
+# =============================================================================
+
+cap:GPU_Inference_Replica a cap:ComputeResource ;
+    rdfs:label "AI Agent GPU Inference Replica (L40S 48GB)"@en ;
+    cap:resourceKey "gpu_l40s_replica" .
+
+cap:AIAgentPeakWorkload a cap:WorkloadProfile ;
+    rdfs:label "AI Agent Production Peak Workload"@en ;
+    cap:workloadKey "ai_agent_peak_workload" .
+
+cap:ProductionSLA a cap:SLAConstraint ;
+    rdfs:label "AI Agent Production SLA"@en ;
+    cap:slaKey "production_sla" .
+
+# =============================================================================
+# Sizing Candidates (Replica Counts in data/candidates.csv)
+# =============================================================================
+
+cap:Candidate_c8 a cap:SizingCandidate ;
+    rdfs:label "8 GPU Replicas"@en ;
+    cap:candidateKey "candidate_c8" ;
+    cap:usesResource cap:GPU_Inference_Replica ;
+    cap:evaluatesWorkload cap:AIAgentPeakWorkload ;
+    cap:subjectToSLA cap:ProductionSLA .
+
+cap:Candidate_c10 a cap:SizingCandidate ;
+    rdfs:label "10 GPU Replicas"@en ;
+    cap:candidateKey "candidate_c10" ;
+    cap:usesResource cap:GPU_Inference_Replica ;
+    cap:evaluatesWorkload cap:AIAgentPeakWorkload ;
+    cap:subjectToSLA cap:ProductionSLA .
+
+cap:Candidate_c12 a cap:SizingCandidate ;
+    rdfs:label "12 GPU Replicas"@en ;
+    cap:candidateKey "candidate_c12" ;
+    cap:usesResource cap:GPU_Inference_Replica ;
+    cap:evaluatesWorkload cap:AIAgentPeakWorkload ;
+    cap:subjectToSLA cap:ProductionSLA .
+
+cap:Candidate_c14 a cap:SizingCandidate ;
+    rdfs:label "14 GPU Replicas"@en ;
+    cap:candidateKey "candidate_c14" ;
+    cap:usesResource cap:GPU_Inference_Replica ;
+    cap:evaluatesWorkload cap:AIAgentPeakWorkload ;
+    cap:subjectToSLA cap:ProductionSLA .

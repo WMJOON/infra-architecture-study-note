@@ -1,0 +1,91 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix abc:  <http://example.org/infra/abc#> .
+
+<http://example.org/infra/abc>
+    a owl:Ontology ;
+    rdfs:label "AI Agent Inference Unit Economics Topology (TBox)"@en ;
+    rdfs:comment "활동기준원가계산(ABC)의 순수 구조 온톨로지 (단가·트래픽·에스컬레이션 수치는 data/*.csv에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure Only)
+# =============================================================================
+
+abc:ServiceEconomics a owl:Class ;
+    rdfs:label "Service Economics Profile"@en ;
+    rdfs:comment "AI Agent SaaS 서비스 단위(계정 수·ARPU·공통 고정비는 외부 pricing.csv 조인)"@ko .
+
+abc:ModelTier a owl:Class ;
+    rdfs:label "LLM Model Tier"@en ;
+    rdfs:comment "추론에 사용되는 언어 모델 티어(Lite · Mid · Frontier)"@ko .
+
+abc:TaskType a owl:Class ;
+    rdfs:label "AI Agent Task Type"@en ;
+    rdfs:comment "AI Agent가 처리하는 업무 유형(Simple FAQ · Order Inquiry · Complex Claim)"@ko .
+
+abc:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "AI Agent가 업무 수행 중 호출하는 외부 API · Vector RAG · 정책 엔진 도구"@ko .
+
+abc:ActivityDriver a owl:Class ;
+    rdfs:label "Activity Cost Driver"@en ;
+    rdfs:comment "특정 업무 유형과 외부 도구 호출을 연결하는 구조적 활동 동인"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+abc:usesModel a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:ModelTier ;
+    rdfs:label "uses model tier"@en .
+
+abc:hasActivityDriver a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:ActivityDriver ;
+    rdfs:label "has activity driver"@en .
+
+abc:invokesTool a owl:ObjectProperty ;
+    rdfs:domain abc:ActivityDriver ;
+    rdfs:range abc:ToolCall ;
+    rdfs:label "invokes tool"@en .
+
+abc:belongsToService a owl:ObjectProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range abc:ServiceEconomics ;
+    rdfs:label "belongs to service"@en .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Structural Labels Only)
+# =============================================================================
+
+abc:serviceKey a owl:DatatypeProperty ;
+    rdfs:domain abc:ServiceEconomics ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 서비스 식별 키"@ko .
+
+abc:modelKey a owl:DatatypeProperty ;
+    rdfs:domain abc:ModelTier ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 모델 식별 키"@ko .
+
+abc:tierLabel a owl:DatatypeProperty ;
+    rdfs:domain abc:ModelTier ;
+    rdfs:range xsd:string .
+
+abc:taskKey a owl:DatatypeProperty ;
+    rdfs:domain abc:TaskType ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 task_metrics.csv와 조인하는 업무 식별 키"@ko .
+
+abc:toolKey a owl:DatatypeProperty ;
+    rdfs:domain abc:ToolCall ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 도구 식별 키"@ko .
+
+abc:driverKey a owl:DatatypeProperty ;
+    rdfs:domain abc:ActivityDriver ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 활동 동인 식별 키"@ko .

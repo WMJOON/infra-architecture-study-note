@@ -1,0 +1,70 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix bep:  <http://example.org/infra/bep#> .
+
+<http://example.org/infra/bep>
+    a owl:Ontology ;
+    rdfs:label "GPU Cluster vs External LLM API Topology (TBox)"@en ;
+    rdfs:comment "자체 GPU vs 외부 LLM API 대안 비교를 위한 순수 구조 온톨로지 (단가·처리량·가동률·네트워크 비용은 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure Only)
+# =============================================================================
+
+bep:ComputeResource a owl:Class ;
+    rdfs:label "Compute Resource"@en ;
+    rdfs:comment "추론을 수행하는 컴퓨팅 자원(자체 GPU 클러스터 또는 외부 관리형 API 엔드포인트)"@ko .
+
+bep:PricingPlan a owl:Class ;
+    rdfs:label "Pricing Plan"@en ;
+    rdfs:comment "고정비·변동비 과금 플랜(수치는 data/pricing.csv에서 조인)"@ko .
+
+bep:Workload a owl:Class ;
+    rdfs:label "AI Agent Workload"@en ;
+    rdfs:comment "추론 워크로드 프로필(토큰 수·수요 시나리오는 data/scenarios.yaml에서 조인)"@ko .
+
+bep:InfrastructureOption a owl:Class ;
+    rdfs:label "Infrastructure Option"@en ;
+    rdfs:comment "비교 대상 추론 인프라 대안(External API vs Self-Hosted GPU)"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+bep:usesResource a owl:ObjectProperty ;
+    rdfs:domain bep:InfrastructureOption ;
+    rdfs:range bep:ComputeResource .
+
+bep:hasPricingPlan a owl:ObjectProperty ;
+    rdfs:domain bep:InfrastructureOption ;
+    rdfs:range bep:PricingPlan .
+
+bep:servesWorkload a owl:ObjectProperty ;
+    rdfs:domain bep:InfrastructureOption ;
+    rdfs:range bep:Workload .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Structural Classification Only)
+# =============================================================================
+
+bep:optionType a owl:DatatypeProperty ;
+    rdfs:domain bep:InfrastructureOption ;
+    rdfs:range xsd:string ;
+    rdfs:comment "대안 유형 키 (external_api | self_hosted_gpu)"@ko .
+
+bep:resourceKey a owl:DatatypeProperty ;
+    rdfs:domain bep:ComputeResource ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 리소스 키"@ko .
+
+bep:planKey a owl:DatatypeProperty ;
+    rdfs:domain bep:PricingPlan ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 요금제 키"@ko .
+
+bep:workloadKey a owl:DatatypeProperty ;
+    rdfs:domain bep:Workload ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 scenarios.yaml과 조인하는 워크로드 키"@ko .

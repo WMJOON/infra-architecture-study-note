@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
 Example 05: AI Agent Inference Capacity Planning (M/M/c Queueing + Monte Carlo)
-1. Validate ontology (tbox.ttl + abox.ttl) against shapes.ttl via pySHACL.
-2. Extract workload profile, SLA constraints, and sizing candidates via SPARQL.
-3. Compute analytic Erlang-C (M/M/c) queueing metrics at peak traffic.
-4. Run fixed-seed (seed=42) discrete-event Monte Carlo simulation under demand spikes.
-5. Output structured decision report to outputs/report.json.
+- Topology (RDF/OWL + SHACL): Pure SizingCandidate -> ComputeResource / WorkloadProfile / SLAConstraint structure
+- External Data (YAML / CSV): Arrival rates, PAR, service rate, SLA thresholds (data/workload.yaml), replicas (data/candidates.csv)
+- Computation (NumPy): Analytic Erlang-C (M/M/c) + fixed-seed (seed=42) Monte Carlo spike simulation -> outputs/report.json
 """
 
 from __future__ import annotations
 
+import csv
 import heapq
 import json
 import math
@@ -17,22 +16,24 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import yaml
 from pyshacl import validate
 from rdflib import Graph
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-ONTOLOGY_DIR = BASE_DIR / "ontology"
+TOPOLOGY_DIR = BASE_DIR / "topology"
+DATA_DIR = BASE_DIR / "data"
 QUERY_PATH = BASE_DIR / "queries" / "01-extract_workload.rq"
 OUTPUT_PATH = BASE_DIR / "outputs" / "report.json"
 
 
 def load_and_validate() -> tuple[Graph, bool, str]:
     data_graph = Graph()
-    data_graph.parse(ONTOLOGY_DIR / "tbox.ttl", format="turtle")
-    data_graph.parse(ONTOLOGY_DIR / "abox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "tbox.ttl", format="turtle")
+    data_graph.parse(TOPOLOGY_DIR / "abox.ttl", format="turtle")
 
     shapes_graph = Graph()
-    shapes_graph.parse(ONTOLOGY_DIR / "shapes.ttl", format="turtle")
+    shapes_graph.parse(TOPOLOGY_DIR / "shapes.ttl", format="turtle")
 
     conforms, _, results_text = validate(
         data_graph,
@@ -41,6 +42,15 @@ def load_and_validate() -> tuple[Graph, bool, str]:
         abort_on_first=False,
     )
     return data_graph, bool(conforms), str(results_text)
+
+
+def load_external_data() -> tuple[dict[str, Any], dict[str, int]]:
+    workload_cfg = yaml.safe_load((DATA_DIR / "workload.yaml").read_text(encoding="utf-8"))
+    candidates_map: dict[str, int] = {}
+    with (DATA_DIR / "candidates.csv").open(encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            candidates_map[row["candidate_key"]] = int(row["replica_count"])
+    return workload_cfg, candidates_map
 
 
 def erlang_c_metrics(lam: float, mu: float, c: int) -> dict[str, Any]:
@@ -67,7 +77,6 @@ def erlang_c_metrics(lam: float, mu: float, c: int) -> dict[str, Any]:
     mean_service = 1.0 / mu
     mean_total = mean_wait + mean_service
 
-    # Analytic P95 of waiting time Wq in M/M/c: P(Wq > t) = p_wait * exp(-(c*mu - lam)*t)
     if p_wait <= 0.05:
         p95_wait = 0.0
     else:
@@ -101,7 +110,6 @@ def simulate_mmc_with_spikes(
     """
     rng = np.random.default_rng(seed)
 
-    # Determine arrival rate per request block (normal peak vs transient spike)
     n_blocks = math.ceil(n_requests / burst_block_size)
     is_spike_block = rng.random(n_blocks) < spike_prob
     rates = np.repeat(
@@ -113,7 +121,6 @@ def simulate_mmc_with_spikes(
     arrival_times = np.cumsum(inter_arrivals)
     service_times = rng.exponential(scale=1.0 / mu, size=n_requests)
 
-    # Min-heap of server free times
     server_free_times = [0.0] * c
     heapq.heapify(server_free_times)
 
@@ -146,6 +153,7 @@ def run_analysis(seed: int = 42) -> dict[str, Any]:
     if not conforms:
         raise ValueError(f"SHACL validation failed:\n{validation_text}")
 
+    workload_cfg, candidates_map = load_external_data()
     query_str = QUERY_PATH.read_text(encoding="utf-8")
     rows = list(data_graph.query(query_str))
     if not rows:
@@ -156,16 +164,21 @@ def run_analysis(seed: int = 42) -> dict[str, Any]:
     sla_summary: dict[str, float] = {}
 
     for row in rows:
+        cand_key = str(row.candidateKey)
         label = str(row.candidateLabel)
-        c = int(row.replicaCount)
-        unit_cost = float(row.unitCostUSD)
-        mu = float(row.serviceRate)
-        lam_avg = float(row.meanArrivalRate)
-        par = float(row.par)
-        spike_mult = float(row.spikeMultiplier)
-        spike_prob = float(row.spikeProb)
-        max_p95 = float(row.maxP95Latency)
-        max_util = float(row.maxUtilization)
+        c = candidates_map[cand_key]
+        res = workload_cfg["resources"][str(row.resourceKey)]
+        wl = workload_cfg["workloads"][str(row.workloadKey)]
+        sla = workload_cfg["slas"][str(row.slaKey)]
+
+        unit_cost = float(res["unit_monthly_cost_usd"])
+        mu = float(res["service_rate_rps"])
+        lam_avg = float(wl["mean_arrival_rate_rps"])
+        par = float(wl["peak_to_average_ratio"])
+        spike_mult = float(wl["spike_multiplier"])
+        spike_prob = float(wl["spike_probability"])
+        max_p95 = float(sla["max_p95_latency_sec"])
+        max_util = float(sla["max_headroom_utilization"])
 
         lam_peak = lam_avg * par
         workload_summary = {
@@ -201,6 +214,7 @@ def run_analysis(seed: int = 42) -> dict[str, Any]:
 
         candidates_report.append(
             {
+                "candidate_key": cand_key,
                 "label": label,
                 "replicas": c,
                 "monthly_cost_usd": monthly_cost,
@@ -213,6 +227,8 @@ def run_analysis(seed: int = 42) -> dict[str, Any]:
                 },
             }
         )
+
+    candidates_report.sort(key=lambda x: x["replicas"])
 
     feasible = [item for item in candidates_report if item["sla_checks"]["overall_pass"]]
     recommended = min(feasible, key=lambda x: x["monthly_cost_usd"]) if feasible else None

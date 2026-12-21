@@ -1,0 +1,66 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix bep:  <http://example.org/infra/bep#> .
+
+# SHACL Shapes: Pure Structural & Referential Integrity
+
+bep:InfrastructureOptionShape a sh:NodeShape ;
+    sh:targetClass bep:InfrastructureOption ;
+    sh:property [
+        sh:path bep:optionType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "InfrastructureOption must specify exactly one optionType." ;
+    ] ;
+    sh:property [
+        sh:path bep:usesResource ;
+        sh:class bep:ComputeResource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "InfrastructureOption must reference exactly one ComputeResource." ;
+    ] ;
+    sh:property [
+        sh:path bep:hasPricingPlan ;
+        sh:class bep:PricingPlan ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "InfrastructureOption must reference exactly one PricingPlan." ;
+    ] ;
+    sh:property [
+        sh:path bep:servesWorkload ;
+        sh:class bep:Workload ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "InfrastructureOption must reference exactly one Workload." ;
+    ] .
+
+bep:ComputeResourceShape a sh:NodeShape ;
+    sh:targetClass bep:ComputeResource ;
+    sh:property [
+        sh:path bep:resourceKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ComputeResource must define exactly one resourceKey." ;
+    ] .
+
+bep:PricingPlanShape a sh:NodeShape ;
+    sh:targetClass bep:PricingPlan ;
+    sh:property [
+        sh:path bep:planKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "PricingPlan must define exactly one planKey." ;
+    ] .
+
+bep:WorkloadShape a sh:NodeShape ;
+    sh:targetClass bep:Workload ;
+    sh:property [
+        sh:path bep:workloadKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Workload must define exactly one workloadKey." ;
+    ] .

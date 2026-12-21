@@ -1,0 +1,23 @@
+PREFIX dep:  <http://example.org/infra/dependency#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# Extract all services and directed dependencies (hard vs soft)
+SELECT ?callerKey ?calleeKey ?depType ?fallback
+WHERE {
+    ?dep dep:callerService ?caller ;
+         dep:calleeService ?callee .
+    ?caller dep:serviceKey ?callerKey .
+    ?callee dep:serviceKey ?calleeKey .
+    {
+        ?dep a dep:HardDependency .
+        BIND("hard" AS ?depType)
+        BIND("" AS ?fallback)
+    }
+    UNION
+    {
+        ?dep a dep:SoftDependency ;
+             dep:fallbackMechanism ?fallback .
+        BIND("soft" AS ?depType)
+    }
+}
+ORDER BY ?callerKey ?calleeKey ?depType

@@ -1,0 +1,54 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dep:  <http://example.org/infra/dependency#> .
+
+# =============================================================================
+# TBox: AI Agent Platform Service Dependency & Failure Blast Radius Ontology
+# Pure topology (no revenue/request metrics stored in RDF)
+# =============================================================================
+
+dep:Service a owl:Class ;
+    rdfs:label "Service" ;
+    rdfs:comment "Microservice, gateway, datastore, or external API in the AI Agent platform." .
+
+dep:Dependency a owl:Class ;
+    rdfs:label "Dependency" ;
+    rdfs:comment "Directed runtime dependency edge from a callerService to a calleeService." .
+
+dep:HardDependency a owl:Class ;
+    rdfs:subClassOf dep:Dependency ;
+    rdfs:label "Hard Dependency" ;
+    rdfs:comment "Critical dependency whose failure causes hard outage of the callerService." .
+
+dep:SoftDependency a owl:Class ;
+    rdfs:subClassOf dep:Dependency ;
+    rdfs:label "Soft Dependency" ;
+    rdfs:comment "Resilient dependency guarded by a fallback or circuit breaker (causes degradation only)." .
+
+# Object Properties
+dep:callerService a owl:ObjectProperty ;
+    rdfs:domain dep:Dependency ;
+    rdfs:range dep:Service .
+
+dep:calleeService a owl:ObjectProperty ;
+    rdfs:domain dep:Dependency ;
+    rdfs:range dep:Service .
+
+# Datatype Properties
+dep:serviceKey a owl:DatatypeProperty ;
+    rdfs:domain dep:Service ;
+    rdfs:range xsd:string .
+
+dep:criticalityTier a owl:DatatypeProperty ;
+    rdfs:domain dep:Service ;
+    rdfs:range xsd:string .
+
+dep:isCustomerFacing a owl:DatatypeProperty ;
+    rdfs:domain dep:Service ;
+    rdfs:range xsd:boolean .
+
+dep:fallbackMechanism a owl:DatatypeProperty ;
+    rdfs:domain dep:SoftDependency ;
+    rdfs:range xsd:string .

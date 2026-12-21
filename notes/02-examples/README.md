@@ -44,7 +44,7 @@ flowchart TD
 |---|---|---|---|---|---|
 | **01** | [01-network_traffic_cost](01-network_traffic_cost/README.md) | 네트워크 구성별 월간 트래픽 운영 비용 비교 | **중간** | 형상 → Path-Link 행렬 연산 ($C = p^{\top} H^{\top} d + F$) | 완료 |
 | **02** | [02-ai_inference_unit_economics](02-ai_inference_unit_economics/README.md) | AI Agent 업무 유형별 건당 원가 및 수익성 | **낮음** | 활동기준원가계산(ABC) | 완료 |
-| **03** | [03-gpu_vs_external_api](03-gpu_vs_external_api/README.md) | 자체 GPU 추론 서버 vs 외부 API 손익분기점 | **낮음** | 손익분기점(BEP) · 가동률 민감도 | 완료 |
+| **03** | [03-gpu_vs_external_api](03-gpu_vs_external_api/README.md) | 자체 GPU 추론 서버 vs 외부 API 손익분기점 (01↔03 네트워크 통합 BEP 포함) | **낮음** | 손익분기점(BEP) · 가동률·네트워크 민감도 | 완료 |
 | **04** | `04-finops_cost_attribution` | 고객사·기능·Agent별 비용 귀속 및 공헌이익 | **중간** | 집계 · 직접비/공통비 배부 | 예정 |
 
 ### Track B. 성능 및 자원 배분
@@ -61,15 +61,15 @@ flowchart TD
 | No. | 예제 | 핵심 의사결정 | 온톨로지 비중 | 핵심 계산 방식 | 상태 |
 |---|---|---|---|---|---|
 | **09** | [09-network_reachability](09-network_reachability/README.md) | 베스천 우회 및 비인가 접근 경로($R - P$) 탐색 | **높음** | SPARQL · 다중 홉 그래프 도달성 · SHACL | 완료 |
-| **10** | `10-agent_delegation_iam` | AI Agent 최소 권한 및 위임 범위 위반 검증 | **높음** | 정책 추론 · SHACL | 예정 |
-| **11** | `11-data_flow_privacy` | 개인정보의 저장·전송·외부 처리 경로 검증 | **높음** | 데이터 계보 · 제약 검증 | 예정 |
+| **10** | [10-agent_delegation_iam](10-agent_delegation_iam/README.md) | AI Agent 최소 권한 및 위임 범위(Mandate) 위반 검증 | **높음** | 정책 추론 · SPARQL · SHACL | 완료 |
+| **11** | [11-data_flow_privacy](11-data_flow_privacy/README.md) | 개인정보(PII)의 저장·전송·국외 처리 및 DPA 경로 검증 | **높음** | 데이터 계보 · SPARQL · SHACL 제약 검증 | 완료 |
 | **12** | `12-multi_tenant_isolation` | 고객사 간 데이터·실행 환경 격리 위반 검증 | **높음** | 교차 접근 경로 분석 | 예정 |
 
 ### Track D. 운영 안정성 및 품질
 
 | No. | 예제 | 핵심 의사결정 | 온톨로지 비중 | 핵심 계산 방식 | 상태 |
 |---|---|---|---|---|---|
-| **13** | `13-dependency_blast_radius` | 서비스 장애 발생 시 영향 범위 분석 | **높음** | 그래프 탐색 · 장애 전파 | 예정 |
+| **13** | [13-dependency_blast_radius](13-dependency_blast_radius/README.md) | 서비스 장애 발생 시 Hard/Soft 전파 및 SPOF 매출 영향 분석 | **높음** | SPARQL · BFS 그래프 탐색 · 장애 전파 | 완료 |
 | **14** | `14-availability_reliability_cost` | 가용성 목표와 인프라 이중화 비용 결정 | **중간** | 신뢰성 모델 · 몬테카를로 | 예정 |
 | **15** | `15-transaction_consistency` | 분산 업무 처리 실패 및 중복 실행 방지 | **중간** | 상태 전이 · 불변조건 검증 | 예정 |
 | **16** | `16-agent_workflow_optimization` | 실행 이력 기반 비용·품질·속도 개선 | **중간** | 실행 그래프 · 통계 · 최적화 | 예정 |

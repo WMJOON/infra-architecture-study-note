@@ -1,0 +1,133 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dep:  <http://example.org/infra/dependency#> .
+
+# =============================================================================
+# ABox: AI Agent Platform Service Dependency Topology (9 Services, 15 Edges)
+# =============================================================================
+
+# Services (9)
+dep:APIGateway a dep:Service ;
+    rdfs:label "APIGateway" ;
+    dep:serviceKey "APIGateway" ;
+    dep:criticalityTier "tier-0" ;
+    dep:isCustomerFacing true .
+
+dep:AgentOrchestrator a dep:Service ;
+    rdfs:label "AgentOrchestrator" ;
+    dep:serviceKey "AgentOrchestrator" ;
+    dep:criticalityTier "tier-1" ;
+    dep:isCustomerFacing true .
+
+dep:OrderAPI a dep:Service ;
+    rdfs:label "OrderAPI" ;
+    dep:serviceKey "OrderAPI" ;
+    dep:criticalityTier "tier-1" ;
+    dep:isCustomerFacing true .
+
+dep:AuthService a dep:Service ;
+    rdfs:label "AuthService" ;
+    dep:serviceKey "AuthService" ;
+    dep:criticalityTier "tier-0" ;
+    dep:isCustomerFacing false .
+
+dep:LLMGateway a dep:Service ;
+    rdfs:label "LLMGateway" ;
+    dep:serviceKey "LLMGateway" ;
+    dep:criticalityTier "tier-1" ;
+    dep:isCustomerFacing false .
+
+dep:ExternalLLM a dep:Service ;
+    rdfs:label "ExternalLLM" ;
+    dep:serviceKey "ExternalLLM" ;
+    dep:criticalityTier "tier-1" ;
+    dep:isCustomerFacing false .
+
+dep:VectorDB a dep:Service ;
+    rdfs:label "VectorDB" ;
+    dep:serviceKey "VectorDB" ;
+    dep:criticalityTier "tier-1" ;
+    dep:isCustomerFacing false .
+
+dep:RedisCache a dep:Service ;
+    rdfs:label "RedisCache" ;
+    dep:serviceKey "RedisCache" ;
+    dep:criticalityTier "tier-2" ;
+    dep:isCustomerFacing false .
+
+dep:AuditLogger a dep:Service ;
+    rdfs:label "AuditLogger" ;
+    dep:serviceKey "AuditLogger" ;
+    dep:criticalityTier "tier-2" ;
+    dep:isCustomerFacing false .
+
+# Hard Dependencies (6)
+dep:Dep_Gateway_Auth a dep:HardDependency ;
+    dep:callerService dep:APIGateway ;
+    dep:calleeService dep:AuthService .
+
+dep:Dep_Agent_Auth a dep:HardDependency ;
+    dep:callerService dep:AgentOrchestrator ;
+    dep:calleeService dep:AuthService .
+
+dep:Dep_Agent_LLMGateway a dep:HardDependency ;
+    dep:callerService dep:AgentOrchestrator ;
+    dep:calleeService dep:LLMGateway .
+
+dep:Dep_Agent_VectorDB a dep:HardDependency ;
+    dep:callerService dep:AgentOrchestrator ;
+    dep:calleeService dep:VectorDB .
+
+dep:Dep_Order_Auth a dep:HardDependency ;
+    dep:callerService dep:OrderAPI ;
+    dep:calleeService dep:AuthService .
+
+dep:Dep_LLMGateway_ExternalLLM a dep:HardDependency ;
+    dep:callerService dep:LLMGateway ;
+    dep:calleeService dep:ExternalLLM .
+
+# Soft Dependencies with Fallback / Circuit Breaker (9)
+dep:Dep_Gateway_Agent a dep:SoftDependency ;
+    dep:callerService dep:APIGateway ;
+    dep:calleeService dep:AgentOrchestrator ;
+    dep:fallbackMechanism "route-level circuit breaker isolating /agent/* traffic" .
+
+dep:Dep_Gateway_Order a dep:SoftDependency ;
+    dep:callerService dep:APIGateway ;
+    dep:calleeService dep:OrderAPI ;
+    dep:fallbackMechanism "route-level circuit breaker isolating /orders/* traffic" .
+
+dep:Dep_Gateway_Audit a dep:SoftDependency ;
+    dep:callerService dep:APIGateway ;
+    dep:calleeService dep:AuditLogger ;
+    dep:fallbackMechanism "async local ring buffer" .
+
+dep:Dep_Agent_Redis a dep:SoftDependency ;
+    dep:callerService dep:AgentOrchestrator ;
+    dep:calleeService dep:RedisCache ;
+    dep:fallbackMechanism "cache bypass directly to VectorDB and OrderAPI" .
+
+dep:Dep_Agent_Audit a dep:SoftDependency ;
+    dep:callerService dep:AgentOrchestrator ;
+    dep:calleeService dep:AuditLogger ;
+    dep:fallbackMechanism "async dead-letter queue" .
+
+dep:Dep_Order_Redis a dep:SoftDependency ;
+    dep:callerService dep:OrderAPI ;
+    dep:calleeService dep:RedisCache ;
+    dep:fallbackMechanism "direct primary database read" .
+
+dep:Dep_Order_Audit a dep:SoftDependency ;
+    dep:callerService dep:OrderAPI ;
+    dep:calleeService dep:AuditLogger ;
+    dep:fallbackMechanism "async dead-letter queue" .
+
+dep:Dep_LLMGateway_Redis a dep:SoftDependency ;
+    dep:callerService dep:LLMGateway ;
+    dep:calleeService dep:RedisCache ;
+    dep:fallbackMechanism "bypass semantic cache and call ExternalLLM" .
+
+dep:Dep_LLMGateway_Audit a dep:SoftDependency ;
+    dep:callerService dep:LLMGateway ;
+    dep:calleeService dep:AuditLogger ;
+    dep:fallbackMechanism "buffered local file log" .

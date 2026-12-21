@@ -1,0 +1,80 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix iam:  <http://example.org/infra/iam#> .
+
+iam:IAMPrefixes
+    sh:declare [
+        sh:prefix "iam" ;
+        sh:namespace "http://example.org/infra/iam#"^^xsd:anyURI ;
+    ] .
+
+# =============================================================================
+# Core Structural Shapes
+# =============================================================================
+
+iam:MandateShape a sh:NodeShape ;
+    sh:targetClass iam:Mandate ;
+    sh:property [
+        sh:path iam:grantedBy ;
+        sh:class iam:Principal ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Mandate must be granted by exactly one Principal." ;
+    ] ;
+    sh:property [
+        sh:path iam:delegatedTo ;
+        sh:class iam:Actor ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Mandate must be delegated to exactly one Actor." ;
+    ] .
+
+iam:AIAgentShape a sh:NodeShape ;
+    sh:targetClass iam:AIAgent ;
+    sh:property [
+        sh:path iam:usesCredential ;
+        sh:class iam:Credential ;
+        sh:minCount 1 ;
+        sh:message "Every AIAgent must use at least one Credential." ;
+    ] .
+
+# =============================================================================
+# Policy & Governance Shapes
+# =============================================================================
+
+# 1. Credential TTL <= 24 hours & must be WorkloadIdentity (no StaticAPIKey)
+iam:ShortLivedWorkloadIdentityShape a sh:NodeShape ;
+    sh:targetClass iam:Credential ;
+    sh:property [
+        sh:path iam:ttlHours ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:maxInclusive 24 ;
+        sh:message "AI Agent Credential TTL must not exceed 24 hours (short-lived Workload Identity required)." ;
+    ] ;
+    sh:not [
+        sh:class iam:StaticAPIKey ;
+    ] ;
+    sh:message "StaticAPIKey is forbidden for AI Agents; use short-lived WorkloadIdentity instead." .
+
+# 2. High-impact financial actions (amountLimitUsd > 1000) require a human ApprovalGate
+iam:HighImpactFinancialApprovalGateShape a sh:NodeShape ;
+    sh:targetClass iam:Action ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "High-impact financial Action (amountLimitUsd > 1000) must be protected by a human ApprovalGate." ;
+        sh:prefixes iam:IAMPrefixes ;
+        sh:select """
+            SELECT $this ?limit
+            WHERE {
+                $this iam:amountLimitUsd ?limit .
+                FILTER (?limit > 1000)
+                FILTER NOT EXISTS {
+                    $this iam:protectedByGate ?gate .
+                    ?gate a iam:ApprovalGate .
+                }
+            }
+        """ ;
+    ] .

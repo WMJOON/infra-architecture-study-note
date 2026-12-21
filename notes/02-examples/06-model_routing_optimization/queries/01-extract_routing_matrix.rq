@@ -1,25 +1,23 @@
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX mr:   <http://example.org/infra/model-routing#>
 
-SELECT ?taskOrder ?taskLabel ?monthlyDemand ?tierOrder ?modelLabel ?costPerRequest ?quotaCap ?successRate ?latencySec ?minSuccessRate ?maxAvgLatency
+SELECT ?taskKey ?taskLabel ?taskOrder
+       ?modelKey ?modelLabel ?tierOrder
+       ?policyKey
 WHERE {
-    ?perf a mr:RoutingPerformance ;
-          mr:forTask ?task ;
-          mr:usesModel ?model ;
-          mr:successRate ?successRate ;
-          mr:latencySec ?latencySec .
+    ?cap a mr:RoutingCapability ;
+         mr:forTask ?task ;
+         mr:usesModel ?model .
 
-    ?task rdfs:label ?taskLabel ;
-          mr:taskOrder ?taskOrder ;
-          mr:monthlyDemand ?monthlyDemand .
+    ?task mr:taskKey ?taskKey ;
+          rdfs:label ?taskLabel ;
+          mr:taskOrder ?taskOrder .
 
-    ?model rdfs:label ?modelLabel ;
-           mr:tierOrder ?tierOrder ;
-           mr:costPerRequestUSD ?costPerRequest ;
-           mr:monthlyQuotaCap ?quotaCap .
+    ?model mr:modelKey ?modelKey ;
+           rdfs:label ?modelLabel ;
+           mr:tierOrder ?tierOrder .
 
-    ?qc a mr:QualityConstraint ;
-        mr:minOverallSuccessRate ?minSuccessRate ;
-        mr:maxAvgLatencySec ?maxAvgLatency .
+    ?policy a mr:QualityConstraint ;
+            mr:policyKey ?policyKey .
 }
-ORDER BY ASC(?taskOrder) ASC(?tierOrder)
+ORDER BY ?taskOrder ?tierOrder

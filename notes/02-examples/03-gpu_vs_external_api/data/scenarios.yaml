@@ -1,0 +1,36 @@
+workloads:
+  workload_agent_standard:
+    avg_input_tokens_per_req: 1500
+    avg_output_tokens_per_req: 500
+
+demand_levels_req:
+  - 500000
+  - 1000000
+  - 2000000
+  - 3000000
+  - 5000000
+  - 6000000
+  - 7000000
+  - 8000000
+  - 10000000
+  - 15000000
+  - 20000000
+
+utilization_levels:
+  - 0.40
+  - 0.60
+  - 0.80
+
+network_integration_scenarios:
+  - id: compute_only
+    label: "Compute-Only (네트워크 비용 제외)"
+    api_network_key: null
+    gpu_network_key: null
+  - id: api_nat_vs_gpu_selfhost
+    label: "Integrated: API(NAT Baseline) vs GPU(Self-Hosted Net)"
+    api_network_key: net_baseline_nat
+    gpu_network_key: net_self_hosted
+  - id: api_vpce_vs_gpu_selfhost
+    label: "Integrated: API(Private Endpoint) vs GPU(Self-Hosted Net)"
+    api_network_key: net_private_endpoint
+    gpu_network_key: net_self_hosted

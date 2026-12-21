@@ -19,6 +19,7 @@
   },
   "candidates": [
     {
+      "candidate_key": "candidate_c8",
       "label": "8 GPU Replicas",
       "replicas": 8,
       "monthly_cost_usd": 17600.0,
@@ -44,6 +45,7 @@
       }
     },
     {
+      "candidate_key": "candidate_c10",
       "label": "10 GPU Replicas",
       "replicas": 10,
       "monthly_cost_usd": 22000.0,
@@ -69,6 +71,7 @@
       }
     },
     {
+      "candidate_key": "candidate_c12",
       "label": "12 GPU Replicas",
       "replicas": 12,
       "monthly_cost_usd": 26400.0,
@@ -94,6 +97,7 @@
       }
     },
     {
+      "candidate_key": "candidate_c14",
       "label": "14 GPU Replicas",
       "replicas": 14,
       "monthly_cost_usd": 30800.0,

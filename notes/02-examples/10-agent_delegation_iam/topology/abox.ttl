@@ -1,0 +1,102 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix iam:  <http://example.org/infra/iam#> .
+
+# =============================================================================
+# ABox (Misconfigured): Contains 3 Intentional Delegation & IAM Violations
+# (a) SupportAgent holds RefundDelete exceeding SupportMandate scope
+# (b) SupportAgent uses long-lived StaticAPIKey (ttlHours = 720 > 24)
+# (c) HighValueRefund (amountLimitUsd = 5000 > 1000) lacks Human ApprovalGate
+# =============================================================================
+
+# Principals
+iam:OpsDirector a iam:Principal ;
+    rdfs:label "OpsDirector" .
+
+iam:FinanceController a iam:Principal ;
+    rdfs:label "FinanceController" .
+
+# Resources
+iam:TicketDB a iam:Resource ;
+    rdfs:label "TicketDB" ;
+    iam:resourceSensitivity "internal" .
+
+iam:OrderDB a iam:Resource ;
+    rdfs:label "OrderDB" ;
+    iam:resourceSensitivity "confidential" .
+
+iam:BillingLedgerDB a iam:Resource ;
+    rdfs:label "BillingLedgerDB" ;
+    iam:resourceSensitivity "restricted" .
+
+# Approval Gate (defined, but NOT attached to HighValueRefund in misconfigured state)
+iam:FinanceManagerGate a iam:ApprovalGate ;
+    rdfs:label "FinanceManagerGate" ;
+    iam:approverRole "FinanceManager" .
+
+# Actions
+iam:TicketRead a iam:Action ;
+    rdfs:label "TicketRead" ;
+    iam:targetsResource iam:TicketDB ;
+    iam:amountLimitUsd "0"^^xsd:decimal ;
+    iam:riskLevel "low" .
+
+iam:OrderRead a iam:Action ;
+    rdfs:label "OrderRead" ;
+    iam:targetsResource iam:OrderDB ;
+    iam:amountLimitUsd "0"^^xsd:decimal ;
+    iam:riskLevel "low" .
+
+iam:SmallRefund a iam:Action ;
+    rdfs:label "SmallRefund" ;
+    iam:targetsResource iam:BillingLedgerDB ;
+    iam:amountLimitUsd "200"^^xsd:decimal ;
+    iam:riskLevel "medium" .
+
+iam:RefundDelete a iam:Action ;
+    rdfs:label "RefundDelete" ;
+    iam:targetsResource iam:BillingLedgerDB ;
+    iam:amountLimitUsd "0"^^xsd:decimal ;
+    iam:riskLevel "critical" .
+
+# VIOLATION (c): High-impact financial action (> $1,000) missing iam:protectedByGate
+iam:HighValueRefund a iam:Action ;
+    rdfs:label "HighValueRefund" ;
+    iam:targetsResource iam:BillingLedgerDB ;
+    iam:amountLimitUsd "5000"^^xsd:decimal ;
+    iam:riskLevel "high" .
+
+# Credentials
+# VIOLATION (b): Long-lived StaticAPIKey (ttlHours = 720 > 24)
+# VIOLATION (a): Grants RefundDelete outside SupportMandate scope
+iam:Cred_SupportStaticKey a iam:StaticAPIKey ;
+    rdfs:label "Cred_SupportStaticKey" ;
+    iam:ttlHours 720 ;
+    iam:grantsAction iam:TicketRead, iam:OrderRead, iam:SmallRefund, iam:RefundDelete .
+
+iam:Cred_FinanceWorkloadID a iam:WorkloadIdentity ;
+    rdfs:label "Cred_FinanceWorkloadID" ;
+    iam:ttlHours 1 ;
+    iam:grantsAction iam:OrderRead, iam:HighValueRefund .
+
+# AI Agents (Actors)
+iam:SupportAgent a iam:AIAgent ;
+    rdfs:label "SupportAgent" ;
+    iam:usesCredential iam:Cred_SupportStaticKey .
+
+iam:FinanceAgent a iam:AIAgent ;
+    rdfs:label "FinanceAgent" ;
+    iam:usesCredential iam:Cred_FinanceWorkloadID .
+
+# Mandates
+iam:SupportMandate a iam:Mandate ;
+    rdfs:label "SupportMandate" ;
+    iam:grantedBy iam:OpsDirector ;
+    iam:delegatedTo iam:SupportAgent ;
+    iam:allowsAction iam:TicketRead, iam:OrderRead, iam:SmallRefund .
+
+iam:FinanceMandate a iam:Mandate ;
+    rdfs:label "FinanceMandate" ;
+    iam:grantedBy iam:FinanceController ;
+    iam:delegatedTo iam:FinanceAgent ;
+    iam:allowsAction iam:OrderRead, iam:HighValueRefund .

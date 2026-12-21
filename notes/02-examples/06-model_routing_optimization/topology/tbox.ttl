@@ -1,0 +1,68 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mr:   <http://example.org/infra/model-routing#> .
+
+mr:ModelRoutingTopology a owl:Ontology ;
+    rdfs:label "AI Agent Model Routing Topology (TBox)"@en ;
+    rdfs:comment "모델 라우팅 최적화의 순수 구조 온톨로지 (수요·단가·쿼터·성공률·지연·SLA 임계치는 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure Only)
+# =============================================================================
+
+mr:ModelTier a owl:Class ;
+    rdfs:label "Model Tier"@en ;
+    rdfs:comment "LLM 서빙 티어 (Small · Mid · Large)"@ko .
+
+mr:TaskType a owl:Class ;
+    rdfs:label "Task Type"@en ;
+    rdfs:comment "AI Agent 업무 유형 (Simple FAQ · Order/Tool · Complex Reasoning)"@ko .
+
+mr:RoutingCapability a owl:Class ;
+    rdfs:label "Routing Capability Link"@en ;
+    rdfs:comment "특정 업무 유형을 특정 모델 티어로 라우팅할 수 있는 허용 경로 구조"@ko .
+
+mr:QualityConstraint a owl:Class ;
+    rdfs:label "Quality Constraint Policy"@en ;
+    rdfs:comment "전역 품질(성공률) 및 지연시간 SLA 정책 유형"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+mr:forTask a owl:ObjectProperty ;
+    rdfs:domain mr:RoutingCapability ;
+    rdfs:range mr:TaskType .
+
+mr:usesModel a owl:ObjectProperty ;
+    rdfs:domain mr:RoutingCapability ;
+    rdfs:range mr:ModelTier .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Structural Ordering Only)
+# =============================================================================
+
+mr:modelKey a owl:DatatypeProperty ;
+    rdfs:domain mr:ModelTier ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 routing_matrix.csv / constraints.yaml 조인용 모델 키"@ko .
+
+mr:tierOrder a owl:DatatypeProperty ;
+    rdfs:domain mr:ModelTier ;
+    rdfs:range xsd:integer .
+
+mr:taskKey a owl:DatatypeProperty ;
+    rdfs:domain mr:TaskType ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 routing_matrix.csv / constraints.yaml 조인용 업무 키"@ko .
+
+mr:taskOrder a owl:DatatypeProperty ;
+    rdfs:domain mr:TaskType ;
+    rdfs:range xsd:integer .
+
+mr:policyKey a owl:DatatypeProperty ;
+    rdfs:domain mr:QualityConstraint ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 constraints.yaml 조인용 SLA 정책 키"@ko .

@@ -1,0 +1,63 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix cap:  <http://example.org/infra/capacity#> .
+
+# SHACL Shapes: Pure Structural & Referential Integrity
+
+cap:ComputeResourceShape a sh:NodeShape ;
+    sh:targetClass cap:ComputeResource ;
+    sh:property [
+        sh:path cap:resourceKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "ComputeResource must define exactly one resourceKey." ;
+    ] .
+
+cap:WorkloadProfileShape a sh:NodeShape ;
+    sh:targetClass cap:WorkloadProfile ;
+    sh:property [
+        sh:path cap:workloadKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "WorkloadProfile must define exactly one workloadKey." ;
+    ] .
+
+cap:SLAConstraintShape a sh:NodeShape ;
+    sh:targetClass cap:SLAConstraint ;
+    sh:property [
+        sh:path cap:slaKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "SLAConstraint must define exactly one slaKey." ;
+    ] .
+
+cap:SizingCandidateShape a sh:NodeShape ;
+    sh:targetClass cap:SizingCandidate ;
+    sh:property [
+        sh:path cap:candidateKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "SizingCandidate must define exactly one candidateKey." ;
+    ] ;
+    sh:property [
+        sh:path cap:usesResource ;
+        sh:class cap:ComputeResource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cap:evaluatesWorkload ;
+        sh:class cap:WorkloadProfile ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cap:subjectToSLA ;
+        sh:class cap:SLAConstraint ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
