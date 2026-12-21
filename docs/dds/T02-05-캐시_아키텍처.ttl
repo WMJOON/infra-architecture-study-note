@@ -782,7 +782,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-05/t29-r2-c3> a dds:Component ;
-    dds:hasContent "임베딩 벡터 코사인 유사도 (예: $\\ge 0.95$)"@ko ;
+    dds:hasContent "임베딩 벡터 코사인 유사도 (예: `≥ 0.95`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -855,7 +855,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-05/t29-r4-c4> a dds:Component ;
-    dds:hasContent "토큰 생성 시 이전 토큰 재계산($O(n^2) \\rightarrow O(n)$) 방지"@ko ;
+    dds:hasContent "토큰 생성 시 이전 토큰 재계산(`O(n²) → O(n)`) 방지"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
