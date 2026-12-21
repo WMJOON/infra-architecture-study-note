@@ -11,7 +11,8 @@
 ```text
 infra-architecture-study-note/
 ├── docs/
-│   └── 01-학습_로드맵.md               # 26편 전체 커리큘럼 로드맵
+│   ├── 01-학습_로드맵.md               # 26편 전체 커리큘럼 로드맵
+│   └── dds/                            # DDS Turtle ABox + SHACL 검증 결과 (23/23 PASS)
 └── notes/
     ├── 01-concepts/
     │   ├── 01-network_security/        # Track 1. 네트워크 · 보안 아키텍처 (14편 완료)
@@ -28,6 +29,7 @@ infra-architecture-study-note/
 | **개념 노트** | [notes/01-concepts/README.md](notes/01-concepts/README.md) | Track 1(네트워크·보안 14편) + Track 2(시스템 아키텍처 1편 완료 / 12편 계획) |
 | **꼬리 질문** | [notes/04-questions/README.md](notes/04-questions/README.md) | 베스천 우회 경로 등 실무 의문점 Q&A |
 | **학습 로드맵** | [docs/01-학습_로드맵.md](docs/01-학습_로드맵.md) | 26편 전체 학습 순서와 핵심 질문 |
+| **구조화 검증** | [docs/dds/구조화_결과.md](docs/dds/구조화_결과.md) | 전 문서 DDS(RDF/Turtle) 변환 및 SHACL 검증 결과 (`23/23 PASS`) |
 
 ---
 

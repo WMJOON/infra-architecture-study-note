@@ -1,0 +1,1064 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t02-01 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t02-01/p1>,
+        <https://example.org/data/component/ia-t02-01/s12>,
+        <https://example.org/data/component/ia-t02-01/s16>,
+        <https://example.org/data/component/ia-t02-01/s2>,
+        <https://example.org/data/component/ia-t02-01/s22>,
+        <https://example.org/data/component/ia-t02-01/s27>,
+        <https://example.org/data/component/ia-t02-01/s34>,
+        <https://example.org/data/component/ia-t02-01/s5>,
+        <https://example.org/data/component/ia-t02-01/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t02-01/code18> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    A["Level 1: System Context"] --> B["Level 2: Container"]
+    B --> C["Level 3: Component"]
+    C --> D["Level 4: Code"]"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-01/code23> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart TD
+    A["고객"] --> B["상담 인터페이스"]
+    B --> C["API Gateway"]
+    C --> D["Agent Orchestrator"]
+    D --> E["의도 분석 (NLU)"]
+    E --> F["업무 정책 검증 (Policy Engine)"]
+    F --> G["Tool Router"]
+    G --> H["FAQ 검색"]
+    G --> I["주문 API"]
+    G --> J["배송 API"]
+    G --> K["LLM"]
+    H --> L["응답 검증 (Response Validator)"]
+    I --> L
+    J --> L
+    K --> L
+    L --> M["최종 응답"]
+    D --> N["실행 기록 (Observability)"]
+    L --> N
+    N --> O["품질 평가"]"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-01/l31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/l31-i1>,
+        <https://example.org/data/component/ia-t02-01/l31-i2>,
+        <https://example.org/data/component/ia-t02-01/l31-i3>,
+        <https://example.org/data/component/ia-t02-01/l31-i4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-01/l31-i1> a dds:Component ;
+    dds:hasContent "**목적함수 (Objective Function):** 전체 추론 비용 최소화"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l31-i2> a dds:Component ;
+    dds:hasContent "**의사결정변수 (Decision Variable):** 모델 티어별 요청 배분량 ($x_{\\text{small}}, x_{\\text{mid}}, x_{\\text{large}}$)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l31-i3> a dds:Component ;
+    dds:hasContent "**제약조건 (Constraint):** 최소 평균 성공률 및 최대 허용 평균 응답 시간"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l31-i4> a dds:Component ;
+    dds:hasContent "**가용 자원 (Resource):** GPU 용량, API 쿼터, 운영 예산"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l35> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/l35-i1>,
+        <https://example.org/data/component/ia-t02-01/l35-i2>,
+        <https://example.org/data/component/ia-t02-01/l35-i3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t02-01/l35-i1> a dds:Component ;
+    dds:hasContent "**원리 (What):** 시스템 아키텍처는 기능적·비기능적 요구사항(FR/NFR)과 10대 품질 속성 사이의 트레이드오프를 구성 요소·관계·제약으로 구체화하는 설계다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l35-i2> a dds:Component ;
+    dds:hasContent "**보는 법 (How):** C4 모델(Context → Container → Component)로 추상화 수준을 나누고, 모든 구성 요소가 요구사항 추적성 표로 설명되는지, 자원·모델 배분은 최적화 관점으로 검증되는지 점검한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/l35-i3> a dds:Component ;
+    dds:hasContent "**함정과 경계 (When / Limit):** NFR 목표(응답 시간·가용성·비용 상한) 없이 기술 스택부터 고르면 과잉 설계나 운영 병목이 발생하며, 요구사항 근거 없는 구성 요소 추가는 복잡도와 장애 지점만 늘린다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t02-01/p1> a dds:Component ;
+    dds:hasContent """---
+title: 01. 시스템 아키텍처 설계 (System Architecture)
+track: Track 2 (시스템 아키텍처 · 분산 설계)
+order: 1
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[Track 1-14 Logging과 Observability](../01-network_security/14-Logging과_Observability.md)"
+estimated_time: 25분
+status: active
+updated: 2026-12-21
+tags: [학습자료, 시스템아키텍처, NFR, 품질속성, C4모델, AICC, 요구사항추적성, 경영과학, 모델라우팅]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p10> a dds:Component ;
+    dds:hasContent "비기능적 요구사항(NFR)은 아키텍처 설계에 특히 큰 영향을 준다. 예를 들어 응답 시간 목표가 `300ms`인지 `3초`인지에 따라 선택할 수 있는 모델, 캐싱 전략, 서버 구성이 완전히 달라진다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p11> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p14> a dds:Component ;
+    dds:hasContent "모든 품질 속성을 동시에 최대화하기는 어렵다. 따라서 아키텍처 설계는 본질적으로 **트레이드오프(Trade-off)** 를 다루는 의사결정이다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p15> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p17> a dds:Component ;
+    dds:hasContent "시스템을 이해관계자에 맞게 설명할 때 사용하는 대표적인 모델이 **C4 Model**이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p20> a dds:Component ;
+    dds:hasContent "여기서 C4의 Container는 Docker Container만을 뜻하지 않는다. 애플리케이션이나 데이터 저장소처럼 **실행 가능한 독립 시스템 단위**를 의미한다. 서비스 기획자·아키텍트는 최소한 **Context, Container, Component** 수준까지 명확히 설명할 수 있어야 한다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p21> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p24> a dds:Component ;
+    dds:hasContent "각 구성 요소가 왜 존재하는지 요구사항과 일대일로 연결해 설명할 수 있어야 한다. 이를 **요구사항 추적성(Requirements Traceability)** 이라고 한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p26> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p28> a dds:Component ;
+    dds:hasContent "시스템 아키텍처의 모델 라우팅과 자원 배분은 **경영과학(Operations Research)** 의 수리적 최적화 문제로 직접 연결된다. 예를 들어 상담 AI에서 모델 티어별 요청을 배분하는 상황을 가정한다 *(수치는 설명용 가상 예시)*."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p3> a dds:Component ;
+    dds:hasContent "> **트랙:** Track 2. 시스템 아키텍처 · 분산 설계 (전체 15편) · **소요 시간:** 약 25분 · **이전:** [Track 1-14 Logging과 Observability](../01-network_security/14-Logging과_Observability.md)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p30> a dds:Component ;
+    dds:hasContent "모든 업무에 고성능 모델을 쓰면 성공률은 높지만 비용과 지연시간이 폭증한다. 반대로 경량 모델만 쓰면 저렴하지만 고객 경험과 업무 성공률이 떨어진다. 이를 최적화 문제로 정식화하면 아래와 같다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p32> a dds:Component ;
+    dds:hasContent "즉 아키텍처는 단순한 기술 구성도를 넘어 **비즈니스 목표와 기술 제약을 결합한 수리적 의사결정 모델**이 된다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p33> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p6> a dds:Component ;
+    dds:hasContent "시스템 아키텍처는 서비스가 요구하는 기능과 품질을 충족하기 위해 **시스템의 구성 요소, 관계, 책임, 제약을 정의하는 일**이다. 기술을 선택하기 전에 먼저 **어떤 문제를 해결하고 어떤 제약을 충족해야 하는지** 정의하는 것이 출발점이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-01/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/p14>,
+        <https://example.org/data/component/ia-t02-01/p15>,
+        <https://example.org/data/component/ia-t02-01/s12-h>,
+        <https://example.org/data/component/ia-t02-01/t13> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s12-h> a dds:Component ;
+    dds:hasContent "1.3 주요 아키텍처 품질 속성 10가지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/code18>,
+        <https://example.org/data/component/ia-t02-01/p17>,
+        <https://example.org/data/component/ia-t02-01/p20>,
+        <https://example.org/data/component/ia-t02-01/p21>,
+        <https://example.org/data/component/ia-t02-01/s16-h>,
+        <https://example.org/data/component/ia-t02-01/t19> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s16-h> a dds:Component ;
+    dds:hasContent "1.4 아키텍처의 추상화 수준: C4 Model"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/p3>,
+        <https://example.org/data/component/ia-t02-01/p4>,
+        <https://example.org/data/component/ia-t02-01/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s2-h> a dds:Component ;
+    dds:hasContent "01. 시스템 아키텍처 설계 (System Architecture)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/code23>,
+        <https://example.org/data/component/ia-t02-01/p24>,
+        <https://example.org/data/component/ia-t02-01/p26>,
+        <https://example.org/data/component/ia-t02-01/s22-h>,
+        <https://example.org/data/component/ia-t02-01/t25> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s22-h> a dds:Component ;
+    dds:hasContent "1.5 AICC 아키텍처 설계 사례와 요구사항 추적성"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/l31>,
+        <https://example.org/data/component/ia-t02-01/p28>,
+        <https://example.org/data/component/ia-t02-01/p30>,
+        <https://example.org/data/component/ia-t02-01/p32>,
+        <https://example.org/data/component/ia-t02-01/p33>,
+        <https://example.org/data/component/ia-t02-01/s27-h>,
+        <https://example.org/data/component/ia-t02-01/t29> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s27-h> a dds:Component ;
+    dds:hasContent "1.6 아키텍처와 경영과학(Operations Research)의 연결"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/l35>,
+        <https://example.org/data/component/ia-t02-01/s34-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s34-h> a dds:Component ;
+    dds:hasContent "1.7 [3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/p6>,
+        <https://example.org/data/component/ia-t02-01/p7>,
+        <https://example.org/data/component/ia-t02-01/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s5-h> a dds:Component ;
+    dds:hasContent "1.1 시스템 아키텍처란 무엇인가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/p10>,
+        <https://example.org/data/component/ia-t02-01/p11>,
+        <https://example.org/data/component/ia-t02-01/s8-h>,
+        <https://example.org/data/component/ia-t02-01/t9> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-01/s8-h> a dds:Component ;
+    dds:hasContent "1.2 기능적 요구사항과 비기능적 요구사항 (FR vs NFR)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-01/t13> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r1>,
+        <https://example.org/data/component/ia-t02-01/t13-r10>,
+        <https://example.org/data/component/ia-t02-01/t13-r11>,
+        <https://example.org/data/component/ia-t02-01/t13-r2>,
+        <https://example.org/data/component/ia-t02-01/t13-r3>,
+        <https://example.org/data/component/ia-t02-01/t13-r4>,
+        <https://example.org/data/component/ia-t02-01/t13-r5>,
+        <https://example.org/data/component/ia-t02-01/t13-r6>,
+        <https://example.org/data/component/ia-t02-01/t13-r7>,
+        <https://example.org/data/component/ia-t02-01/t13-r8>,
+        <https://example.org/data/component/ia-t02-01/t13-r9> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-01/t13-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r1-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r1-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r1-c1> a dds:Component ;
+    dds:hasContent "품질 속성"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r1-c2> a dds:Component ;
+    dds:hasContent "영문"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r1-c3> a dds:Component ;
+    dds:hasContent "핵심 질문"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r10-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r10-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r10-c3> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r10-c1> a dds:Component ;
+    dds:hasContent "**상호운용성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r10-c2> a dds:Component ;
+    dds:hasContent "Interoperability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r10-c3> a dds:Component ;
+    dds:hasContent "다른 시스템과 연동할 수 있는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r11-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r11-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r11-c3> ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r11-c1> a dds:Component ;
+    dds:hasContent "**비용 효율성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r11-c2> a dds:Component ;
+    dds:hasContent "Cost Efficiency"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r11-c3> a dds:Component ;
+    dds:hasContent "투입 자원 대비 충분한 가치를 제공하는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r2-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r2-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r2-c1> a dds:Component ;
+    dds:hasContent "**성능**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r2-c2> a dds:Component ;
+    dds:hasContent "Performance"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r2-c3> a dds:Component ;
+    dds:hasContent "얼마나 빠르게 처리하는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r3-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r3-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r3-c1> a dds:Component ;
+    dds:hasContent "**확장성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r3-c2> a dds:Component ;
+    dds:hasContent "Scalability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r3-c3> a dds:Component ;
+    dds:hasContent "수요 증가에 대응할 수 있는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r4-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r4-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r4-c1> a dds:Component ;
+    dds:hasContent "**가용성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r4-c2> a dds:Component ;
+    dds:hasContent "Availability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r4-c3> a dds:Component ;
+    dds:hasContent "필요한 시점에 사용할 수 있는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r5-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r5-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r5-c1> a dds:Component ;
+    dds:hasContent "**신뢰성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r5-c2> a dds:Component ;
+    dds:hasContent "Reliability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r5-c3> a dds:Component ;
+    dds:hasContent "기대한 대로 지속적으로 동작하는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r6-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r6-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r6-c3> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r6-c1> a dds:Component ;
+    dds:hasContent "**복원력**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r6-c2> a dds:Component ;
+    dds:hasContent "Resilience"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r6-c3> a dds:Component ;
+    dds:hasContent "장애에 대응하고 복구할 수 있는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r7-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r7-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r7-c3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r7-c1> a dds:Component ;
+    dds:hasContent "**보안성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r7-c2> a dds:Component ;
+    dds:hasContent "Security"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r7-c3> a dds:Component ;
+    dds:hasContent "정보와 시스템을 보호하는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r8-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r8-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r8-c3> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r8-c1> a dds:Component ;
+    dds:hasContent "**유지보수성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r8-c2> a dds:Component ;
+    dds:hasContent "Maintainability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r8-c3> a dds:Component ;
+    dds:hasContent "변경 및 수정이 용이한가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t13-r9-c1>,
+        <https://example.org/data/component/ia-t02-01/t13-r9-c2>,
+        <https://example.org/data/component/ia-t02-01/t13-r9-c3> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t13-r9-c1> a dds:Component ;
+    dds:hasContent "**관측 가능성**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r9-c2> a dds:Component ;
+    dds:hasContent "Observability"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t13-r9-c3> a dds:Component ;
+    dds:hasContent "내부 상태와 문제의 원인을 파악할 수 있는가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r1>,
+        <https://example.org/data/component/ia-t02-01/t19-r2>,
+        <https://example.org/data/component/ia-t02-01/t19-r3>,
+        <https://example.org/data/component/ia-t02-01/t19-r4>,
+        <https://example.org/data/component/ia-t02-01/t19-r5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-01/t19-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r1-c1>,
+        <https://example.org/data/component/ia-t02-01/t19-r1-c2>,
+        <https://example.org/data/component/ia-t02-01/t19-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t19-r1-c1> a dds:Component ;
+    dds:hasContent "수준"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r1-c2> a dds:Component ;
+    dds:hasContent "설명 대상"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r1-c3> a dds:Component ;
+    dds:hasContent "AI 서비스 사례"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r2-c1>,
+        <https://example.org/data/component/ia-t02-01/t19-r2-c2>,
+        <https://example.org/data/component/ia-t02-01/t19-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t19-r2-c1> a dds:Component ;
+    dds:hasContent "**Context**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r2-c2> a dds:Component ;
+    dds:hasContent "시스템과 외부 환경의 관계"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r2-c3> a dds:Component ;
+    dds:hasContent "고객, 상담 AI, 주문 관리 시스템"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r3-c1>,
+        <https://example.org/data/component/ia-t02-01/t19-r3-c2>,
+        <https://example.org/data/component/ia-t02-01/t19-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t19-r3-c1> a dds:Component ;
+    dds:hasContent "**Container**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r3-c2> a dds:Component ;
+    dds:hasContent "실행 및 배포 단위"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r3-c3> a dds:Component ;
+    dds:hasContent "Web App, API, Agent, DB"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r4-c1>,
+        <https://example.org/data/component/ia-t02-01/t19-r4-c2>,
+        <https://example.org/data/component/ia-t02-01/t19-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t19-r4-c1> a dds:Component ;
+    dds:hasContent "**Component**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r4-c2> a dds:Component ;
+    dds:hasContent "내부 기능 구성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r4-c3> a dds:Component ;
+    dds:hasContent "NLU, Router, Policy Engine"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t19-r5-c1>,
+        <https://example.org/data/component/ia-t02-01/t19-r5-c2>,
+        <https://example.org/data/component/ia-t02-01/t19-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t19-r5-c1> a dds:Component ;
+    dds:hasContent "**Code**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r5-c2> a dds:Component ;
+    dds:hasContent "실제 구현 구조"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t19-r5-c3> a dds:Component ;
+    dds:hasContent "Class, Function, Module"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r1>,
+        <https://example.org/data/component/ia-t02-01/t25-r2>,
+        <https://example.org/data/component/ia-t02-01/t25-r3>,
+        <https://example.org/data/component/ia-t02-01/t25-r4>,
+        <https://example.org/data/component/ia-t02-01/t25-r5>,
+        <https://example.org/data/component/ia-t02-01/t25-r6>,
+        <https://example.org/data/component/ia-t02-01/t25-r7>,
+        <https://example.org/data/component/ia-t02-01/t25-r8> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-01/t25-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r1-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r1-c1> a dds:Component ;
+    dds:hasContent "요구사항"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r1-c2> a dds:Component ;
+    dds:hasContent "아키텍처 구성 요소"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r2-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r2-c1> a dds:Component ;
+    dds:hasContent "안정적인 외부 요청 수신"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r2-c2> a dds:Component ;
+    dds:hasContent "`API Gateway`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r3-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r3-c1> a dds:Component ;
+    dds:hasContent "업무 흐름 제어"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r3-c2> a dds:Component ;
+    dds:hasContent "`Agent Orchestrator`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r4-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r4-c1> a dds:Component ;
+    dds:hasContent "상담 목적 식별"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r4-c2> a dds:Component ;
+    dds:hasContent "`NLU`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r5-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r5-c1> a dds:Component ;
+    dds:hasContent "잘못된 행위 방지"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r5-c2> a dds:Component ;
+    dds:hasContent "`Policy Engine`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r6-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r6-c2> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r6-c1> a dds:Component ;
+    dds:hasContent "외부 업무 시스템 연동"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r6-c2> a dds:Component ;
+    dds:hasContent "`Tool Router`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r7-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r7-c2> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r7-c1> a dds:Component ;
+    dds:hasContent "답변 정확성 확보"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r7-c2> a dds:Component ;
+    dds:hasContent "`Response Validator`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t25-r8-c1>,
+        <https://example.org/data/component/ia-t02-01/t25-r8-c2> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t25-r8-c1> a dds:Component ;
+    dds:hasContent "실행 이력 분석"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t25-r8-c2> a dds:Component ;
+    dds:hasContent "`Observability`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t29-r1>,
+        <https://example.org/data/component/ia-t02-01/t29-r2>,
+        <https://example.org/data/component/ia-t02-01/t29-r3>,
+        <https://example.org/data/component/ia-t02-01/t29-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-01/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t29-r1-c1>,
+        <https://example.org/data/component/ia-t02-01/t29-r1-c2>,
+        <https://example.org/data/component/ia-t02-01/t29-r1-c3>,
+        <https://example.org/data/component/ia-t02-01/t29-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t29-r1-c1> a dds:Component ;
+    dds:hasContent "모델 유형"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r1-c2> a dds:Component ;
+    dds:hasContent "건당 비용"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r1-c3> a dds:Component ;
+    dds:hasContent "업무 성공률"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r1-c4> a dds:Component ;
+    dds:hasContent "응답 시간"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t29-r2-c1>,
+        <https://example.org/data/component/ia-t02-01/t29-r2-c2>,
+        <https://example.org/data/component/ia-t02-01/t29-r2-c3>,
+        <https://example.org/data/component/ia-t02-01/t29-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t29-r2-c1> a dds:Component ;
+    dds:hasContent "**경량 모델**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r2-c2> a dds:Component ;
+    dds:hasContent "10원"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r2-c3> a dds:Component ;
+    dds:hasContent "80%"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r2-c4> a dds:Component ;
+    dds:hasContent "0.5초"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t29-r3-c1>,
+        <https://example.org/data/component/ia-t02-01/t29-r3-c2>,
+        <https://example.org/data/component/ia-t02-01/t29-r3-c3>,
+        <https://example.org/data/component/ia-t02-01/t29-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t29-r3-c1> a dds:Component ;
+    dds:hasContent "**중형 모델**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r3-c2> a dds:Component ;
+    dds:hasContent "30원"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r3-c3> a dds:Component ;
+    dds:hasContent "92%"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r3-c4> a dds:Component ;
+    dds:hasContent "1.5초"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t29-r4-c1>,
+        <https://example.org/data/component/ia-t02-01/t29-r4-c2>,
+        <https://example.org/data/component/ia-t02-01/t29-r4-c3>,
+        <https://example.org/data/component/ia-t02-01/t29-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t29-r4-c1> a dds:Component ;
+    dds:hasContent "**고성능 모델**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r4-c2> a dds:Component ;
+    dds:hasContent "100원"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r4-c3> a dds:Component ;
+    dds:hasContent "98%"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t29-r4-c4> a dds:Component ;
+    dds:hasContent "4.0초"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r1>,
+        <https://example.org/data/component/ia-t02-01/t9-r2>,
+        <https://example.org/data/component/ia-t02-01/t9-r3>,
+        <https://example.org/data/component/ia-t02-01/t9-r4>,
+        <https://example.org/data/component/ia-t02-01/t9-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t02-01/t9-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r1-c1>,
+        <https://example.org/data/component/ia-t02-01/t9-r1-c2>,
+        <https://example.org/data/component/ia-t02-01/t9-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t9-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r1-c2> a dds:Component ;
+    dds:hasContent "기능적 요구사항 (Functional Requirements)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r1-c3> a dds:Component ;
+    dds:hasContent "비기능적 요구사항 (Non-functional Requirements)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r2-c1>,
+        <https://example.org/data/component/ia-t02-01/t9-r2-c2>,
+        <https://example.org/data/component/ia-t02-01/t9-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t9-r2-c1> a dds:Component ;
+    dds:hasContent "**의미**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r2-c2> a dds:Component ;
+    dds:hasContent "**무엇을** 수행해야 하는가"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r2-c3> a dds:Component ;
+    dds:hasContent "**어떤 수준으로** 수행해야 하는가"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r3-c1>,
+        <https://example.org/data/component/ia-t02-01/t9-r3-c2>,
+        <https://example.org/data/component/ia-t02-01/t9-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t9-r3-c1> a dds:Component ;
+    dds:hasContent "**주문 서비스**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r3-c2> a dds:Component ;
+    dds:hasContent "주문 조회 및 취소"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r3-c3> a dds:Component ;
+    dds:hasContent "응답 시간, 데이터 정합성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r4-c1>,
+        <https://example.org/data/component/ia-t02-01/t9-r4-c2>,
+        <https://example.org/data/component/ia-t02-01/t9-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t9-r4-c1> a dds:Component ;
+    dds:hasContent "**AI 서비스**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r4-c2> a dds:Component ;
+    dds:hasContent "질문에 대한 답변 생성"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r4-c3> a dds:Component ;
+    dds:hasContent "정확도, 추론 비용, 응답 속도"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-01/t9-r5-c1>,
+        <https://example.org/data/component/ia-t02-01/t9-r5-c2>,
+        <https://example.org/data/component/ia-t02-01/t9-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t02-01/t9-r5-c1> a dds:Component ;
+    dds:hasContent "**보안**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r5-c2> a dds:Component ;
+    dds:hasContent "사용자 인증 및 권한 관리"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t02-01/t9-r5-c3> a dds:Component ;
+    dds:hasContent "기밀성, 무결성, 가용성"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+

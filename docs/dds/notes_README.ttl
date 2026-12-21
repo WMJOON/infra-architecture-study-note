@@ -1,0 +1,120 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-notes-readme a dds:Document ;
+    skos:prefLabel "학습 노트 허브 (`notes/`)"@ko ;
+    dds:hasComponent <https://example.org/data/component/ia-notes-readme/p1>,
+        <https://example.org/data/component/ia-notes-readme/s2> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-notes-readme/p1> a dds:Component ;
+    dds:hasContent "> **상위 목차:** [루트 README.md](../README.md) · [학습 로드맵](../docs/01-학습_로드맵.md)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-notes-readme/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/s2-h>,
+        <https://example.org/data/component/ia-notes-readme/t3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-notes-readme/s2-h> a dds:Component ;
+    dds:hasContent "폴더 구성"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-notes-readme/t3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r1>,
+        <https://example.org/data/component/ia-notes-readme/t3-r2>,
+        <https://example.org/data/component/ia-notes-readme/t3-r3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-notes-readme/t3-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r1-c1>,
+        <https://example.org/data/component/ia-notes-readme/t3-r1-c2>,
+        <https://example.org/data/component/ia-notes-readme/t3-r1-c3>,
+        <https://example.org/data/component/ia-notes-readme/t3-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-notes-readme/t3-r1-c1> a dds:Component ;
+    dds:hasContent "폴더"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r1-c2> a dds:Component ;
+    dds:hasContent "규모"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r1-c3> a dds:Component ;
+    dds:hasContent "구성 방식"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r1-c4> a dds:Component ;
+    dds:hasContent "바로가기"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r2-c1>,
+        <https://example.org/data/component/ia-notes-readme/t3-r2-c2>,
+        <https://example.org/data/component/ia-notes-readme/t3-r2-c3>,
+        <https://example.org/data/component/ia-notes-readme/t3-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-notes-readme/t3-r2-c1> a dds:Component ;
+    dds:hasContent "**`01-concepts/`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r2-c2> a dds:Component ;
+    dds:hasContent "2개 트랙 · 15편 완료 (11편 작성 예정)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r2-c3> a dds:Component ;
+    dds:hasContent "네트워크·보안·시스템 아키텍처 원리 · 표 · Mermaid 다이어그램 · 3축 정리"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r2-c4> a dds:Component ;
+    dds:hasContent "[개념 노트 전체 목차](01-concepts/README.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-notes-readme/t3-r3-c1>,
+        <https://example.org/data/component/ia-notes-readme/t3-r3-c2>,
+        <https://example.org/data/component/ia-notes-readme/t3-r3-c3>,
+        <https://example.org/data/component/ia-notes-readme/t3-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-notes-readme/t3-r3-c1> a dds:Component ;
+    dds:hasContent "**`04-questions/`**"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r3-c2> a dds:Component ;
+    dds:hasContent "1편 (지속 추가)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r3-c3> a dds:Component ;
+    dds:hasContent "학습 중 떠오른 꼬리 질문 · 개념 경계 비교 · 실무 보안 의문 Q&A"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-notes-readme/t3-r3-c4> a dds:Component ;
+    dds:hasContent "[꼬리 질문 목록](04-questions/README.md)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+

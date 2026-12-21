@@ -1,0 +1,171 @@
+{
+  "repository": "infra-architecture-study-note",
+  "design_system": "PlanningSystem",
+  "lang": "ko",
+  "total": 23,
+  "pass": 23,
+  "fail": 0,
+  "documents": [
+    {
+      "source": "README.md",
+      "ttl": "docs/dds/README.ttl",
+      "doc_id": "ia-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "docs/01-학습_로드맵.md",
+      "ttl": "docs/dds/01-학습_로드맵.ttl",
+      "doc_id": "ia-doc-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/README.md",
+      "ttl": "docs/dds/notes_README.ttl",
+      "doc_id": "ia-notes-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/README.md",
+      "ttl": "docs/dds/concepts_README.ttl",
+      "doc_id": "ia-concepts-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/README.md",
+      "ttl": "docs/dds/T01_README.ttl",
+      "doc_id": "ia-t01-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/01-IP_주소.md",
+      "ttl": "docs/dds/T01-01-IP_주소.ttl",
+      "doc_id": "ia-t01-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/02-Subnet과_CIDR.md",
+      "ttl": "docs/dds/T01-02-Subnet과_CIDR.ttl",
+      "doc_id": "ia-t01-02",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/03-Port.md",
+      "ttl": "docs/dds/T01-03-Port.ttl",
+      "doc_id": "ia-t01-03",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/04-TCP와_UDP.md",
+      "ttl": "docs/dds/T01-04-TCP와_UDP.ttl",
+      "doc_id": "ia-t01-04",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/05-DNS.md",
+      "ttl": "docs/dds/T01-05-DNS.ttl",
+      "doc_id": "ia-t01-05",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/06-HTTP와_TLS.md",
+      "ttl": "docs/dds/T01-06-HTTP와_TLS.ttl",
+      "doc_id": "ia-t01-06",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/07-Routing.md",
+      "ttl": "docs/dds/T01-07-Routing.ttl",
+      "doc_id": "ia-t01-07",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/08-NAT.md",
+      "ttl": "docs/dds/T01-08-NAT.ttl",
+      "doc_id": "ia-t01-08",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/09-VPC.md",
+      "ttl": "docs/dds/T01-09-VPC.ttl",
+      "doc_id": "ia-t01-09",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/10-Firewall.md",
+      "ttl": "docs/dds/T01-10-Firewall.ttl",
+      "doc_id": "ia-t01-10",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/11-Proxy와_Load_Balancer.md",
+      "ttl": "docs/dds/T01-11-Proxy와_Load_Balancer.ttl",
+      "doc_id": "ia-t01-11",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/12-Bastion과_VPN.md",
+      "ttl": "docs/dds/T01-12-Bastion과_VPN.ttl",
+      "doc_id": "ia-t01-12",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/13-IAM과_Zero_Trust.md",
+      "ttl": "docs/dds/T01-13-IAM과_Zero_Trust.ttl",
+      "doc_id": "ia-t01-13",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/01-network_security/14-Logging과_Observability.md",
+      "ttl": "docs/dds/T01-14-Logging과_Observability.ttl",
+      "doc_id": "ia-t01-14",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/README.md",
+      "ttl": "docs/dds/T02_README.ttl",
+      "doc_id": "ia-t02-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/01-concepts/02-system_architecture/01-시스템_아키텍처_설계.md",
+      "ttl": "docs/dds/T02-01-시스템_아키텍처_설계.ttl",
+      "doc_id": "ia-t02-01",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/04-questions/README.md",
+      "ttl": "docs/dds/questions_README.ttl",
+      "doc_id": "ia-q-readme",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/04-questions/01-베스천_우회_경로와_보안_위험.md",
+      "ttl": "docs/dds/Q01-베스천_우회_경로와_보안_위험.ttl",
+      "doc_id": "ia-q-01",
+      "status": "PASS",
+      "returncode": 0
+    }
+  ]
+}

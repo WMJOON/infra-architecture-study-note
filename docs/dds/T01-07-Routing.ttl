@@ -1,0 +1,1246 @@
+@prefix dds: <https://example.org/ontology/dds#> .
+@prefix design: <https://example.org/data/design/> .
+@prefix doc: <https://example.org/data/doc/> .
+@prefix structure: <https://example.org/data/structure/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+doc:ia-t01-07 a dds:Document ;
+    dds:hasComponent <https://example.org/data/component/ia-t01-07/p1>,
+        <https://example.org/data/component/ia-t01-07/s2>,
+        <https://example.org/data/component/ia-t01-07/s20>,
+        <https://example.org/data/component/ia-t01-07/s25>,
+        <https://example.org/data/component/ia-t01-07/s37>,
+        <https://example.org/data/component/ia-t01-07/s44>,
+        <https://example.org/data/component/ia-t01-07/s48>,
+        <https://example.org/data/component/ia-t01-07/s5>,
+        <https://example.org/data/component/ia-t01-07/s53>,
+        <https://example.org/data/component/ia-t01-07/s8> ;
+    dds:usesDesignSystem design:PlanningSystem .
+
+<https://example.org/data/component/ia-t01-07/code27> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    Internet["인터넷"] <--> IGW["Internet Gateway"]
+    IGW <--> Pub["Public Subnet<br/>0.0.0.0/0 → IGW"]
+    Pub <--> NAT["NAT Gateway"]
+    Priv["Private Subnet<br/>0.0.0.0/0 → NAT GW"] --> NAT
+    Iso["Isolated Subnet<br/>VPC 내부 Local만 존재"]
+    Pub -.->|"10.0.0.0/16 Local"| Priv
+    Priv -.->|"10.0.0.0/16 Local"| Iso"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t01-07/code40> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    Req["네트워크 요청 발생"] --> R["Routing<br/>목적지까지 도달할 경로가 있는가?"]
+    R --> F["Firewall<br/>해당 통신을 허용하는가?"]
+    F --> Dest["목적지 도달"]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t01-07/l34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l34-i1>,
+        <https://example.org/data/component/ia-t01-07/l34-i2>,
+        <https://example.org/data/component/ia-t01-07/l34-i3> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t01-07/l34-i1> a dds:Component ;
+    dds:hasContent "**Public Subnet**: 인터넷 게이트웨이(IGW)로 향하는 경로를 가지므로 외부와 양방향 통신이 가능하다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l34-i2> a dds:Component ;
+    dds:hasContent "**Private Subnet**: NAT Gateway를 경유해 외부 API를 호출(아웃바운드)할 수 있다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l34-i3> a dds:Component ;
+    dds:hasContent "**Isolated Subnet**: 인터넷으로 나가는 기본 경로(`0.0.0.0/0`) 자체를 두지 않아 외부 인터넷과 완전히 격리된다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l50-i1>,
+        <https://example.org/data/component/ia-t01-07/l50-i2>,
+        <https://example.org/data/component/ia-t01-07/l50-i3>,
+        <https://example.org/data/component/ia-t01-07/l50-i4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t01-07/l50-i1> a dds:Component ;
+    dds:hasContent "**Node**: 서버, 서브넷, Gateway"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l50-i2> a dds:Component ;
+    dds:hasContent "**Edge**: 네트워크 연결 경로 (라우팅)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l50-i3> a dds:Component ;
+    dds:hasContent "**Constraint**: 방화벽, 라우팅 및 접근 정책"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l50-i4> a dds:Component ;
+    dds:hasContent "**Reachability**: 특정 시스템에서 다른 시스템으로 실제로 도달할 수 있는지 여부"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l55> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l55-i1>,
+        <https://example.org/data/component/ia-t01-07/l55-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t01-07/l55-i1> a dds:Component ;
+    dds:hasContent "Routing은 라우팅 테이블을 기준으로 패킷의 다음 경로(Target)를 결정하며, 복수 규칙이 일치하면 가장 긴 접두사(**Longest Prefix Match**)를 선택한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l55-i2> a dds:Component ;
+    dds:hasContent "Routing은 경로(연결성)를, Firewall은 허용 여부(접근 통제)를 담당한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l57> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l57-i1>,
+        <https://example.org/data/component/ia-t01-07/l57-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t01-07/l57-i1> a dds:Component ;
+    dds:hasContent "서브넷별 라우팅 테이블에서 `0.0.0.0/0`의 대상이 Internet Gateway(Public), NAT Gateway(Private), 없음(Isolated) 중 무엇인지 확인해 외부 연결성을 판별한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l57-i2> a dds:Component ;
+    dds:hasContent "특정 목적지 IP가 들어왔을 때 `/32` → `/24` → `/16` → `/0` 순으로 Longest Prefix Match를 따라 최종 경로를 추적한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l59> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l59-i1>,
+        <https://example.org/data/component/ia-t01-07/l59-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-t01-07/l59-i1> a dds:Component ;
+    dds:hasContent "라우팅 경로가 있다고 통신이 보장되지 않으며(방화벽 차단 가능), 반대로 방화벽을 열어도 라우팅 경로가 없으면 통신이 실패한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/l59-i2> a dds:Component ;
+    dds:hasContent "정책 문서에 \"베스천 경유\"라고 적어 두어도 실제 그래프 상에 우회 Edge와 허용 Constraint가 남아 있으면 우회 도달 가능성(Reachability)이 열린다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-t01-07/p1> a dds:Component ;
+    dds:hasContent """---
+title: "07. Routing — 네트워크 경로 결정과 도달 가능성 분석"
+track: Track 1 (네트워크 · 보안 아키텍처)
+order: 7
+parent: "../../../docs/01-학습_로드맵.md"
+prev: "[06-HTTP와_TLS](06-HTTP와_TLS.md)"
+next: "[08-NAT](08-NAT.md)"
+estimated_time: "15분"
+status: active
+updated: 2026-12-21
+tags: [인프라, 네트워크, Routing, LongestPrefixMatch, Reachability, Track1]
+---"""@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p11> a dds:Component ;
+    dds:hasContent "예를 들어 목적지가 `10.0.2.20`인 패킷은 두 번째 규칙에 일치하므로 Subnet B 인터페이스로 전달된다. 여기서 `0.0.0.0/0`은 다른 더 구체적인 경로가 없을 때 선택되는 **기본 경로**(Default Route)다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p13> a dds:Component ;
+    dds:hasContent "여러 라우팅 규칙이 동시에 일치할 때는 **가장 긴 접두사**(가장 구체적인 주소 범위)를 가진 경로가 우선 선택된다. 이를 **Longest Prefix Match** 원칙이라 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p14> a dds:Component ;
+    dds:hasContent "다음 라우팅 테이블이 있다고 가정한다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p16> a dds:Component ;
+    dds:hasContent "목적지 IP별로 일치하는 규칙과 최종 선택 경로는 다음과 같다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p18> a dds:Component ;
+    dds:hasContent "> 실제 네트워크에서는 동일한 Prefix 길이를 가진 경로가 복수로 존재할 경우 라우팅 정책, 우선순위(Administrative Distance), 비용(Metric) 등의 추가 기준을 사용한다."@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p19> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p21> a dds:Component ;
+    dds:hasContent "**Default Gateway**는 현재 시스템이 로컬 네트워크에서 직접 전달할 수 없는 외부 네트워크로 통신할 때 사용하는 기본 출입구다. 로컬 서버(예: Mac mini)의 기본 네트워크 설정 예시는 다음과 같다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p23> a dds:Component ;
+    dds:hasContent "같은 네트워크에 속한 `192.168.0.20`과 통신할 때는 로컬 네트워크에서 직접 전달하지만, 다른 네트워크 대역으로 향하는 패킷은 별도의 정적 경로가 없다면 기본 게이트웨이(`192.168.0.1`)로 전달된다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p24> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p26> a dds:Component ;
+    dds:hasContent "AI 서비스를 운영하는 클라우드 VPC에서는 서브넷의 역할에 따라 서로 다른 라우팅 테이블을 연결한다. AWS 환경을 기준으로 세 가지 대표적인 서브넷 구성을 비교하면 다음과 같다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p28> a dds:Component ;
+    dds:hasContent "**Public Subnet**"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p3> a dds:Component ;
+    dds:hasContent "**Routing**(라우팅)은 네트워크에서 데이터가 목적지까지 도달하기 위해 어떤 경로를 거쳐야 하는지 결정하는 과정이다. IP가 목적지의 주소라면, Routing은 그 목적지까지 가는 길을 결정하는 규칙이다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p30> a dds:Component ;
+    dds:hasContent "**Private Subnet**"@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p32> a dds:Component ;
+    dds:hasContent "**Isolated Subnet**"@ko ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p35> a dds:Component ;
+    dds:hasContent "> 단, 라우팅 경로가 존재한다고 해서 실제 통신이 항상 허용되는 것은 아니다. IP 할당, 방화벽, 보안 그룹(Security Group) 등의 조건도 함께 충족해야 한다."@ko ;
+    dds:hasOrder 11 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p36> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p38> a dds:Component ;
+    dds:hasContent "보안 아키텍처를 설계할 때 **Routing**과 **Firewall**은 반드시 구분해야 한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p4> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p41> a dds:Component ;
+    dds:hasContent "> 위 흐름은 개념적인 판단 구조이며, 실제 장비 및 클라우드 구현에 따라 라우팅과 방화벽 검사의 적용 순서는 달라질 수 있다."@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p42> a dds:Component ;
+    dds:hasContent "베스천(Bastion) 우회 문제 역시 이 관점에서 해석할 수 있다. 운영 정책상 베스천을 경유하도록 정했더라도, 별도의 라우팅 경로가 존재하고 방화벽에서도 해당 통신을 허용한다면 베스천을 거치지 않는 우회 접근이 실제로 가능해진다."@ko ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p43> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p46> a dds:Component ;
+    dds:hasContent "인터넷 자체도 수많은 독립 네트워크(AS)가 **BGP**(Border Gateway Protocol) 등을 통해 도달 가능한 네트워크 정보를 교환하며 연결된다. 다만 AI 서비스 기획·아키텍처 관점에서는 BGP 세부 알고리즘보다 라우팅 테이블을 읽고 시스템 간 연결 가능성을 판단하는 역량이 우선이다."@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p47> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p49> a dds:Component ;
+    dds:hasContent "네트워크 라우팅과 보안 통제는 API 의존성이나 실행 제약 그래프 모델링과 동일한 구조를 가진다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p51> a dds:Component ;
+    dds:hasContent "시스템 전체를 이 그래프 모델로 표현하면 정상적인 업무 경로뿐 아니라 의도하지 않은 우회 경로의 존재 여부까지 체계적으로 분석할 수 있다. 결국 네트워크 보안의 핵심 문제 중 하나는 **도달 가능성**(Reachability)을 정확히 통제하는 것이다."@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p52> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p6> a dds:Component ;
+    dds:hasContent "서로 다른 네트워크(서브넷)에 속한 시스템이 통신하려면 일반적으로 **라우터**(Router)를 거쳐야 한다. 라우터는 패킷의 목적지 IP 주소를 확인한 뒤, 자신의 라우팅 테이블을 참조해 해당 패킷을 어느 네트워크 인터페이스 또는 다음 라우터(Next Hop)로 전달할지 결정한다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p7> a dds:Component ;
+    dds:hasContent "---"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/p9> a dds:Component ;
+    dds:hasContent "**라우팅 테이블**(Routing Table)은 목적지 네트워크 범위와 그에 대응하는 다음 경로(Target)를 정의한 표다."@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t01-07/s12> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p13>,
+        <https://example.org/data/component/ia-t01-07/p14>,
+        <https://example.org/data/component/ia-t01-07/p16>,
+        <https://example.org/data/component/ia-t01-07/p18>,
+        <https://example.org/data/component/ia-t01-07/p19>,
+        <https://example.org/data/component/ia-t01-07/s12-h>,
+        <https://example.org/data/component/ia-t01-07/t15>,
+        <https://example.org/data/component/ia-t01-07/t17> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s12-h> a dds:Component ;
+    dds:hasContent "Longest Prefix Match"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p3>,
+        <https://example.org/data/component/ia-t01-07/p4>,
+        <https://example.org/data/component/ia-t01-07/s2-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s2-h> a dds:Component ;
+    dds:hasContent "07. Routing"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p21>,
+        <https://example.org/data/component/ia-t01-07/p23>,
+        <https://example.org/data/component/ia-t01-07/p24>,
+        <https://example.org/data/component/ia-t01-07/s20-h>,
+        <https://example.org/data/component/ia-t01-07/t22> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s20-h> a dds:Component ;
+    dds:hasContent "7.3 Default Gateway"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/code27>,
+        <https://example.org/data/component/ia-t01-07/l34>,
+        <https://example.org/data/component/ia-t01-07/p26>,
+        <https://example.org/data/component/ia-t01-07/p28>,
+        <https://example.org/data/component/ia-t01-07/p30>,
+        <https://example.org/data/component/ia-t01-07/p32>,
+        <https://example.org/data/component/ia-t01-07/p35>,
+        <https://example.org/data/component/ia-t01-07/p36>,
+        <https://example.org/data/component/ia-t01-07/s25-h>,
+        <https://example.org/data/component/ia-t01-07/t29>,
+        <https://example.org/data/component/ia-t01-07/t31>,
+        <https://example.org/data/component/ia-t01-07/t33> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s25-h> a dds:Component ;
+    dds:hasContent "7.4 클라우드 환경에서의 라우팅"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/code40>,
+        <https://example.org/data/component/ia-t01-07/p38>,
+        <https://example.org/data/component/ia-t01-07/p41>,
+        <https://example.org/data/component/ia-t01-07/p42>,
+        <https://example.org/data/component/ia-t01-07/p43>,
+        <https://example.org/data/component/ia-t01-07/s37-h>,
+        <https://example.org/data/component/ia-t01-07/t39> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s37-h> a dds:Component ;
+    dds:hasContent "7.5 Routing과 Firewall의 차이"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p46>,
+        <https://example.org/data/component/ia-t01-07/p47>,
+        <https://example.org/data/component/ia-t01-07/s44-h>,
+        <https://example.org/data/component/ia-t01-07/t45> ;
+    dds:hasOrder 8 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s44-h> a dds:Component ;
+    dds:hasContent "7.6 정적 라우팅과 동적 라우팅"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s48> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l50>,
+        <https://example.org/data/component/ia-t01-07/p49>,
+        <https://example.org/data/component/ia-t01-07/p51>,
+        <https://example.org/data/component/ia-t01-07/p52>,
+        <https://example.org/data/component/ia-t01-07/s48-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s48-h> a dds:Component ;
+    dds:hasContent "7.7 Agentic AI 설계 및 그래프 모델링과의 관계"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p6>,
+        <https://example.org/data/component/ia-t01-07/p7>,
+        <https://example.org/data/component/ia-t01-07/s5-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s5-h> a dds:Component ;
+    dds:hasContent "7.1 라우팅의 기본 구조"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s53> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/s53-h>,
+        <https://example.org/data/component/ia-t01-07/s54>,
+        <https://example.org/data/component/ia-t01-07/s56>,
+        <https://example.org/data/component/ia-t01-07/s58> ;
+    dds:hasOrder 10 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s53-h> a dds:Component ;
+    dds:hasContent "[3축 지식 정리]"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s54> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l55>,
+        <https://example.org/data/component/ia-t01-07/s54-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s54-h> a dds:Component ;
+    dds:hasContent "원리 (What)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s56> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l57>,
+        <https://example.org/data/component/ia-t01-07/s56-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s56-h> a dds:Component ;
+    dds:hasContent "보는 법 (How)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s58> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/l59>,
+        <https://example.org/data/component/ia-t01-07/s58-h> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s58-h> a dds:Component ;
+    dds:hasContent "함정과 경계 (When / Limit)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/p11>,
+        <https://example.org/data/component/ia-t01-07/p9>,
+        <https://example.org/data/component/ia-t01-07/s12>,
+        <https://example.org/data/component/ia-t01-07/s8-h>,
+        <https://example.org/data/component/ia-t01-07/t10> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-07/s8-h> a dds:Component ;
+    dds:hasContent "7.2 Routing Table과 Longest Prefix Match"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-07/t10> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r1>,
+        <https://example.org/data/component/ia-t01-07/t10-r2>,
+        <https://example.org/data/component/ia-t01-07/t10-r3>,
+        <https://example.org/data/component/ia-t01-07/t10-r4>,
+        <https://example.org/data/component/ia-t01-07/t10-r5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t10-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t10-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t10-r1-c1> a dds:Component ;
+    dds:hasContent "목적지 (Destination)"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r1-c2> a dds:Component ;
+    dds:hasContent "다음 경로 (Target)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t10-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t10-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.1.0/24`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r2-c2> a dds:Component ;
+    dds:hasContent "Subnet A 인터페이스"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t10-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t10-r3-c1> a dds:Component ;
+    dds:hasContent "`10.0.2.0/24`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r3-c2> a dds:Component ;
+    dds:hasContent "Subnet B 인터페이스"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t10-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t10-r4-c1> a dds:Component ;
+    dds:hasContent "`172.16.0.0/16`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r4-c2> a dds:Component ;
+    dds:hasContent "VPN Gateway"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t10-r5-c1>,
+        <https://example.org/data/component/ia-t01-07/t10-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t10-r5-c1> a dds:Component ;
+    dds:hasContent "`0.0.0.0/0`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t10-r5-c2> a dds:Component ;
+    dds:hasContent "기본 Gateway"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r1>,
+        <https://example.org/data/component/ia-t01-07/t15-r2>,
+        <https://example.org/data/component/ia-t01-07/t15-r3>,
+        <https://example.org/data/component/ia-t01-07/t15-r4>,
+        <https://example.org/data/component/ia-t01-07/t15-r5> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t15-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t15-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t15-r1-c1> a dds:Component ;
+    dds:hasContent "목적지 범위"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r1-c2> a dds:Component ;
+    dds:hasContent "경로 (Target)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t15-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t15-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.2.20/32`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r2-c2> a dds:Component ;
+    dds:hasContent "특정 서버 전용 경로"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t15-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t15-r3-c1> a dds:Component ;
+    dds:hasContent "`10.0.2.0/24`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r3-c2> a dds:Component ;
+    dds:hasContent "AI 네트워크"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t15-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t15-r4-c1> a dds:Component ;
+    dds:hasContent "`10.0.0.0/8`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r4-c2> a dds:Component ;
+    dds:hasContent "내부 네트워크"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t15-r5-c1>,
+        <https://example.org/data/component/ia-t01-07/t15-r5-c2> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t15-r5-c1> a dds:Component ;
+    dds:hasContent "`0.0.0.0/0`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t15-r5-c2> a dds:Component ;
+    dds:hasContent "기본 Gateway"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r1>,
+        <https://example.org/data/component/ia-t01-07/t17-r2>,
+        <https://example.org/data/component/ia-t01-07/t17-r3>,
+        <https://example.org/data/component/ia-t01-07/t17-r4>,
+        <https://example.org/data/component/ia-t01-07/t17-r5> ;
+    dds:hasOrder 6 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t17-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t17-r1-c2>,
+        <https://example.org/data/component/ia-t01-07/t17-r1-c3>,
+        <https://example.org/data/component/ia-t01-07/t17-r1-c4> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t17-r1-c1> a dds:Component ;
+    dds:hasContent "목적지 IP"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r1-c2> a dds:Component ;
+    dds:hasContent "일치하는 규칙"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r1-c3> a dds:Component ;
+    dds:hasContent "최종 선택 경로"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r1-c4> a dds:Component ;
+    dds:hasContent "선택 근거"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t17-r2-c2>,
+        <https://example.org/data/component/ia-t01-07/t17-r2-c3>,
+        <https://example.org/data/component/ia-t01-07/t17-r2-c4> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t17-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.2.20`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r2-c2> a dds:Component ;
+    dds:hasContent "`/32`, `/24`, `/8`, `/0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r2-c3> a dds:Component ;
+    dds:hasContent "특정 서버 전용 경로"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r2-c4> a dds:Component ;
+    dds:hasContent "가장 긴 Prefix(`/32`) 우선"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t17-r3-c2>,
+        <https://example.org/data/component/ia-t01-07/t17-r3-c3>,
+        <https://example.org/data/component/ia-t01-07/t17-r3-c4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t17-r3-c1> a dds:Component ;
+    dds:hasContent "`10.0.2.45`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r3-c2> a dds:Component ;
+    dds:hasContent "`/24`, `/8`, `/0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r3-c3> a dds:Component ;
+    dds:hasContent "AI 네트워크"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r3-c4> a dds:Component ;
+    dds:hasContent "가장 긴 Prefix(`/24`) 우선"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t17-r4-c2>,
+        <https://example.org/data/component/ia-t01-07/t17-r4-c3>,
+        <https://example.org/data/component/ia-t01-07/t17-r4-c4> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t17-r4-c1> a dds:Component ;
+    dds:hasContent "`10.5.1.10`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r4-c2> a dds:Component ;
+    dds:hasContent "`/8`, `/0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r4-c3> a dds:Component ;
+    dds:hasContent "내부 네트워크"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r4-c4> a dds:Component ;
+    dds:hasContent "가장 긴 Prefix(`/8`) 우선"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t17-r5-c1>,
+        <https://example.org/data/component/ia-t01-07/t17-r5-c2>,
+        <https://example.org/data/component/ia-t01-07/t17-r5-c3>,
+        <https://example.org/data/component/ia-t01-07/t17-r5-c4> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t17-r5-c1> a dds:Component ;
+    dds:hasContent "`8.8.8.8`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r5-c2> a dds:Component ;
+    dds:hasContent "`/0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r5-c3> a dds:Component ;
+    dds:hasContent "기본 Gateway"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t17-r5-c4> a dds:Component ;
+    dds:hasContent "기본 경로(`/0`) 매칭"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t22-r1>,
+        <https://example.org/data/component/ia-t01-07/t22-r2>,
+        <https://example.org/data/component/ia-t01-07/t22-r3>,
+        <https://example.org/data/component/ia-t01-07/t22-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t22-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t22-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t22-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t22-r1-c1> a dds:Component ;
+    dds:hasContent "설정 항목"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r1-c2> a dds:Component ;
+    dds:hasContent "값"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t22-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t22-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t22-r2-c1> a dds:Component ;
+    dds:hasContent "IP 주소"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r2-c2> a dds:Component ;
+    dds:hasContent "`192.168.0.10`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t22-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t22-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t22-r3-c1> a dds:Component ;
+    dds:hasContent "Subnet Mask"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r3-c2> a dds:Component ;
+    dds:hasContent "`255.255.255.0`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t22-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t22-r4-c2> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t22-r4-c1> a dds:Component ;
+    dds:hasContent "Default Gateway"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t22-r4-c2> a dds:Component ;
+    dds:hasContent "`192.168.0.1`"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t29-r1>,
+        <https://example.org/data/component/ia-t01-07/t29-r2>,
+        <https://example.org/data/component/ia-t01-07/t29-r3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t29-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t29-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t29-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t29-r1-c1> a dds:Component ;
+    dds:hasContent "Destination"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29-r1-c2> a dds:Component ;
+    dds:hasContent "Target"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t29-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t29-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t29-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.0.0/16`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29-r2-c2> a dds:Component ;
+    dds:hasContent "Local"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t29-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t29-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t29-r3-c1> a dds:Component ;
+    dds:hasContent "`0.0.0.0/0`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t29-r3-c2> a dds:Component ;
+    dds:hasContent "Internet Gateway"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t31-r1>,
+        <https://example.org/data/component/ia-t01-07/t31-r2>,
+        <https://example.org/data/component/ia-t01-07/t31-r3> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t31-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t31-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t31-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t31-r1-c1> a dds:Component ;
+    dds:hasContent "Destination"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31-r1-c2> a dds:Component ;
+    dds:hasContent "Target"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t31-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t31-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t31-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.0.0/16`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31-r2-c2> a dds:Component ;
+    dds:hasContent "Local"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t31-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t31-r3-c2> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t31-r3-c1> a dds:Component ;
+    dds:hasContent "`0.0.0.0/0`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t31-r3-c2> a dds:Component ;
+    dds:hasContent "NAT Gateway"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t33> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t33-r1>,
+        <https://example.org/data/component/ia-t01-07/t33-r2> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t33-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t33-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t33-r1-c2> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t33-r1-c1> a dds:Component ;
+    dds:hasContent "Destination"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t33-r1-c2> a dds:Component ;
+    dds:hasContent "Target"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t33-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t33-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t33-r2-c2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t33-r2-c1> a dds:Component ;
+    dds:hasContent "`10.0.0.0/16`"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t33-r2-c2> a dds:Component ;
+    dds:hasContent "Local"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t39-r1>,
+        <https://example.org/data/component/ia-t01-07/t39-r2>,
+        <https://example.org/data/component/ia-t01-07/t39-r3>,
+        <https://example.org/data/component/ia-t01-07/t39-r4> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t39-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t39-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t39-r1-c2>,
+        <https://example.org/data/component/ia-t01-07/t39-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t39-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r1-c2> a dds:Component ;
+    dds:hasContent "Routing"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r1-c3> a dds:Component ;
+    dds:hasContent "Firewall"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t39-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t39-r2-c2>,
+        <https://example.org/data/component/ia-t01-07/t39-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t39-r2-c1> a dds:Component ;
+    dds:hasContent "핵심 질문"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r2-c2> a dds:Component ;
+    dds:hasContent "어디로 전달할 것인가?"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r2-c3> a dds:Component ;
+    dds:hasContent "전달을 허용할 것인가?"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t39-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t39-r3-c2>,
+        <https://example.org/data/component/ia-t01-07/t39-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t39-r3-c1> a dds:Component ;
+    dds:hasContent "목적"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r3-c2> a dds:Component ;
+    dds:hasContent "연결성 및 이동 경로 결정"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r3-c3> a dds:Component ;
+    dds:hasContent "트래픽 접근 통제"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t39-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t39-r4-c2>,
+        <https://example.org/data/component/ia-t01-07/t39-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t39-r4-c1> a dds:Component ;
+    dds:hasContent "주요 기준"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r4-c2> a dds:Component ;
+    dds:hasContent "목적지 IP 및 라우팅 정책"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t39-r4-c3> a dds:Component ;
+    dds:hasContent "IP, Port, Protocol 등의 조건"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r1>,
+        <https://example.org/data/component/ia-t01-07/t45-r2>,
+        <https://example.org/data/component/ia-t01-07/t45-r3>,
+        <https://example.org/data/component/ia-t01-07/t45-r4>,
+        <https://example.org/data/component/ia-t01-07/t45-r5> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Table .
+
+<https://example.org/data/component/ia-t01-07/t45-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r1-c1>,
+        <https://example.org/data/component/ia-t01-07/t45-r1-c2>,
+        <https://example.org/data/component/ia-t01-07/t45-r1-c3> ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t45-r1-c1> a dds:Component ;
+    dds:hasContent "구분"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r1-c2> a dds:Component ;
+    dds:hasContent "정적 라우팅 (Static Routing)"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r1-c3> a dds:Component ;
+    dds:hasContent "동적 라우팅 (Dynamic Routing)"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r2-c1>,
+        <https://example.org/data/component/ia-t01-07/t45-r2-c2>,
+        <https://example.org/data/component/ia-t01-07/t45-r2-c3> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t45-r2-c1> a dds:Component ;
+    dds:hasContent "경로 결정"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r2-c2> a dds:Component ;
+    dds:hasContent "관리자가 직접 등록"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r2-c3> a dds:Component ;
+    dds:hasContent "라우터 간 경로 정보 자동 교환"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r3-c1>,
+        <https://example.org/data/component/ia-t01-07/t45-r3-c2>,
+        <https://example.org/data/component/ia-t01-07/t45-r3-c3> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t45-r3-c1> a dds:Component ;
+    dds:hasContent "변경 대응"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r3-c2> a dds:Component ;
+    dds:hasContent "수동 변경"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r3-c3> a dds:Component ;
+    dds:hasContent "장애·토폴로지 변화 시 자동 갱신 가능"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r4-c1>,
+        <https://example.org/data/component/ia-t01-07/t45-r4-c2>,
+        <https://example.org/data/component/ia-t01-07/t45-r4-c3> ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t45-r4-c1> a dds:Component ;
+    dds:hasContent "관리 복잡도"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r4-c2> a dds:Component ;
+    dds:hasContent "소규모 환경에 적합"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r4-c3> a dds:Component ;
+    dds:hasContent "대규모 환경에 적합"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-07/t45-r5-c1>,
+        <https://example.org/data/component/ia-t01-07/t45-r5-c2>,
+        <https://example.org/data/component/ia-t01-07/t45-r5-c3> ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:TableRow .
+
+<https://example.org/data/component/ia-t01-07/t45-r5-c1> a dds:Component ;
+    dds:hasContent "대표 기술"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r5-c2> a dds:Component ;
+    dds:hasContent "고정 라우팅 테이블"@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-t01-07/t45-r5-c3> a dds:Component ;
+    dds:hasContent "OSPF, BGP"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
