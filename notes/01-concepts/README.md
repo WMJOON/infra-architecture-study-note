@@ -13,7 +13,7 @@
 | 1 | [01. IP 주소](01-network_security/01-IP_주소.md) | 공인 IP vs 사설 IP, 대역 분리, 식별자 vs 인증 |
 | 2 | [02. Subnet과 CIDR](01-network_security/02-Subnet과_CIDR.md) | 서브넷 분할, CIDR 계산, 보안 정책 집합 표현 |
 | 3 | [03. Port](01-network_security/03-Port.md) | 주요 포트 번호, Binding(`127.0.0.1` vs `0.0.0.0`), 방화벽 연동 |
-| 4 | [04. TCP와 UDP](01-network_security/04-TCP와_UDP.md) | 3-Way Handshake, 신뢰성 vs 지연시간, AICC 워크로드 매핑 |
+| 4 | [04. TCP와 UDP](01-network_security/04-TCP와_UDP.md) | 3-Way Handshake, 신뢰성 vs 지연시간, AI Agent 워크로드 매핑 |
 | 5 | [05. DNS](01-network_security/05-DNS.md) | 계층 구조, 레코드, TTL, Public vs Private DNS 보안 |
 | 6 | [06. HTTP와 TLS](01-network_security/06-HTTP와_TLS.md) | HTTP 구조·멱등성·상태코드, TLS Handshake, mTLS |
 | 7 | [07. Routing](01-network_security/07-Routing.md) | Routing Table, Longest Prefix Match, 도달 가능성 그래프 |
@@ -29,7 +29,7 @@
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01. 시스템 아키텍처 설계](02-system_architecture/01-시스템_아키텍처_설계.md) | FR/NFR, 10대 품질 속성, C4 모델, AICC 추적성, 경영과학 모델 라우팅 |
+| 1 | [01. 시스템 아키텍처 설계](02-system_architecture/01-시스템_아키텍처_설계.md) | FR/NFR, 10대 품질 속성, C4 모델, AI Agent 추적성, 경영과학 모델 라우팅 |
 | 2 | [02. 분산 시스템](02-system_architecture/02-분산_시스템.md) | 부분 장애, 분산 컴퓨팅 8대 오류, 멱등성, 합의(Raft/Paxos), Agent 분산 상태 |
 | 3 | [03. CAP 정리와 일관성](02-system_architecture/03-CAP_정리와_일관성.md) | CAP·PACELC, CP vs AP, 일관성 모델, AI 서비스·벡터DB 정합성 |
 | 4 | [04. 데이터베이스 아키텍처](02-system_architecture/04-데이터베이스_아키텍처.md) | OLTP/OLAP, B-Tree/LSM-Tree, 복제·샤딩, Polyglot Persistence |

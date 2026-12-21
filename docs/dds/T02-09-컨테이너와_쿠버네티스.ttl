@@ -10,8 +10,8 @@ doc:ia-t02-09 a dds:Document ;
         <https://example.org/data/component/ia-t02-09/s16>,
         <https://example.org/data/component/ia-t02-09/s2>,
         <https://example.org/data/component/ia-t02-09/s24>,
-        <https://example.org/data/component/ia-t02-09/s33>,
-        <https://example.org/data/component/ia-t02-09/s37>,
+        <https://example.org/data/component/ia-t02-09/s34>,
+        <https://example.org/data/component/ia-t02-09/s38>,
         <https://example.org/data/component/ia-t02-09/s5> ;
     dds:usesDesignSystem design:PlanningSystem .
 
@@ -26,6 +26,20 @@ doc:ia-t02-09 a dds:Document ;
     DEP -.->|"관리"| P2
     CM["ConfigMap / Secret"] -.->|"환경변수 · 볼륨 마운트"| P1
     CM -.->|"환경변수 · 볼륨 마운트"| P2"""@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-09/code32> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    U["사용자 요청"] --> ING["Ingress (L7 라우팅 · TLS)"]
+    ING --> SVC["Service (안정적 내부 엔드포인트)"]
+    SVC --> P1["LLM Pod 1 (GPU Node Pool)"]
+    SVC --> P2["LLM Pod 2 (GPU Node Pool)"]
+    M["대기 큐 길이 · KV Cache 지표"] --> KEDA["KEDA / HPA 오토스케일러"]
+    KEDA -->|"복제본 수 조정"| DEP["Deployment"]
+    DEP -.-> P1
+    DEP -.-> P2"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -81,25 +95,25 @@ doc:ia-t02-09 a dds:Document ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-09/l38> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/l38-i1>,
-        <https://example.org/data/component/ia-t02-09/l38-i2>,
-        <https://example.org/data/component/ia-t02-09/l38-i3> ;
+<https://example.org/data/component/ia-t02-09/l39> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/l39-i1>,
+        <https://example.org/data/component/ia-t02-09/l39-i2>,
+        <https://example.org/data/component/ia-t02-09/l39-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t02-09/l38-i1> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/l39-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** 컨테이너는 리눅스 Namespace와 cgroups로 프로세스를 경량 격리하며, 쿠버네티스는 선언적 제어 루프로 Pod·Service·Deployment의 생명주기와 자원·보안을 자동화한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-09/l38-i2> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/l39-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 모든 워크로드에 Requests/Limits와 Probe가 명시되었는지, GPU 노드가 Taint/MIG로 격리되었는지, 오토스케일링 지표가 실제 병목(큐 길이·KV Cache)과 일치하는지, NetworkPolicy·RBAC·Workload Identity가 최소 권한으로 설정되었는지 점검한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-09/l38-i3> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/l39-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** Limits 미설정으로 인한 노드 자원 고갈, CPU 지표 기반 HPA로 인한 AI 추론 지연 폭증, 정적 클라우드 키의 Secret 하드코딩, 무계획한 Scale-to-Zero로 인한 콜드 스타트 장애가 대표적 함정이다. 또한 소규모 단일 서비스에 K8s 클러스터를 직접 운영하면 인프라 관리 비용이 비즈니스 가치를 앞지를 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -194,17 +208,17 @@ $$"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-09/p32> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/p33> a dds:Component ;
     dds:hasContent "---"@ko ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-09/p34> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/p35> a dds:Component ;
     dds:hasContent "컨테이너 환경에서는 \"클러스터 내부 네트워크는 안전하다\"는 경계 보안 가정이 성립하지 않는다. 기본 상태에서 모든 Pod는 서로 통신할 수 있으므로 최소 권한 원칙(Least Privilege)을 3계층으로 강제해야 한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-09/p36> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/p37> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
@@ -304,8 +318,9 @@ $$"""@ko ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-t02-09/s30> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/p31>,
-        <https://example.org/data/component/ia-t02-09/p32>,
+    dds:hasChild <https://example.org/data/component/ia-t02-09/code32>,
+        <https://example.org/data/component/ia-t02-09/p31>,
+        <https://example.org/data/component/ia-t02-09/p33>,
         <https://example.org/data/component/ia-t02-09/s30-h> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
@@ -315,26 +330,26 @@ $$"""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-09/s33> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/p34>,
-        <https://example.org/data/component/ia-t02-09/p36>,
-        <https://example.org/data/component/ia-t02-09/s33-h>,
-        <https://example.org/data/component/ia-t02-09/t35> ;
+<https://example.org/data/component/ia-t02-09/s34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/p35>,
+        <https://example.org/data/component/ia-t02-09/p37>,
+        <https://example.org/data/component/ia-t02-09/s34-h>,
+        <https://example.org/data/component/ia-t02-09/t36> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-09/s33-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/s34-h> a dds:Component ;
     dds:hasContent "9.5 쿠버네티스 보안: NetworkPolicy · RBAC · Workload Identity"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-09/s37> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/l38>,
-        <https://example.org/data/component/ia-t02-09/s37-h> ;
+<https://example.org/data/component/ia-t02-09/s38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/l39>,
+        <https://example.org/data/component/ia-t02-09/s38-h> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-09/s37-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/s38-h> a dds:Component ;
     dds:hasContent "9.6 [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -760,122 +775,122 @@ $$"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/t35-r1>,
-        <https://example.org/data/component/ia-t02-09/t35-r2>,
-        <https://example.org/data/component/ia-t02-09/t35-r3>,
-        <https://example.org/data/component/ia-t02-09/t35-r4> ;
+<https://example.org/data/component/ia-t02-09/t36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/t36-r1>,
+        <https://example.org/data/component/ia-t02-09/t36-r2>,
+        <https://example.org/data/component/ia-t02-09/t36-r3>,
+        <https://example.org/data/component/ia-t02-09/t36-r4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-t02-09/t35-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/t35-r1-c1>,
-        <https://example.org/data/component/ia-t02-09/t35-r1-c2>,
-        <https://example.org/data/component/ia-t02-09/t35-r1-c3>,
-        <https://example.org/data/component/ia-t02-09/t35-r1-c4> ;
+<https://example.org/data/component/ia-t02-09/t36-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/t36-r1-c1>,
+        <https://example.org/data/component/ia-t02-09/t36-r1-c2>,
+        <https://example.org/data/component/ia-t02-09/t36-r1-c3>,
+        <https://example.org/data/component/ia-t02-09/t36-r1-c4> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-09/t35-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r1-c1> a dds:Component ;
     dds:hasContent "보안 계층"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r1-c2> a dds:Component ;
     dds:hasContent "메커니즘"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r1-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r1-c3> a dds:Component ;
     dds:hasContent "제어 대상"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r1-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r1-c4> a dds:Component ;
     dds:hasContent "실무 적용 원칙"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/t35-r2-c1>,
-        <https://example.org/data/component/ia-t02-09/t35-r2-c2>,
-        <https://example.org/data/component/ia-t02-09/t35-r2-c3>,
-        <https://example.org/data/component/ia-t02-09/t35-r2-c4> ;
+<https://example.org/data/component/ia-t02-09/t36-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/t36-r2-c1>,
+        <https://example.org/data/component/ia-t02-09/t36-r2-c2>,
+        <https://example.org/data/component/ia-t02-09/t36-r2-c3>,
+        <https://example.org/data/component/ia-t02-09/t36-r2-c4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-09/t35-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r2-c1> a dds:Component ;
     dds:hasContent "**네트워크 격리**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r2-c2> a dds:Component ;
     dds:hasContent "**NetworkPolicy**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r2-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r2-c3> a dds:Component ;
     dds:hasContent "Pod 간 L3/L4 인그레스(Ingress)·이그레스(Egress) 트래픽"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r2-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r2-c4> a dds:Component ;
     dds:hasContent "네임스페이스 기본 `Default Deny` 선언 후 필요한 경로(예: Orchestrator → Retriever)만 명시적 허용"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/t35-r3-c1>,
-        <https://example.org/data/component/ia-t02-09/t35-r3-c2>,
-        <https://example.org/data/component/ia-t02-09/t35-r3-c3>,
-        <https://example.org/data/component/ia-t02-09/t35-r3-c4> ;
+<https://example.org/data/component/ia-t02-09/t36-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/t36-r3-c1>,
+        <https://example.org/data/component/ia-t02-09/t36-r3-c2>,
+        <https://example.org/data/component/ia-t02-09/t36-r3-c3>,
+        <https://example.org/data/component/ia-t02-09/t36-r3-c4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-09/t35-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r3-c1> a dds:Component ;
     dds:hasContent "**클러스터 API 권한**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r3-c2> a dds:Component ;
     dds:hasContent "**RBAC** (`Role` / `ClusterRole` + `Binding`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r3-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r3-c3> a dds:Component ;
     dds:hasContent "K8s API 서버에 대한 사용자·ServiceAccount 권한"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r3-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r3-c4> a dds:Component ;
     dds:hasContent "Pod별 전용 `ServiceAccount` 분리, `cluster-admin` 남용 금지, `automountServiceAccountToken: false` 기본화"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-09/t35-r4-c1>,
-        <https://example.org/data/component/ia-t02-09/t35-r4-c2>,
-        <https://example.org/data/component/ia-t02-09/t35-r4-c3>,
-        <https://example.org/data/component/ia-t02-09/t35-r4-c4> ;
+<https://example.org/data/component/ia-t02-09/t36-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-09/t36-r4-c1>,
+        <https://example.org/data/component/ia-t02-09/t36-r4-c2>,
+        <https://example.org/data/component/ia-t02-09/t36-r4-c3>,
+        <https://example.org/data/component/ia-t02-09/t36-r4-c4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-09/t35-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r4-c1> a dds:Component ;
     dds:hasContent "**클라우드 자원 접근**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r4-c2> a dds:Component ;
     dds:hasContent "**Workload Identity** (AWS IRSA / GCP Workload Identity)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r4-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r4-c3> a dds:Component ;
     dds:hasContent "K8s ServiceAccount와 클라우드 IAM Role의 단기 토큰(OIDC) 매핑"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-09/t35-r4-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-09/t36-r4-c4> a dds:Component ;
     dds:hasContent "정적 Access Key를 Secret에 저장하지 않고, 특정 Pod만 지정된 S3 버킷·KMS 키·Secret Manager에 접근"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

@@ -375,7 +375,7 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-doc-01/t5-r5-c3> a dds:Component ;
-    dds:hasContent "신뢰성과 지연시간 트레이드오프를 AICC 음성·LLM·API에 어떻게 적용하나?"@ko ;
+    dds:hasContent "신뢰성과 지연시간 트레이드오프를 AI Agent 음성·LLM·API에 어떻게 적용하나?"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -672,7 +672,7 @@ doc:ia-doc-01 a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-doc-01/t8-r2-c3> a dds:Component ;
-    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AICC 요구사항 추적성과 경영과학 모델 라우팅"@ko ;
+    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AI Agent 요구사항 추적성과 경영과학 모델 라우팅"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

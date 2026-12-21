@@ -174,7 +174,7 @@ doc:ia-t02-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-readme/t3-r2-c3> a dds:Component ;
-    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AICC 요구사항 추적성, 경영과학 모델 라우팅"@ko ;
+    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AI Agent 요구사항 추적성, 경영과학 모델 라우팅"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

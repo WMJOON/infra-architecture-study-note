@@ -29,7 +29,7 @@ doc:ia-t02-08 a dds:Document ;
 <https://example.org/data/component/ia-t02-08/code32> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """flowchart LR
-    U["Client / AICC"] --> GW["1. AI Gateway<br/>(인증 · Rate Limit · 모델 라우팅)"]
+    U["Client / AI Agent"] --> GW["1. AI Gateway<br/>(인증 · Rate Limit · 모델 라우팅)"]
     GW --> ORC["2. Agent Orchestrator<br/>(상태 관리 · 정책 · Tool 호출)"]
     ORC --> RET["3. Retriever Service<br/>(Vector/BM25 검색 · Rerank)"]
     ORC --> LLM["4. Model Serving<br/>(vLLM / TGI · GPU 전용)"]
@@ -46,7 +46,7 @@ doc:ia-t02-08 a dds:Document ;
     dds:ordered false .
 
 <https://example.org/data/component/ia-t02-08/l11-i1> a dds:Component ;
-    dds:hasContent "**Bounded Context (경계 맥락):** 도메인 주도 설계(DDD)에서 동일한 용어라도 맥락에 따라 의미와 모델이 달라지는 경계다. 예를 들어 `고객(Customer)`은 인증 맥락에서는 계정·권한 정보지만, 상담(AICC) 맥락에서는 최근 문의 이력·등급 정보, 정산 맥락에서는 청구 주소·결제 수단 정보다."@ko ;
+    dds:hasContent "**Bounded Context (경계 맥락):** 도메인 주도 설계(DDD)에서 동일한 용어라도 맥락에 따라 의미와 모델이 달라지는 경계다. 예를 들어 `고객(Customer)`은 인증 맥락에서는 계정·권한 정보지만, 상담(AI Agent) 맥락에서는 최근 문의 이력·등급 정보, 정산 맥락에서는 청구 주소·결제 수단 정보다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
@@ -255,7 +255,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-08/p31> a dds:Component ;
-    dds:hasContent "AI·AICC 서비스는 일반 웹 서비스와 달리 **워크로드의 자원 성격이 극단적으로 다르다**. 따라서 팀 규모가 작더라도 자원 특성 기준으로 핵심 경계를 나누는 것이 비용과 안정성 면에서 유리하다."@ko ;
+    dds:hasContent "AI·AI Agent 서비스는 일반 웹 서비스와 달리 **워크로드의 자원 성격이 극단적으로 다르다**. 따라서 팀 규모가 작더라도 자원 특성 기준으로 핵심 경계를 나누는 것이 비용과 안정성 면에서 유리하다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

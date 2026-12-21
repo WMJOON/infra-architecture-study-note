@@ -49,7 +49,7 @@ doc:ia-t01-14 a dds:Document ;
 <https://example.org/data/component/ia-t01-14/code26> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """sequenceDiagram
-    participant U as 사용자 / AICC
+    participant U as 사용자 / AI Agent
     participant GW as AI Gateway
     participant AG as Agent Orchestrator
     participant LLM as GPU LLM 서버
@@ -176,7 +176,7 @@ doc:ia-t01-14 a dds:Document ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ia-t01-14/l54-i2> a dds:Component ;
-    dds:hasContent "**보는 법 (How):** Metric으로 SLO/Error Budget 이상을 감지하고, OpenTelemetry Trace로 AICC → AI Gateway → LLM → Tool 구간별 병목을 좁힌 뒤, PII가 마스킹된 Structured Log와 Audit Log(`Principal → Mandate → Actor → Resource`)로 정확한 원인과 정책 위반($O - P$)을 확정한다."@ko ;
+    dds:hasContent "**보는 법 (How):** Metric으로 SLO/Error Budget 이상을 감지하고, OpenTelemetry Trace로 AI Agent → AI Gateway → LLM → Tool 구간별 병목을 좁힌 뒤, PII가 마스킹된 Structured Log와 Audit Log(`Principal → Mandate → Actor → Resource`)로 정확한 원인과 정책 위반($O - P$)을 확정한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
@@ -222,12 +222,12 @@ tags: [학습자료, 인프라아키텍처, 보안, Logging, Observability, Open
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-14/p21> a dds:Component ;
-    dds:hasContent "AICC나 Agent 서비스에서는 고객의 전화번호, 주민등록번호, 계좌번호, 주소가 자연어 프롬프트와 Tool 응답에 그대로 섞여 들어온다. 이를 원문 그대로 로그 저장소에 적재하면 로그 시스템 자체가 새로운 개인정보 유출 경로가 된다."@ko ;
+    dds:hasContent "AI Agent 서비스에서는 고객의 전화번호, 주민등록번호, 계좌번호, 주소가 자연어 프롬프트와 Tool 응답에 그대로 섞여 들어온다. 이를 원문 그대로 로그 저장소에 적재하면 로그 시스템 자체가 새로운 개인정보 유출 경로가 된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-14/p24> a dds:Component ;
-    dds:hasContent "단일 사용자 요청이 AICC 웹 진입점에서 시작해 AI Gateway, Agent Orchestrator, 내부 LLM 추론 서버, 외부 Tool API, PostgreSQL까지 수십 개의 홉(Hop)을 거치는 환경에서는 개별 서버 로그만으로는 전체 실행 흐름을 재구성할 수 없다."@ko ;
+    dds:hasContent "단일 사용자 요청이 AI Agent 웹 진입점에서 시작해 AI Gateway, Agent Orchestrator, 내부 LLM 추론 서버, 외부 Tool API, PostgreSQL까지 수십 개의 홉(Hop)을 거치는 환경에서는 개별 서버 로그만으로는 전체 실행 흐름을 재구성할 수 없다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -629,7 +629,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t01-14/t13-r4-c4> a dds:Component ;
-    dds:hasContent "AICC → AI Gateway → LLM → DB 지연 분해"@ko ;
+    dds:hasContent "AI Agent → AI Gateway → LLM → DB 지연 분해"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 

@@ -8,7 +8,7 @@
 
 | 번호 | 노트 | 다루는 핵심 내용 |
 |---|---|---|
-| 1 | [01. 시스템 아키텍처 설계](01-시스템_아키텍처_설계.md) | FR/NFR, 10대 품질 속성, C4 모델, AICC 요구사항 추적성, 경영과학 모델 라우팅 |
+| 1 | [01. 시스템 아키텍처 설계](01-시스템_아키텍처_설계.md) | FR/NFR, 10대 품질 속성, C4 모델, AI Agent 요구사항 추적성, 경영과학 모델 라우팅 |
 | 2 | [02. 분산 시스템](02-분산_시스템.md) | 부분 장애, 분산 컴퓨팅 8대 오류, 논리적 시계·순서, 멱등성, 합의(Raft/Paxos), Agent 분산 상태 |
 | 3 | [03. CAP 정리와 일관성](03-CAP_정리와_일관성.md) | CAP · PACELC, CP vs AP, 일관성 모델(Linearizability~Eventual), AI 서비스 정합성 설계 |
 | 4 | [04. 데이터베이스 아키텍처](04-데이터베이스_아키텍처.md) | OLTP vs OLAP, B-Tree vs LSM-Tree, 복제·샤딩, Polyglot Persistence(RDB·Vector·Graph) |

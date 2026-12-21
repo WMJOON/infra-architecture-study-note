@@ -325,7 +325,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-02/p49> a dds:Component ;
-    dds:hasContent "멀티 에이전트나 AICC 워크플로우는 전형적인 분산 시스템이다. 하나의 상담 요청이 `Orchestrator → NLU → Policy Engine → 주문/결제 Tool → LLM`을 거치며 여러 외부 서비스를 호출한다."@ko ;
+    dds:hasContent "멀티 AI Agent 워크플로우는 전형적인 분산 시스템이다. 하나의 상담 요청이 `Orchestrator → NLU → Policy Engine → 주문/결제 Tool → LLM`을 거치며 여러 외부 서비스를 호출한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -1064,7 +1064,7 @@ $$"""@ko ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t02-02/t50-r1-c2> a dds:Component ;
-    dds:hasContent "Agentic AI / AICC에서의 발생 사례"@ko ;
+    dds:hasContent "AI Agent에서의 발생 사례"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

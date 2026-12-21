@@ -288,7 +288,7 @@ tags: [인프라, 네트워크, HTTP, TLS, HTTPS, mTLS, 멱등성, Track1]
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-06/p45> a dds:Component ;
-    dds:hasContent "AICC처럼 고객 개인정보와 민감 데이터를 처리하는 서비스에서는 외부 구간뿐 아니라 내부 서비스 간 통신의 암호화 정책도 함께 검토해야 한다."@ko ;
+    dds:hasContent "AI Agent 서비스처럼 고객 개인정보와 민감 데이터를 처리하는 서비스에서는 외부 구간뿐 아니라 내부 서비스 간 통신의 암호화 정책도 함께 검토해야 한다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 

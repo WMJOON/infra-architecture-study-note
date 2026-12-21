@@ -8,7 +8,7 @@ next: "[05-DNS](05-DNS.md)"
 estimated_time: "15분"
 status: active
 updated: 2026-12-21
-tags: [인프라, 네트워크, TCP, UDP, QUIC, AICC, Track1]
+tags: [인프라, 네트워크, TCP, UDP, QUIC, AI Agent, Track1]
 ---
 
 # 04. TCP와 UDP
@@ -105,9 +105,9 @@ sequenceDiagram
 
 ---
 
-## 4.5 AICC 서비스 적용 사례
+## 4.5 AI Agent 서비스 적용 사례
 
-**AICC**(AI Contact Center) 서비스는 하나의 업무 흐름 안에 실시간성과 데이터 완전성이 공존하므로 TCP와 UDP의 차이를 이해하기 좋은 사례다.
+**AI Agent** 서비스는 하나의 업무 흐름 안에 실시간성과 데이터 완전성이 공존하므로 TCP와 UDP의 차이를 이해하기 좋은 사례다.
 
 | 처리 영역 | 대표적인 전송 방식 | 선택 이유 |
 |---|---|---|

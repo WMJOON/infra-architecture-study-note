@@ -27,6 +27,14 @@ IP 주소가 개별 시스템의 주소라면, **Subnet**(서브넷)은 주소�
 2. **관리**: 서버의 용도에 따라 IP 주소를 체계적으로 할당하고 관리할 수 있다.
 3. **장애 및 침해 대응**: 적절한 접근 통제를 함께 적용하면 장애나 침해가 다른 영역으로 확산되는 범위를 제한할 수 있다.
 
+```mermaid
+flowchart TB
+    VPC["VPC (10.0.0.0/16 · 65,536 IP)"]
+    VPC --> PUB["Public Subnet (10.0.1.0/24 · 256 IP)<br>Load Balancer · Bastion · NAT Gateway"]
+    VPC --> APP["Application Subnet (10.0.2.0/24 · 256 IP)<br>API · AI Agent · LLM Inference"]
+    VPC --> DATA["Data Subnet (10.0.3.0/24 · 256 IP)<br>PostgreSQL · Redis · Vector DB"]
+```
+
 ---
 
 ## 2.2 CIDR
@@ -77,6 +85,12 @@ CIDR은 데이터베이스나 관리 서버에 접근할 수 있는 IP 범위를
 | `10.0.1.5/32` | 특정 IP 하나 |
 
 예를 들어 데이터베이스 관리 접근을 베스천(Bastion) 서버의 IP인 `10.0.1.5/32`로만 제한해야 하는데, 실수로 `10.0.0.0/16` 전체에 허용하면 의도하지 않은 내부 시스템에서도 DB 접속을 시도할 수 있다. 이처럼 과도하게 넓은 CIDR 설정은 보안 설계에서 우회 경로가 생기는 주요 원인이 된다.
+
+```mermaid
+flowchart LR
+    B["Bastion (10.0.1.5/32)"] -->|"안전: 단일 IP만 허용"| DB["운영 DB (10.0.3.10)"]
+    O["기타 내부 서버 (10.0.2.x)"] -.->|"위험: 10.0.0.0/16 허용 시 우회 가능"| DB
+```
 
 ---
 

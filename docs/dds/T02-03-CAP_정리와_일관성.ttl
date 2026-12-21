@@ -227,7 +227,7 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-03/p32> a dds:Component ;
-    dds:hasContent "AI 및 AICC 서비스는 단일 DB로 동작하지 않는다. **업무 정본 DB, 벡터 DB(RAG), 캐시, 감사 로그**가 동시에 존재하며, 각 저장소의 데이터 성격에 따라 요구되는 일관성 수준이 완전히 다르다."@ko ;
+    dds:hasContent "AI 및 AI Agent 서비스는 단일 DB로 동작하지 않는다. **업무 정본 DB, 벡터 DB(RAG), 캐시, 감사 로그**가 동시에 존재하며, 각 저장소의 데이터 성격에 따라 요구되는 일관성 수준이 완전히 다르다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

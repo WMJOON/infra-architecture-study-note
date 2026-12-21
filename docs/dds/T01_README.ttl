@@ -88,7 +88,7 @@ doc:ia-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t01-readme/t3-r10-c3> a dds:Component ;
-    dds:hasContent "3단 AICC VPC 설계, Security Group(Stateful) vs NACL(Stateless), VPC 연결·Blast Radius"@ko ;
+    dds:hasContent "3단 AI Agent VPC 설계, Security Group(Stateful) vs NACL(Stateless), VPC 연결·Blast Radius"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -198,7 +198,7 @@ doc:ia-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t01-readme/t3-r15-c3> a dds:Component ;
-    dds:hasContent "Log·Metric·Trace 3대 축, 감사 추적, OpenTelemetry, AICC/Agent 분산 추적·$O-P$ 탐지"@ko ;
+    dds:hasContent "Log·Metric·Trace 3대 축, 감사 추적, OpenTelemetry, AI Agent 분산 추적·$O-P$ 탐지"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -286,7 +286,7 @@ doc:ia-t01-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-t01-readme/t3-r5-c3> a dds:Component ;
-    dds:hasContent "3-Way Handshake, 신뢰성 vs 지연시간 트레이드오프, AICC 음성/LLM 매핑, HTTP/3·QUIC"@ko ;
+    dds:hasContent "3-Way Handshake, 신뢰성 vs 지연시간 트레이드오프, AI Agent 음성/LLM 매핑, HTTP/3·QUIC"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

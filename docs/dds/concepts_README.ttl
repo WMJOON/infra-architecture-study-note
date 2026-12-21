@@ -304,7 +304,7 @@ doc:ia-concepts-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-concepts-readme/t4-r5-c3> a dds:Component ;
-    dds:hasContent "3-Way Handshake, 신뢰성 vs 지연시간, AICC 워크로드 매핑"@ko ;
+    dds:hasContent "3-Way Handshake, 신뢰성 vs 지연시간, AI Agent 워크로드 매핑"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
@@ -541,7 +541,7 @@ doc:ia-concepts-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-concepts-readme/t6-r2-c3> a dds:Component ;
-    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AICC 추적성, 경영과학 모델 라우팅"@ko ;
+    dds:hasContent "FR/NFR, 10대 품질 속성, C4 모델, AI Agent 추적성, 경영과학 모델 라우팅"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

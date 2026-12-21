@@ -30,7 +30,7 @@ doc:ia-t02-04 a dds:Document ;
 <https://example.org/data/component/ia-t02-04/code36> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """flowchart TD
-    Svc["AI Agent / AICC Service"]
+    Svc["AI Agent Service"]
     Svc -->|"정확한 트랜잭션·권한"| RDB["RDB (PostgreSQL)<br/>주문 · 고객 · 정책 정본"]
     Svc -->|"세션 상태·대량 이벤트"| NoSQL["NoSQL (Redis / DynamoDB)<br/>대화 상태 · 실행 로그"]
     Svc -->|"의미 기반 검색 (RAG)"| Vec["Vector DB (Qdrant / pgvector)<br/>문서 임베딩 · ANN 인덱스"]
@@ -237,7 +237,7 @@ tags: [학습자료, 데이터베이스, OLTP, OLAP, BTree, LSMTree, 복제, 샤
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-04/p35> a dds:Component ;
-    dds:hasContent "현대 AI·AICC 플랫폼은 하나의 DB로 모든 데이터 모델을 억지로 담지 않고, 데이터 특성에 맞는 여러 저장소를 조합하는 **Polyglot Persistence(다중 저장소 아키텍처)** 를 채택한다."@ko ;
+    dds:hasContent "현대 AI Agent 플랫폼은 하나의 DB로 모든 데이터 모델을 억지로 담지 않고, 데이터 특성에 맞는 여러 저장소를 조합하는 **Polyglot Persistence(다중 저장소 아키텍처)** 를 채택한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

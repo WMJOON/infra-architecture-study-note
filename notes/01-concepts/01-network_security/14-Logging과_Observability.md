@@ -42,7 +42,7 @@ Observability는 단순 장애 대응을 넘어, AI Agent의 실행 이력 분�
 | :--- | :--- | :--- | :--- | :--- |
 | **Log** | 타임스탬프가 있는 이산 이벤트 레코드 | 특정 시점에 무엇이 일어났는지 상세 기록 | 오류 원인 분석, 보안 감사, 프롬프트·Tool 호출 기록 | 저장량 큼, 인덱싱·보존 정책 필수 |
 | **Metric** | 시간 축 위의 수치 집계값 (Counter, Gauge, Histogram) | 전체 시스템의 추세·용량·성능을 저비용으로 파악 | RPS, TTFT p95, KV Cache 사용률, SLO 측정 | 압축 효율 높음, 장기 추세 분석에 적합 |
-| **Trace** | 분산 요청의 종단 간 경로 (Span 트리) | 여러 서비스·모델·Tool을 거치는 단일 요청의 병목 추적 | AICC → AI Gateway → LLM → DB 지연 분해 | 요청 단위 샘플링 전략 필요 |
+| **Trace** | 분산 요청의 종단 간 경로 (Span 트리) | 여러 서비스·모델·Tool을 거치는 단일 요청의 병목 추적 | AI Agent → AI Gateway → LLM → DB 지연 분해 | 요청 단위 샘플링 전략 필요 |
 
 세 신호는 고립되어 있을 때보다 **상관 식별자**(Correlation ID: `trace_id`, `span_id`, `request_id`)로 연결될 때 진가를 발휘한다.
 
@@ -81,7 +81,7 @@ flowchart LR
 
 ### AI 서비스에서의 PII 마스킹과 로그 거버넌스
 
-AICC나 Agent 서비스에서는 고객의 전화번호, 주민등록번호, 계좌번호, 주소가 자연어 프롬프트와 Tool 응답에 그대로 섞여 들어온다. 이를 원문 그대로 로그 저장소에 적재하면 로그 시스템 자체가 새로운 개인정보 유출 경로가 된다.
+AI Agent 서비스에서는 고객의 전화번호, 주민등록번호, 계좌번호, 주소가 자연어 프롬프트와 Tool 응답에 그대로 섞여 들어온다. 이를 원문 그대로 로그 저장소에 적재하면 로그 시스템 자체가 새로운 개인정보 유출 경로가 된다.
 
 | 보호 단계 | 적용 기법 | 설명 |
 | :--- | :--- | :--- |
@@ -92,13 +92,13 @@ AICC나 Agent 서비스에서는 고객의 전화번호, 주민등록번호, 계
 
 ## 14.4 Distributed Tracing과 OpenTelemetry
 
-단일 사용자 요청이 AICC 웹 진입점에서 시작해 AI Gateway, Agent Orchestrator, 내부 LLM 추론 서버, 외부 Tool API, PostgreSQL까지 수십 개의 홉(Hop)을 거치는 환경에서는 개별 서버 로그만으로는 전체 실행 흐름을 재구성할 수 없다.
+단일 사용자 요청이 AI Agent 웹 진입점에서 시작해 AI Gateway, Agent Orchestrator, 내부 LLM 추론 서버, 외부 Tool API, PostgreSQL까지 수십 개의 홉(Hop)을 거치는 환경에서는 개별 서버 로그만으로는 전체 실행 흐름을 재구성할 수 없다.
 
 **OpenTelemetry**(OTel)는 특정 벤더에 종속되지 않고 Log · Metric · Trace를 표준 형식으로 계측·수집·전송(OTLP)하는 사실상의 산업 표준이다. 각 서비스는 HTTP 헤더(`traceparent`)로 `trace_id`를 전파하고, 자신이 수행한 작업 구간을 **Span**으로 기록한다.
 
 ```mermaid
 sequenceDiagram
-    participant U as 사용자 / AICC
+    participant U as 사용자 / AI Agent
     participant GW as AI Gateway
     participant AG as Agent Orchestrator
     participant LLM as GPU LLM 서버
@@ -214,5 +214,5 @@ flowchart TD
 ## [3축 지식 정리]
 
 - **원리 (What):** Observability는 **Log(이산 사건) · Metric(수치 추세) · Trace(분산 경로)** 를 상관 식별자(`trace_id`)로 통합해 미지의 장애와 보안 이상을 규명하는 능력이며, **Audit Trail**은 변조 불가능한 전수 기록으로 사람과 AI Agent의 책임 추적성(Accountability)을 보장한다.
-- **보는 법 (How):** Metric으로 SLO/Error Budget 이상을 감지하고, OpenTelemetry Trace로 AICC → AI Gateway → LLM → Tool 구간별 병목을 좁힌 뒤, PII가 마스킹된 Structured Log와 Audit Log(`Principal → Mandate → Actor → Resource`)로 정확한 원인과 정책 위반($O - P$)을 확정한다.
+- **보는 법 (How):** Metric으로 SLO/Error Budget 이상을 감지하고, OpenTelemetry Trace로 AI Agent → AI Gateway → LLM → Tool 구간별 병목을 좁힌 뒤, PII가 마스킹된 Structured Log와 Audit Log(`Principal → Mandate → Actor → Resource`)로 정확한 원인과 정책 위반($O - P$)을 확정한다.
 - **함정과 경계 (When / Limit):** 프롬프트·응답 원문을 마스킹 없이 로그에 적재하면 로그 저장소가 개인정보 유출 거점이 된다. 또한 Audit Log에 샘플링을 적용하거나 대상 서버와 동일한 권한으로 수정·삭제할 수 있게 두면 침해 시 흔적이 인멸되어 감사 기능이 무력화된다.

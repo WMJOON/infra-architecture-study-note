@@ -8,12 +8,12 @@ doc:ia-t01-09 a dds:Document ;
     dds:hasComponent <https://example.org/data/component/ia-t01-09/p1>,
         <https://example.org/data/component/ia-t01-09/s11>,
         <https://example.org/data/component/ia-t01-09/s15>,
-        <https://example.org/data/component/ia-t01-09/s19>,
         <https://example.org/data/component/ia-t01-09/s2>,
-        <https://example.org/data/component/ia-t01-09/s23>,
-        <https://example.org/data/component/ia-t01-09/s27>,
-        <https://example.org/data/component/ia-t01-09/s31>,
-        <https://example.org/data/component/ia-t01-09/s36>,
+        <https://example.org/data/component/ia-t01-09/s20>,
+        <https://example.org/data/component/ia-t01-09/s24>,
+        <https://example.org/data/component/ia-t01-09/s28>,
+        <https://example.org/data/component/ia-t01-09/s32>,
+        <https://example.org/data/component/ia-t01-09/s37>,
         <https://example.org/data/component/ia-t01-09/s6>,
         <https://example.org/data/component/ia-t01-09/s8> ;
     dds:usesDesignSystem design:PlanningSystem .
@@ -53,6 +53,15 @@ doc:ia-t01-09 a dds:Document ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 
+<https://example.org/data/component/ia-t01-09/code19> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    Req["외부 요청 (TCP 443)"] --> NACL["Network ACL (서브넷 경계 · Stateless)<br>Inbound/Outbound 규칙 각각 평가"]
+    NACL --> SG["Security Group (ENI 경계 · Stateful)<br>허용된 요청의 응답은 자동 허용"]
+    SG --> Srv["API / AI Agent 서버"]"""@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:CodeBlock .
+
 <https://example.org/data/component/ia-t01-09/l14> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-t01-09/l14-i1>,
         <https://example.org/data/component/ia-t01-09/l14-i2>,
@@ -76,66 +85,66 @@ doc:ia-t01-09 a dds:Document ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/l29-i1>,
-        <https://example.org/data/component/ia-t01-09/l29-i2>,
-        <https://example.org/data/component/ia-t01-09/l29-i3>,
-        <https://example.org/data/component/ia-t01-09/l29-i4>,
-        <https://example.org/data/component/ia-t01-09/l29-i5>,
-        <https://example.org/data/component/ia-t01-09/l29-i6> ;
+<https://example.org/data/component/ia-t01-09/l30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/l30-i1>,
+        <https://example.org/data/component/ia-t01-09/l30-i2>,
+        <https://example.org/data/component/ia-t01-09/l30-i3>,
+        <https://example.org/data/component/ia-t01-09/l30-i4>,
+        <https://example.org/data/component/ia-t01-09/l30-i5>,
+        <https://example.org/data/component/ia-t01-09/l30-i6> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t01-09/l29-i1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i1> a dds:Component ;
     dds:hasContent "외부 LLM API"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29-i2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i2> a dds:Component ;
     dds:hasContent "자체 GPU 추론 서버"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29-i3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i3> a dds:Component ;
     dds:hasContent "Vector Database"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29-i4> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i4> a dds:Component ;
     dds:hasContent "고객 개인정보"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29-i5> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i5> a dds:Component ;
     dds:hasContent "업무 시스템 및 외부 Tool"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l29-i6> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l30-i6> a dds:Component ;
     dds:hasContent "Agent 실행 환경"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l37> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/l37-i1>,
-        <https://example.org/data/component/ia-t01-09/l37-i2>,
-        <https://example.org/data/component/ia-t01-09/l37-i3> ;
+<https://example.org/data/component/ia-t01-09/l38> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/l38-i1>,
+        <https://example.org/data/component/ia-t01-09/l38-i2>,
+        <https://example.org/data/component/ia-t01-09/l38-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t01-09/l37-i1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l38-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** VPC는 CIDR·Subnet·Route Table·Gateway·Firewall을 조합해 클라우드 내에 논리적으로 격리된 가상 네트워크를 구축하고, 계층 분리로 침해 영향 범위(Blast Radius)를 통제하는 기반 구조다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l37-i2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l38-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 워크로드를 Public · Application · Data 서브넷으로 분리하고, **Security Group(ENI·Stateful)** 과 **NACL(Subnet·Stateless)** 의 역할 차이 및 출발지-목적지-포트 매트릭스를 기준으로 허용 경로를 점검한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t01-09/l37-i3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/l38-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** VPC 간 향후 연결을 고려하지 않고 CIDR을 중복 설계하면 라우팅 충돌이 발생한다. 또한 온톨로지나 설계 문서에 선언된 접근 범위와 실제 배포된 VPC·Security Group 규칙 사이에 괴리가 생기면 우회 경로가 열리므로 지속적인 연결성 검증이 필요하다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -157,7 +166,7 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-09/p12> a dds:Component ;
-    dds:hasContent "AICC 서비스를 클라우드에서 운영할 때 계층별로 서브넷을 분리한 전형적인 3-Tier VPC 구조는 다음과 같다."@ko ;
+    dds:hasContent "AI Agent 서비스를 클라우드에서 운영할 때 계층별로 서브넷을 분리한 전형적인 3-Tier VPC 구조는 다음과 같다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -171,27 +180,27 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p20> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p21> a dds:Component ;
     dds:hasContent "앞선 AI 서비스 VPC의 허용 접근 정책을 출발지·목적지·포트 단위로 정의하면 다음과 같다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p22> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p23> a dds:Component ;
     dds:hasContent "> 위 표는 명시된 직접 연결만 허용하는 네트워크 정책의 예시이다. 중계 서비스를 통한 간접 접근, 응답 트래픽, 개별 시스템의 애플리케이션 인증은 별도로 고려해야 한다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p24> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p25> a dds:Component ;
     dds:hasContent "VPC는 기본적으로 서로 격리되어 있지만, 필요한 경우 다음 수단으로 연결을 구성한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p26> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p27> a dds:Component ;
     dds:hasContent "예를 들어 운영 환경과 개발 환경을 별도의 VPC로 격리하면, 개발 시스템이 침해되었을 때 운영 시스템으로 확산되는 위험을 차단할 수 있다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p28> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p29> a dds:Component ;
     dds:hasContent "AI 서비스는 일반 웹 서비스보다 훨씬 다양한 실행 환경과 민감 데이터에 동시에 접근한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
@@ -201,22 +210,22 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p30> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p31> a dds:Component ;
     dds:hasContent "이 시스템들을 모두 동일한 네트워크 평면에 배치하고 광범위하게 통신을 허용하면, 단일 시스템이 침해되었을 때 피해가 전체로 확산된다. 장애나 침해의 영향 범위를 **Blast Radius**라고 한다. 네트워크 격리와 접근 제어의 목적은 공격 가능성을 낮추는 것뿐만 아니라, 침해가 발생했을 때 Blast Radius를 최소화하는 데 있다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p32> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p33> a dds:Component ;
     dds:hasContent "API 온톨로지 기반의 의미적 설계와 VPC 기반의 네트워크 설계는 다음처럼 대응된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p34> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p35> a dds:Component ;
     dds:hasContent "온톨로지를 통해 Agent가 어떤 시스템에 접근해야 하는지 선언하고, VPC의 접근 정책을 통해 실제로 가능한 통신 범위를 물리적·논리적으로 제한할 수 있다. **의도된 접근 범위와 실제 접근 가능한 범위가 일치하는지 검증하는 것**이 보안 아키텍처의 핵심 과제다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t01-09/p35> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/p36> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
@@ -255,7 +264,8 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-t01-09/s15> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/p16>,
+    dds:hasChild <https://example.org/data/component/ia-t01-09/code19>,
+        <https://example.org/data/component/ia-t01-09/p16>,
         <https://example.org/data/component/ia-t01-09/p18>,
         <https://example.org/data/component/ia-t01-09/s15-h>,
         <https://example.org/data/component/ia-t01-09/t17> ;
@@ -264,19 +274,6 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
 
 <https://example.org/data/component/ia-t01-09/s15-h> a dds:Component ;
     dds:hasContent "9.4 Security Group과 Network ACL"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:Heading .
-
-<https://example.org/data/component/ia-t01-09/s19> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/p20>,
-        <https://example.org/data/component/ia-t01-09/p22>,
-        <https://example.org/data/component/ia-t01-09/s19-h>,
-        <https://example.org/data/component/ia-t01-09/t21> ;
-    dds:hasOrder 7 ;
-    dds:hasStructure structure:Section .
-
-<https://example.org/data/component/ia-t01-09/s19-h> a dds:Component ;
-    dds:hasContent "9.5 서비스 간 접근 정책"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -293,53 +290,66 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t01-09/s23> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/p24>,
-        <https://example.org/data/component/ia-t01-09/p26>,
-        <https://example.org/data/component/ia-t01-09/s23-h>,
-        <https://example.org/data/component/ia-t01-09/t25> ;
+<https://example.org/data/component/ia-t01-09/s20> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/p21>,
+        <https://example.org/data/component/ia-t01-09/p23>,
+        <https://example.org/data/component/ia-t01-09/s20-h>,
+        <https://example.org/data/component/ia-t01-09/t22> ;
+    dds:hasOrder 7 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t01-09/s20-h> a dds:Component ;
+    dds:hasContent "9.5 서비스 간 접근 정책"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t01-09/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/p25>,
+        <https://example.org/data/component/ia-t01-09/p27>,
+        <https://example.org/data/component/ia-t01-09/s24-h>,
+        <https://example.org/data/component/ia-t01-09/t26> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t01-09/s23-h> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/s24-h> a dds:Component ;
     dds:hasContent "9.6 VPC 간 연결"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t01-09/s27> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/l29>,
-        <https://example.org/data/component/ia-t01-09/p28>,
-        <https://example.org/data/component/ia-t01-09/p30>,
-        <https://example.org/data/component/ia-t01-09/s27-h> ;
+<https://example.org/data/component/ia-t01-09/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/l30>,
+        <https://example.org/data/component/ia-t01-09/p29>,
+        <https://example.org/data/component/ia-t01-09/p31>,
+        <https://example.org/data/component/ia-t01-09/s28-h> ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t01-09/s27-h> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/s28-h> a dds:Component ;
     dds:hasContent "9.7 AI 시스템에서 VPC가 중요한 이유"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t01-09/s31> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/p32>,
-        <https://example.org/data/component/ia-t01-09/p34>,
+<https://example.org/data/component/ia-t01-09/s32> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/p33>,
         <https://example.org/data/component/ia-t01-09/p35>,
-        <https://example.org/data/component/ia-t01-09/s31-h>,
-        <https://example.org/data/component/ia-t01-09/t33> ;
+        <https://example.org/data/component/ia-t01-09/p36>,
+        <https://example.org/data/component/ia-t01-09/s32-h>,
+        <https://example.org/data/component/ia-t01-09/t34> ;
     dds:hasOrder 10 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t01-09/s31-h> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/s32-h> a dds:Component ;
     dds:hasContent "9.8 VPC와 온톨로지의 관계"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t01-09/s36> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/l37>,
-        <https://example.org/data/component/ia-t01-09/s36-h> ;
+<https://example.org/data/component/ia-t01-09/s37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/l38>,
+        <https://example.org/data/component/ia-t01-09/s37-h> ;
     dds:hasOrder 11 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t01-09/s36-h> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/s37-h> a dds:Component ;
     dds:hasContent "[3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -643,444 +653,444 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, VPC, Subnet, S
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r1>,
-        <https://example.org/data/component/ia-t01-09/t21-r2>,
-        <https://example.org/data/component/ia-t01-09/t21-r3>,
-        <https://example.org/data/component/ia-t01-09/t21-r4>,
-        <https://example.org/data/component/ia-t01-09/t21-r5>,
-        <https://example.org/data/component/ia-t01-09/t21-r6>,
-        <https://example.org/data/component/ia-t01-09/t21-r7>,
-        <https://example.org/data/component/ia-t01-09/t21-r8>,
-        <https://example.org/data/component/ia-t01-09/t21-r9> ;
+<https://example.org/data/component/ia-t01-09/t22> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r1>,
+        <https://example.org/data/component/ia-t01-09/t22-r2>,
+        <https://example.org/data/component/ia-t01-09/t22-r3>,
+        <https://example.org/data/component/ia-t01-09/t22-r4>,
+        <https://example.org/data/component/ia-t01-09/t22-r5>,
+        <https://example.org/data/component/ia-t01-09/t22-r6>,
+        <https://example.org/data/component/ia-t01-09/t22-r7>,
+        <https://example.org/data/component/ia-t01-09/t22-r8>,
+        <https://example.org/data/component/ia-t01-09/t22-r9> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-t01-09/t21-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r1-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r1-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r1-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r1-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r1-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r1-c3> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r1-c1> a dds:Component ;
     dds:hasContent "출발지 (Source)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r1-c2> a dds:Component ;
     dds:hasContent "목적지 (Destination)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r1-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r1-c3> a dds:Component ;
     dds:hasContent "Port (TCP)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r2-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r2-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r2-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r2-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r2-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r2-c3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r2-c1> a dds:Component ;
     dds:hasContent "외부 사용자"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r2-c2> a dds:Component ;
     dds:hasContent "Load Balancer"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r2-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r2-c3> a dds:Component ;
     dds:hasContent "`443`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r3-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r3-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r3-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r3-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r3-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r3-c3> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r3-c1> a dds:Component ;
     dds:hasContent "Load Balancer"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r3-c2> a dds:Component ;
     dds:hasContent "API 서버"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r3-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r3-c3> a dds:Component ;
     dds:hasContent "`8000`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r4-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r4-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r4-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r4-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r4-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r4-c3> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r4-c1> a dds:Component ;
     dds:hasContent "API 서버"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r4-c2> a dds:Component ;
     dds:hasContent "Agent 서버"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r4-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r4-c3> a dds:Component ;
     dds:hasContent "`8000`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r5-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r5-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r5-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r5-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r5-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r5-c3> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r5-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r5-c1> a dds:Component ;
     dds:hasContent "Agent 서버"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r5-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r5-c2> a dds:Component ;
     dds:hasContent "AI 추론 서버"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r5-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r5-c3> a dds:Component ;
     dds:hasContent "`11434`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r6-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r6-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r6-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r6-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r6-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r6-c3> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r6-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r6-c1> a dds:Component ;
     dds:hasContent "Agent 서버"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r6-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r6-c2> a dds:Component ;
     dds:hasContent "PostgreSQL"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r6-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r6-c3> a dds:Component ;
     dds:hasContent "`5432`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r7-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r7-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r7-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r7> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r7-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r7-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r7-c3> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r7-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r7-c1> a dds:Component ;
     dds:hasContent "Agent 서버"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r7-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r7-c2> a dds:Component ;
     dds:hasContent "Redis"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r7-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r7-c3> a dds:Component ;
     dds:hasContent "`6379`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r8> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r8-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r8-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r8-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r8-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r8-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r8-c3> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r8-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r8-c1> a dds:Component ;
     dds:hasContent "관리자 허용 IP"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r8-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r8-c2> a dds:Component ;
     dds:hasContent "Bastion"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r8-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r8-c3> a dds:Component ;
     dds:hasContent "`22`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r9> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t21-r9-c1>,
-        <https://example.org/data/component/ia-t01-09/t21-r9-c2>,
-        <https://example.org/data/component/ia-t01-09/t21-r9-c3> ;
+<https://example.org/data/component/ia-t01-09/t22-r9> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t22-r9-c1>,
+        <https://example.org/data/component/ia-t01-09/t22-r9-c2>,
+        <https://example.org/data/component/ia-t01-09/t22-r9-c3> ;
     dds:hasOrder 9 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t21-r9-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r9-c1> a dds:Component ;
     dds:hasContent "Bastion"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r9-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r9-c2> a dds:Component ;
     dds:hasContent "Agent 서버"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t21-r9-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t22-r9-c3> a dds:Component ;
     dds:hasContent "`22`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r1>,
-        <https://example.org/data/component/ia-t01-09/t25-r2>,
-        <https://example.org/data/component/ia-t01-09/t25-r3>,
-        <https://example.org/data/component/ia-t01-09/t25-r4>,
-        <https://example.org/data/component/ia-t01-09/t25-r5> ;
+<https://example.org/data/component/ia-t01-09/t26> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r1>,
+        <https://example.org/data/component/ia-t01-09/t26-r2>,
+        <https://example.org/data/component/ia-t01-09/t26-r3>,
+        <https://example.org/data/component/ia-t01-09/t26-r4>,
+        <https://example.org/data/component/ia-t01-09/t26-r5> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-t01-09/t25-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r1-c1>,
-        <https://example.org/data/component/ia-t01-09/t25-r1-c2> ;
+<https://example.org/data/component/ia-t01-09/t26-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r1-c1>,
+        <https://example.org/data/component/ia-t01-09/t26-r1-c2> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t25-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r1-c1> a dds:Component ;
     dds:hasContent "연결 방식"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r1-c2> a dds:Component ;
     dds:hasContent "설명"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r2-c1>,
-        <https://example.org/data/component/ia-t01-09/t25-r2-c2> ;
+<https://example.org/data/component/ia-t01-09/t26-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r2-c1>,
+        <https://example.org/data/component/ia-t01-09/t26-r2-c2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t25-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r2-c1> a dds:Component ;
     dds:hasContent "VPC Peering"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r2-c2> a dds:Component ;
     dds:hasContent "두 VPC 간 직접 사설 연결"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r3-c1>,
-        <https://example.org/data/component/ia-t01-09/t25-r3-c2> ;
+<https://example.org/data/component/ia-t01-09/t26-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r3-c1>,
+        <https://example.org/data/component/ia-t01-09/t26-r3-c2> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t25-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r3-c1> a dds:Component ;
     dds:hasContent "Transit Gateway"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r3-c2> a dds:Component ;
     dds:hasContent "여러 VPC와 온프레미스 네트워크를 중앙 허브에서 연결"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r4-c1>,
-        <https://example.org/data/component/ia-t01-09/t25-r4-c2> ;
+<https://example.org/data/component/ia-t01-09/t26-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r4-c1>,
+        <https://example.org/data/component/ia-t01-09/t26-r4-c2> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t25-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r4-c1> a dds:Component ;
     dds:hasContent "VPN"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r4-c2> a dds:Component ;
     dds:hasContent "공용망 위에 암호화된 네트워크 터널 구성"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t25-r5-c1>,
-        <https://example.org/data/component/ia-t01-09/t25-r5-c2> ;
+<https://example.org/data/component/ia-t01-09/t26-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t26-r5-c1>,
+        <https://example.org/data/component/ia-t01-09/t26-r5-c2> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t25-r5-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r5-c1> a dds:Component ;
     dds:hasContent "Private Endpoint"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t25-r5-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t26-r5-c2> a dds:Component ;
     dds:hasContent "특정 클라우드·파트너 서비스에 공용 인터넷을 거치지 않고 사설 접근"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r1>,
-        <https://example.org/data/component/ia-t01-09/t33-r2>,
-        <https://example.org/data/component/ia-t01-09/t33-r3>,
-        <https://example.org/data/component/ia-t01-09/t33-r4>,
-        <https://example.org/data/component/ia-t01-09/t33-r5>,
-        <https://example.org/data/component/ia-t01-09/t33-r6> ;
+<https://example.org/data/component/ia-t01-09/t34> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r1>,
+        <https://example.org/data/component/ia-t01-09/t34-r2>,
+        <https://example.org/data/component/ia-t01-09/t34-r3>,
+        <https://example.org/data/component/ia-t01-09/t34-r4>,
+        <https://example.org/data/component/ia-t01-09/t34-r5>,
+        <https://example.org/data/component/ia-t01-09/t34-r6> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-t01-09/t33-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r1-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r1-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r1-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r1-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r1-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r1-c3> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r1-c1> a dds:Component ;
     dds:hasContent "구분"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r1-c2> a dds:Component ;
     dds:hasContent "의미적 설계 (Ontology)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r1-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r1-c3> a dds:Component ;
     dds:hasContent "네트워크 설계 (VPC)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r2-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r2-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r2-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r2-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r2-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r2-c3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r2-c1> a dds:Component ;
     dds:hasContent "주체"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r2-c2> a dds:Component ;
     dds:hasContent "Agent"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r2-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r2-c3> a dds:Component ;
     dds:hasContent "서버 및 네트워크 인터페이스"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r3-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r3-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r3-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r3-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r3-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r3-c3> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r3-c1> a dds:Component ;
     dds:hasContent "대상"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r3-c2> a dds:Component ;
     dds:hasContent "API 또는 리소스"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r3-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r3-c3> a dds:Component ;
     dds:hasContent "목적지 IP 및 Port"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r4-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r4-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r4-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r4-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r4-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r4-c3> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r4-c1> a dds:Component ;
     dds:hasContent "관계"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r4-c2> a dds:Component ;
     dds:hasContent "접근 및 의존 관계"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r4-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r4-c3> a dds:Component ;
     dds:hasContent "네트워크 연결 경로"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r5-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r5-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r5-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r5-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r5-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r5-c3> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r5-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r5-c1> a dds:Component ;
     dds:hasContent "제약"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r5-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r5-c2> a dds:Component ;
     dds:hasContent "정책 및 실행 조건"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r5-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r5-c3> a dds:Component ;
     dds:hasContent "Security Group 및 Firewall"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t01-09/t33-r6-c1>,
-        <https://example.org/data/component/ia-t01-09/t33-r6-c2>,
-        <https://example.org/data/component/ia-t01-09/t33-r6-c3> ;
+<https://example.org/data/component/ia-t01-09/t34-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t01-09/t34-r6-c1>,
+        <https://example.org/data/component/ia-t01-09/t34-r6-c2>,
+        <https://example.org/data/component/ia-t01-09/t34-r6-c3> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t01-09/t33-r6-c1> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r6-c1> a dds:Component ;
     dds:hasContent "검증"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r6-c2> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r6-c2> a dds:Component ;
     dds:hasContent "SHACL 등"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t01-09/t33-r6-c3> a dds:Component ;
+<https://example.org/data/component/ia-t01-09/t34-r6-c3> a dds:Component ;
     dds:hasContent "네트워크 정책 및 연결성 검사"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .

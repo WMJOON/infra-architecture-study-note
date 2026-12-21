@@ -226,7 +226,7 @@ tags: [학습자료, 시스템아키텍처, EDA, 이벤트기반아키텍처, Ev
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-07/p29> a dds:Component ;
-    dds:hasContent "Agentic AI와 AICC 운영 환경은 EDA·Event Sourcing·CQRS의 원리가 가장 직접적으로 빛을 발하는 영역이다. 에이전트가 도구(Tool)를 호출하고, 정책 검증을 거치고, 사람에게 승인을 요청하고, 최종 답변을 생성하는 전 과정이 **불변 이벤트 스트림(Append-Only Event Stream)** 으로 기록된다."@ko ;
+    dds:hasContent "Agentic AI와 AI Agent 운영 환경은 EDA·Event Sourcing·CQRS의 원리가 가장 직접적으로 빛을 발하는 영역이다. 에이전트가 도구(Tool)를 호출하고, 정책 검증을 거치고, 사람에게 승인을 요청하고, 최종 답변을 생성하는 전 과정이 **불변 이벤트 스트림(Append-Only Event Stream)** 으로 기록된다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -735,7 +735,7 @@ tags: [학습자료, 시스템아키텍처, EDA, 이벤트기반아키텍처, Ev
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-t02-07/t30-r4-c1> a dds:Component ;
-    dds:hasContent "**AICC 상담 이벤트**"@ko ;
+    dds:hasContent "**AI Agent 이벤트**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 

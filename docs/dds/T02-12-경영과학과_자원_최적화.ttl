@@ -8,15 +8,25 @@ doc:ia-t02-12 a dds:Document ;
     dds:hasComponent <https://example.org/data/component/ia-t02-12/p1>,
         <https://example.org/data/component/ia-t02-12/s14>,
         <https://example.org/data/component/ia-t02-12/s2>,
-        <https://example.org/data/component/ia-t02-12/s26>,
-        <https://example.org/data/component/ia-t02-12/s39>,
-        <https://example.org/data/component/ia-t02-12/s43>,
-        <https://example.org/data/component/ia-t02-12/s49>,
+        <https://example.org/data/component/ia-t02-12/s27>,
+        <https://example.org/data/component/ia-t02-12/s40>,
+        <https://example.org/data/component/ia-t02-12/s44>,
         <https://example.org/data/component/ia-t02-12/s5>,
+        <https://example.org/data/component/ia-t02-12/s50>,
         <https://example.org/data/component/ia-t02-12/s9> ;
     dds:usesDesignSystem design:PlanningSystem .
 
-<https://example.org/data/component/ia-t02-12/code45> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/code25> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "M/M/1 활용률 증가에 따른 평균 큐 대기시간 배수 (하키스틱 곡선)"
+    x-axis ["50%", "60%", "70%", "80%", "85%", "90%", "95%"]
+    y-axis "대기시간 배수" 0 --> 20
+    line [1.0, 1.5, 2.3, 4.0, 5.7, 9.0, 19.0]"""@ko ;
+    dds:hasOrder 12 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-t02-12/code46> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """flowchart TD
     ONT["1. 온톨로지 · 의미 제약<br/>(w3c-ontology-study-notes)<br/>업무 정책 · 권한 · 허용 경로(R-P, P-R, O-P)"] --> OPT["2. 데이터분석 · 경영과학 최적화<br/>(data-analysis-study-note)<br/>수요/품질 추정 · A/B 실험 · LP/MILP 라우팅"]
@@ -95,119 +105,119 @@ doc:ia-t02-12 a dds:Document ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l36-i1>,
-        <https://example.org/data/component/ia-t02-12/l36-i2>,
-        <https://example.org/data/component/ia-t02-12/l36-i3>,
-        <https://example.org/data/component/ia-t02-12/l36-i4>,
-        <https://example.org/data/component/ia-t02-12/l36-i5>,
-        <https://example.org/data/component/ia-t02-12/l36-i6>,
-        <https://example.org/data/component/ia-t02-12/l36-i7>,
-        <https://example.org/data/component/ia-t02-12/l36-i8> ;
+<https://example.org/data/component/ia-t02-12/l37> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l37-i1>,
+        <https://example.org/data/component/ia-t02-12/l37-i2>,
+        <https://example.org/data/component/ia-t02-12/l37-i3>,
+        <https://example.org/data/component/ia-t02-12/l37-i4>,
+        <https://example.org/data/component/ia-t02-12/l37-i5>,
+        <https://example.org/data/component/ia-t02-12/l37-i6>,
+        <https://example.org/data/component/ia-t02-12/l37-i7>,
+        <https://example.org/data/component/ia-t02-12/l37-i8> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t02-12/l36-i1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i1> a dds:Component ;
     dds:hasContent "$I$: 상담 업무 유형 집합 (예: FAQ, 주문/배송, 복합 분쟁)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i2> a dds:Component ;
     dds:hasContent "$J$: AI 모델 티어 집합 (예: 경량 모델, 중형 모델, 고성능 모델)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i3> a dds:Component ;
     dds:hasContent "$x_{ij}$: 의사결정변수 — 업무 유형 $i$ 중 모델 티어 $j$ 로 배분할 요청 수"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i4> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i4> a dds:Component ;
     dds:hasContent "$c_{ij}$: 업무 $i$ 를 모델 $j$ 로 처리할 때의 건당 추론 비용"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i5> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i5> a dds:Component ;
     dds:hasContent "$D_i$: 기간 내 업무 유형 $i$ 의 총 예상 요청량 (수요 충족 제약)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i6> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i6> a dds:Component ;
     dds:hasContent "$q_{ij}$: 업무 $i$ 에 대한 모델 $j$ 의 예상 성공률(품질 점수), $Q_{\\min}$ 은 전체 최소 허용 성공률"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i7> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i7> a dds:Component ;
     dds:hasContent "$l_{ij}$: 업무 $i$ 에 대한 모델 $j$ 의 평균 응답시간, $L_{\\max}$ 는 전체 최대 허용 평균 응답시간"@ko ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l36-i8> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l37-i8> a dds:Component ;
     dds:hasContent "$K_j$: 모델 티어 $j$ 의 가용 용량 또는 API 쿼터 상한"@ko ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l41-i1>,
-        <https://example.org/data/component/ia-t02-12/l41-i2>,
-        <https://example.org/data/component/ia-t02-12/l41-i3>,
-        <https://example.org/data/component/ia-t02-12/l41-i4>,
-        <https://example.org/data/component/ia-t02-12/l41-i5>,
-        <https://example.org/data/component/ia-t02-12/l41-i6> ;
+<https://example.org/data/component/ia-t02-12/l42> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l42-i1>,
+        <https://example.org/data/component/ia-t02-12/l42-i2>,
+        <https://example.org/data/component/ia-t02-12/l42-i3>,
+        <https://example.org/data/component/ia-t02-12/l42-i4>,
+        <https://example.org/data/component/ia-t02-12/l42-i5>,
+        <https://example.org/data/component/ia-t02-12/l42-i6> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t02-12/l41-i1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i1> a dds:Component ;
     dds:hasContent "**이산 의사결정변수:** 리전 $r$ 에 모델 $m$ 을 배포할지 여부($y_{r,m} = 0$ 또는 $1$), 리전 $r$ 의 예약 GPU 인스턴스 대수($n_r \\ge 0$, 정수)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41-i2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i2> a dds:Component ;
     dds:hasContent "**비용 구조:** 상시 가동 예약 GPU의 **고정비** + 피크 초과분을 외부 API나 온디맨드 GPU로 넘길 때의 **변동비** + 리전 간 데이터 전송비"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41-i3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i3> a dds:Component ;
     dds:hasContent "**핵심 제약조건:**"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41-i4> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i4> a dds:Component ;
     dds:hasContent "**데이터 주권(Data Residency):** 개인정보(PII)가 포함된 요청은 지정된 국내 리전 밖으로 라우팅 불가"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41-i5> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i5> a dds:Component ;
     dds:hasContent "**네트워크 지연(RTT):** 실시간 음성 상담은 사용자와 가장 가까운 리전으로 우선 배정"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l41-i6> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l42-i6> a dds:Component ;
     dds:hasContent "**가용성 이중화:** 핵심 모델은 장애 대비 최소 2개 이상 가용 영역(AZ) 또는 리전에 분산 배포($\\sum_r y_{r,m} \\ge 2$)"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l50> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l50-i1>,
-        <https://example.org/data/component/ia-t02-12/l50-i2>,
-        <https://example.org/data/component/ia-t02-12/l50-i3> ;
+<https://example.org/data/component/ia-t02-12/l51> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l51-i1>,
+        <https://example.org/data/component/ia-t02-12/l51-i2>,
+        <https://example.org/data/component/ia-t02-12/l51-i3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-t02-12/l50-i1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l51-i1> a dds:Component ;
     dds:hasContent "**원리 (What):** 경영과학은 시스템 아키텍처의 자원·모델 배분 트레이드오프를 LP·MILP 수리 모델과 대기행렬 이론($M/M/c$)으로 정식화해 제약조건 하의 최적해를 찾는 방법론이다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l50-i2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l51-i2> a dds:Component ;
     dds:hasContent "**보는 법 (How):** 활용률 $\\rho$ 가 70~80%를 넘어 대기시간 폭발 구간에 진입하지 않았는지 확인하고, 모델 라우팅·GPU 배치를 목적함수(비용)·의사결정변수(배분량/배치)·제약조건(품질·지연·주권·이중화)으로 분리해 검증하며, 온톨로지(의미 제약)·데이터분석(최적화)·인프라(신뢰 경계)가 피드백 루프로 연결되어 있는지 점검한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-t02-12/l50-i3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/l51-i3> a dds:Component ;
     dds:hasContent "**함정과 경계 (When / Limit):** 수리 모델의 입력 파라미터(성공률 $q_{ij}$, 지연 $l_{ij}$, 수요 $D_i$)가 실제 관측 데이터와 어긋나면 최적해도 현실에서 실패하며, MILP를 실시간 요청 경로에 직접 넣으면 솔버 지연 자체가 병목이 되므로 계획(오프라인)과 라우팅(온라인) 주기를 분리해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
@@ -276,20 +286,13 @@ $$"""@ko ;
     dds:hasOrder 10 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p25> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p26> a dds:Component ;
     dds:hasContent "---"@ko ;
-    dds:hasOrder 12 ;
+    dds:hasOrder 13 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p27> a dds:Component ;
-    dds:hasContent "01편의 AICC 모델 라우팅 사례를 여러 업무 유형(단순 FAQ, 주문 조회, 복합 클레임 등)과 여러 모델 티어(경량, 중형, 고성능)를 포함하는 LP 모델로 정식화한다."@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/ia-t02-12/p29> a dds:Component ;
-    dds:hasContent """$$
-\\min \\sum_{i \\in I} \\sum_{j \\in J} c_{ij} x_{ij}
-$$"""@ko ;
+<https://example.org/data/component/ia-t02-12/p28> a dds:Component ;
+    dds:hasContent "01편의 AI Agent 모델 라우팅 사례를 여러 업무 유형(단순 FAQ, 주문 조회, 복합 클레임 등)과 여러 모델 티어(경량, 중형, 고성능)를 포함하는 LP 모델로 정식화한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
@@ -298,40 +301,47 @@ $$"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p31> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p30> a dds:Component ;
     dds:hasContent """$$
-\\sum_{j \\in J} x_{ij} = D_i \\quad \\forall i \\in I
+\\min \\sum_{i \\in I} \\sum_{j \\in J} c_{ij} x_{ij}
 $$"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-12/p32> a dds:Component ;
     dds:hasContent """$$
+\\sum_{j \\in J} x_{ij} = D_i \\quad \\forall i \\in I
+$$"""@ko ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-t02-12/p33> a dds:Component ;
+    dds:hasContent """$$
 \\frac{\\sum_{i \\in I} \\sum_{j \\in J} q_{ij} x_{ij}}{\\sum_{i \\in I} D_i} \\ge Q_{\\min}
 $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p33> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p34> a dds:Component ;
     dds:hasContent """$$
 \\frac{\\sum_{i \\in I} \\sum_{j \\in J} l_{ij} x_{ij}}{\\sum_{i \\in I} D_i} \\le L_{\\max}
 $$"""@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p34> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p35> a dds:Component ;
     dds:hasContent """$$
 \\sum_{i \\in I} x_{ij} \\le K_j \\quad \\forall j \\in J, \\qquad x_{ij} \\ge 0
 $$"""@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p37> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p38> a dds:Component ;
     dds:hasContent "이 수리 모델의 큰 장점은 최적 배분표($x_{ij}$)뿐 아니라 **민감도 분석(Shadow Price / 잠재가격)** 을 얻을 수 있다는 점이다. 예를 들어 \"고성능 모델 쿼터 $K_{\\text{large}}$ 를 10% 늘릴 때 총비용이 얼마나 변하는가\" 또는 \"평균 응답시간 상한 $L_{\\max}$ 를 0.2초 완화하면 비용이 얼마나 절감되는가\"를 정량적으로 답할 수 있다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p38> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p39> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
@@ -341,27 +351,27 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p40> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p41> a dds:Component ;
     dds:hasContent "모델 라우팅이 \"들어온 요청을 어디로 보낼까\"의 문제라면, **멀티-리전 및 GPU 배치** 는 \"어느 리전에 어떤 GPU 인스턴스를 몇 대 상시 띄워 둘까\"를 결정하는 **MILP** 문제다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p42> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p43> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p44> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p45> a dds:Component ;
     dds:hasContent "지금까지 학습한 인프라·시스템 아키텍처는 독립적으로 존재하지 않는다. AI 서비스를 실제로 설계·운영할 때는 **온톨로지(의미 제약)**, **데이터분석·경영과학(수요 추정과 최적화)**, **인프라·아키텍처(신뢰 경계와 실행 보장)** 세 축이 하나의 루프로 맞물린다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p47> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p48> a dds:Component ;
     dds:hasContent "세 영역 중 어느 하나라도 빠지면 시스템은 불완전해진다. 의미 제약이 없으면 빠르고 저렴하지만 **잘못된 권한을 실행하는 위험한 Agent** 가 되고, 최적화가 없으면 안전하지만 **비용이 폭증하는 지속 불가능한 시스템** 이 되며, 인프라 신뢰 경계와 복원력이 없으면 완벽한 수식 모델도 **피크 장애 한 번에 무너지는 종이 설계** 에 그친다."@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-t02-12/p48> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/p49> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Paragraph .
@@ -382,7 +392,8 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t02-12/s14> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l16>,
+    dds:hasChild <https://example.org/data/component/ia-t02-12/code25>,
+        <https://example.org/data/component/ia-t02-12/l16>,
         <https://example.org/data/component/ia-t02-12/l19>,
         <https://example.org/data/component/ia-t02-12/l22>,
         <https://example.org/data/component/ia-t02-12/p15>,
@@ -391,7 +402,7 @@ $$"""@ko ;
         <https://example.org/data/component/ia-t02-12/p20>,
         <https://example.org/data/component/ia-t02-12/p21>,
         <https://example.org/data/component/ia-t02-12/p23>,
-        <https://example.org/data/component/ia-t02-12/p25>,
+        <https://example.org/data/component/ia-t02-12/p26>,
         <https://example.org/data/component/ia-t02-12/s14-h>,
         <https://example.org/data/component/ia-t02-12/t24> ;
     dds:hasOrder 5 ;
@@ -414,94 +425,83 @@ $$"""@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s26> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/p27>,
-        <https://example.org/data/component/ia-t02-12/s26-h>,
-        <https://example.org/data/component/ia-t02-12/s28>,
-        <https://example.org/data/component/ia-t02-12/s30>,
-        <https://example.org/data/component/ia-t02-12/s35> ;
+<https://example.org/data/component/ia-t02-12/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/p28>,
+        <https://example.org/data/component/ia-t02-12/s27-h>,
+        <https://example.org/data/component/ia-t02-12/s29>,
+        <https://example.org/data/component/ia-t02-12/s31>,
+        <https://example.org/data/component/ia-t02-12/s36> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s26-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s27-h> a dds:Component ;
     dds:hasContent "12.4 AI 모델 티어 라우팅 비용 최소화 수리 모델"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s28> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/p29>,
-        <https://example.org/data/component/ia-t02-12/s28-h> ;
+<https://example.org/data/component/ia-t02-12/s29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/p30>,
+        <https://example.org/data/component/ia-t02-12/s29-h> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s28-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s29-h> a dds:Component ;
     dds:hasContent "목적함수 (총 추론 비용 최소화)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s30> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/p31>,
-        <https://example.org/data/component/ia-t02-12/p32>,
+<https://example.org/data/component/ia-t02-12/s31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/p32>,
         <https://example.org/data/component/ia-t02-12/p33>,
         <https://example.org/data/component/ia-t02-12/p34>,
-        <https://example.org/data/component/ia-t02-12/s30-h> ;
+        <https://example.org/data/component/ia-t02-12/p35>,
+        <https://example.org/data/component/ia-t02-12/s31-h> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s30-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s31-h> a dds:Component ;
     dds:hasContent "제약조건"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s35> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l36>,
-        <https://example.org/data/component/ia-t02-12/p37>,
+<https://example.org/data/component/ia-t02-12/s36> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l37>,
         <https://example.org/data/component/ia-t02-12/p38>,
-        <https://example.org/data/component/ia-t02-12/s35-h> ;
+        <https://example.org/data/component/ia-t02-12/p39>,
+        <https://example.org/data/component/ia-t02-12/s36-h> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s35-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s36-h> a dds:Component ;
     dds:hasContent "기호 해설"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s39> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l41>,
-        <https://example.org/data/component/ia-t02-12/p40>,
-        <https://example.org/data/component/ia-t02-12/p42>,
-        <https://example.org/data/component/ia-t02-12/s39-h> ;
+<https://example.org/data/component/ia-t02-12/s40> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l42>,
+        <https://example.org/data/component/ia-t02-12/p41>,
+        <https://example.org/data/component/ia-t02-12/p43>,
+        <https://example.org/data/component/ia-t02-12/s40-h> ;
     dds:hasOrder 7 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s39-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s40-h> a dds:Component ;
     dds:hasContent "12.5 멀티-리전 및 GPU 배치 최적화"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-t02-12/s43> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/code45>,
-        <https://example.org/data/component/ia-t02-12/p44>,
-        <https://example.org/data/component/ia-t02-12/p47>,
+<https://example.org/data/component/ia-t02-12/s44> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/code46>,
+        <https://example.org/data/component/ia-t02-12/p45>,
         <https://example.org/data/component/ia-t02-12/p48>,
-        <https://example.org/data/component/ia-t02-12/s43-h>,
-        <https://example.org/data/component/ia-t02-12/t46> ;
+        <https://example.org/data/component/ia-t02-12/p49>,
+        <https://example.org/data/component/ia-t02-12/s44-h>,
+        <https://example.org/data/component/ia-t02-12/t47> ;
     dds:hasOrder 8 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-t02-12/s43-h> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/s44-h> a dds:Component ;
     dds:hasContent "12.6 3개 자매 저장소 통합 관점: 의미 · 최적화 · 신뢰 경계"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:Heading .
-
-<https://example.org/data/component/ia-t02-12/s49> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/l50>,
-        <https://example.org/data/component/ia-t02-12/s49-h> ;
-    dds:hasOrder 9 ;
-    dds:hasStructure structure:Section .
-
-<https://example.org/data/component/ia-t02-12/s49-h> a dds:Component ;
-    dds:hasContent "12.7 [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -515,6 +515,17 @@ $$"""@ko ;
 
 <https://example.org/data/component/ia-t02-12/s5-h> a dds:Component ;
     dds:hasContent "12.1 왜 아키텍처에 경영과학(Operations Research)이 필요한가?"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-t02-12/s50> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/l51>,
+        <https://example.org/data/component/ia-t02-12/s50-h> ;
+    dds:hasOrder 9 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-t02-12/s50-h> a dds:Component ;
+    dds:hasContent "12.7 [3축 지식 정리]"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -793,122 +804,122 @@ $$"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/t46-r1>,
-        <https://example.org/data/component/ia-t02-12/t46-r2>,
-        <https://example.org/data/component/ia-t02-12/t46-r3>,
-        <https://example.org/data/component/ia-t02-12/t46-r4> ;
+<https://example.org/data/component/ia-t02-12/t47> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/t47-r1>,
+        <https://example.org/data/component/ia-t02-12/t47-r2>,
+        <https://example.org/data/component/ia-t02-12/t47-r3>,
+        <https://example.org/data/component/ia-t02-12/t47-r4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-t02-12/t46-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/t46-r1-c1>,
-        <https://example.org/data/component/ia-t02-12/t46-r1-c2>,
-        <https://example.org/data/component/ia-t02-12/t46-r1-c3>,
-        <https://example.org/data/component/ia-t02-12/t46-r1-c4> ;
+<https://example.org/data/component/ia-t02-12/t47-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/t47-r1-c1>,
+        <https://example.org/data/component/ia-t02-12/t47-r1-c2>,
+        <https://example.org/data/component/ia-t02-12/t47-r1-c3>,
+        <https://example.org/data/component/ia-t02-12/t47-r1-c4> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-12/t46-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r1-c1> a dds:Component ;
     dds:hasContent "자매 저장소 영역"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r1-c2> a dds:Component ;
     dds:hasContent "핵심 질문"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r1-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r1-c3> a dds:Component ;
     dds:hasContent "아키텍처에서의 역할"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r1-c4> a dds:Component ;
-    dds:hasContent "AICC Agentic AI 적용 사례"@ko ;
+<https://example.org/data/component/ia-t02-12/t47-r1-c4> a dds:Component ;
+    dds:hasContent "AI Agent Agentic AI 적용 사례"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/t46-r2-c1>,
-        <https://example.org/data/component/ia-t02-12/t46-r2-c2>,
-        <https://example.org/data/component/ia-t02-12/t46-r2-c3>,
-        <https://example.org/data/component/ia-t02-12/t46-r2-c4> ;
+<https://example.org/data/component/ia-t02-12/t47-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/t47-r2-c1>,
+        <https://example.org/data/component/ia-t02-12/t47-r2-c2>,
+        <https://example.org/data/component/ia-t02-12/t47-r2-c3>,
+        <https://example.org/data/component/ia-t02-12/t47-r2-c4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-12/t46-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r2-c1> a dds:Component ;
     dds:hasContent "**온톨로지 (`w3c-ontology-study-notes`)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r2-c2> a dds:Component ;
     dds:hasContent "**무엇이 허용되고 금지되는가?**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r2-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r2-c3> a dds:Component ;
     dds:hasContent "의미 제약(Semantic Constraint)과 정책 정합성 검증"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r2-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r2-c4> a dds:Component ;
     dds:hasContent "환불 권한 범위, 개인정보 반출 금지, Agent Tool 실행 정책 검증"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/t46-r3-c1>,
-        <https://example.org/data/component/ia-t02-12/t46-r3-c2>,
-        <https://example.org/data/component/ia-t02-12/t46-r3-c3>,
-        <https://example.org/data/component/ia-t02-12/t46-r3-c4> ;
+<https://example.org/data/component/ia-t02-12/t47-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/t47-r3-c1>,
+        <https://example.org/data/component/ia-t02-12/t47-r3-c2>,
+        <https://example.org/data/component/ia-t02-12/t47-r3-c3>,
+        <https://example.org/data/component/ia-t02-12/t47-r3-c4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-12/t46-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r3-c1> a dds:Component ;
     dds:hasContent "**데이터분석·경영과학 (`data-analysis-study-note`)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r3-c2> a dds:Component ;
     dds:hasContent "**어떤 배분이 가장 효율적인가?**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r3-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r3-c3> a dds:Component ;
     dds:hasContent "수요·품질 통계 추정과 수리적 자원 최적화"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r3-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r3-c4> a dds:Component ;
     dds:hasContent "업무별 모델 성공률 추정, 비용 최소화 모델 라우팅(LP), 피크 예측"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-t02-12/t46-r4-c1>,
-        <https://example.org/data/component/ia-t02-12/t46-r4-c2>,
-        <https://example.org/data/component/ia-t02-12/t46-r4-c3>,
-        <https://example.org/data/component/ia-t02-12/t46-r4-c4> ;
+<https://example.org/data/component/ia-t02-12/t47-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-t02-12/t47-r4-c1>,
+        <https://example.org/data/component/ia-t02-12/t47-r4-c2>,
+        <https://example.org/data/component/ia-t02-12/t47-r4-c3>,
+        <https://example.org/data/component/ia-t02-12/t47-r4-c4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-t02-12/t46-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r4-c1> a dds:Component ;
     dds:hasContent "**인프라·아키텍처 (`infra-architecture-study-note`)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r4-c2> a dds:Component ;
     dds:hasContent "**어떻게 안전하고 끊김 없이 실행할까?**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r4-c3> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r4-c3> a dds:Component ;
     dds:hasContent "신뢰 경계(Trust Boundary), 복원력, 용량 실행 및 관측"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-t02-12/t46-r4-c4> a dds:Component ;
+<https://example.org/data/component/ia-t02-12/t47-r4-c4> a dds:Component ;
     dds:hasContent "VPC·mTLS 격리, Circuit Breaker·Fallback, GPU KV Cache 사이징, 감사 로깅"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .

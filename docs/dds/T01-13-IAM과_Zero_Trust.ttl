@@ -279,7 +279,7 @@ tags: [학습자료, 인프라아키텍처, 보안, IAM, ZeroTrust, RBAC, ABAC, 
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-13/p25> a dds:Component ;
-    dds:hasContent "위 정책은 소속 브랜드(`brand_a`)의 주문에 한해 고객 인증(`customer_verified: true`)이 완료되었을 때만 조회를 허용하는 개념적 예시다. AICC 같은 멀티테넌트 서비스에서는 동일한 상담사 역할이라도 소속 브랜드, 고객 인증 상태, 처리 업무에 따라 세밀하게 권한을 분기해야 하므로 ABAC이 특히 유용하다."@ko ;
+    dds:hasContent "위 정책은 소속 브랜드(`brand_a`)의 주문에 한해 고객 인증(`customer_verified: true`)이 완료되었을 때만 조회를 허용하는 개념적 예시다. AI Agent 같은 멀티테넌트 서비스에서는 동일한 상담사 역할이라도 소속 브랜드, 고객 인증 상태, 처리 업무에 따라 세밀하게 권한을 분기해야 하므로 ABAC이 특히 유용하다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 

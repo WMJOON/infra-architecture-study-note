@@ -280,7 +280,7 @@ tags: [학습자료, 인프라아키텍처, 네트워크, 보안, Firewall, WAF,
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-t01-10/p33> a dds:Component ;
-    dds:hasContent "AICC 서비스를 구성할 때는 기본적으로 모든 접근을 차단하고 필요한 통신만 명시적으로 허용하는 **Default Deny** 정책을 적용한다. 이는 **최소 권한 원칙**(Principle of Least Privilege)을 네트워크 계층에 구현한 사례다."@ko ;
+    dds:hasContent "AI Agent 서비스를 구성할 때는 기본적으로 모든 접근을 차단하고 필요한 통신만 명시적으로 허용하는 **Default Deny** 정책을 적용한다. 이는 **최소 권한 원칙**(Principle of Least Privilege)을 네트워크 계층에 구현한 사례다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 

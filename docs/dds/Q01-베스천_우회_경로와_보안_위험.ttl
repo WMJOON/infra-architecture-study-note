@@ -7,76 +7,85 @@
 doc:ia-q-01 a dds:Document ;
     dds:hasComponent <https://example.org/data/component/ia-q-01/p1>,
         <https://example.org/data/component/ia-q-01/s2>,
-        <https://example.org/data/component/ia-q-01/s23>,
+        <https://example.org/data/component/ia-q-01/s24>,
         <https://example.org/data/component/ia-q-01/s5>,
         <https://example.org/data/component/ia-q-01/s8> ;
     dds:usesDesignSystem design:PlanningSystem .
 
-<https://example.org/data/component/ia-q-01/l14> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l14-i1>,
-        <https://example.org/data/component/ia-q-01/l14-i2>,
-        <https://example.org/data/component/ia-q-01/l14-i3> ;
+<https://example.org/data/component/ia-q-01/code14> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    A["관리자 / 외부 접속"] -->|"정상 경로: MFA · 세션 감사 로그"| B["Bastion Host"]
+    B -->|"허용된 내부 관리 포트"| S["내부 서버 / 운영 DB"]
+    A -.->|"우회 경로 (Bypass Path)<br>잔존 공인 IP · 방화벽 오류 · 감사 누락"| S"""@ko ;
     dds:hasOrder 3 ;
+    dds:hasStructure structure:CodeBlock .
+
+<https://example.org/data/component/ia-q-01/l15> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/l15-i1>,
+        <https://example.org/data/component/ia-q-01/l15-i2>,
+        <https://example.org/data/component/ia-q-01/l15-i3> ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-q-01/l14-i1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l15-i1> a dds:Component ;
     dds:hasContent "**대표 유형:** 내부 서버의 공인 IP 잔존, 방화벽 예외 규칙 오류, 폐쇄되지 않은 레거시 관리 경로, 다른 서버를 경유한 네트워크 권한 오류"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l14-i2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l15-i2> a dds:Component ;
     dds:hasContent "**실무 발생 원인:** 장애 대응용 임시 경로 방치, 인프라 변경 시 방화벽 누락, 신규 시스템 정책 미적용, 담당자 교체 시 인수인계 누락"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l14-i3> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l15-i3> a dds:Component ;
     dds:hasContent "**구분할 점:** 우회 경로의 *존재*는 보안 아키텍처 통제 범위의 빈틈이며, 실제 무단 접근·정보 유출(보안 사고)과는 구분해 조사해야 한다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l20> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l20-i1>,
-        <https://example.org/data/component/ia-q-01/l20-i2>,
-        <https://example.org/data/component/ia-q-01/l20-i3>,
-        <https://example.org/data/component/ia-q-01/l20-i4>,
-        <https://example.org/data/component/ia-q-01/l20-i5> ;
+<https://example.org/data/component/ia-q-01/l21> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/l21-i1>,
+        <https://example.org/data/component/ia-q-01/l21-i2>,
+        <https://example.org/data/component/ia-q-01/l21-i3>,
+        <https://example.org/data/component/ia-q-01/l21-i4>,
+        <https://example.org/data/component/ia-q-01/l21-i5> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:List ;
     dds:ordered true .
 
-<https://example.org/data/component/ia-q-01/l20-i1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l21-i1> a dds:Component ;
     dds:hasContent "Agent가 어느 시스템에 접근할 수 있는가?"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l20-i2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l21-i2> a dds:Component ;
     dds:hasContent "어떤 자격 증명으로 접근하는가?"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l20-i3> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l21-i3> a dds:Component ;
     dds:hasContent "허용된 접근 경로 외에 우회 경로가 존재하는가?"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l20-i4> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l21-i4> a dds:Component ;
     dds:hasContent "특정 Agent가 침해되었을 때 피해 범위(Blast Radius)는 어디까지인가?"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l20-i5> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l21-i5> a dds:Component ;
     dds:hasContent "모든 실행 행위를 감사 추적할 수 있는가?"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-q-01/l24> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l24-i1> ;
+<https://example.org/data/component/ia-q-01/l25> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/l25-i1> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:List ;
     dds:ordered false .
 
-<https://example.org/data/component/ia-q-01/l24-i1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/l25-i1> a dds:Component ;
     dds:hasContent "베스천 우회 경로는 보안 장치의 성능 문제가 아니라 **정책 강제 범위의 빈틈과 감사 추적 사각지대**를 뜻하며, “정책의 존재”와 “정책의 실효성”은 반드시 구분해 검증해야 한다."@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
@@ -119,22 +128,22 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-q-01/p17> a dds:Component ;
+<https://example.org/data/component/ia-q-01/p18> a dds:Component ;
     dds:hasContent "더 심각한 문제는 **감사 추적의 공백**이다. 접속 로그를 베스천에서만 수집하고 있었다면 우회 경로로 들어온 접근은 기록에 남지 않아, 과거에 무단 접근이 있었는지조차 확인할 수 없다. 보안 감사에서는 “베스천이 존재하는가”가 아니라 **“모든 접근 경로에서 보안 정책이 강제되는가”** 를 본다."@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-q-01/p19> a dds:Component ;
+<https://example.org/data/component/ia-q-01/p20> a dds:Component ;
     dds:hasContent "라우터·스위치 CLI를 다룰 필요는 없지만, **시스템의 연결 구조와 신뢰 경계(Trust Boundary)** 를 설계할 수 있어야 한다. 특히 Agentic AI에서는 아래 5가지 질문에 답할 수 있어야 한다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-q-01/p21> a dds:Component ;
+<https://example.org/data/component/ia-q-01/p22> a dds:Component ;
     dds:hasContent "온톨로지가 시스템의 **의미적 제약**을 정의한다면, 네트워크는 실제 통신 가능 범위라는 **기술적 제약**을 결정한다. 의미적으로 금지한 행위가 인프라 수준에서는 열려 있을 수 있으므로, 신뢰할 수 있는 AI 시스템을 설계하려면 두 계층을 함께 봐야 한다."@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-q-01/p22> a dds:Component ;
+<https://example.org/data/component/ia-q-01/p23> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
@@ -155,7 +164,8 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-q-01/s12> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l14>,
+    dds:hasChild <https://example.org/data/component/ia-q-01/code14>,
+        <https://example.org/data/component/ia-q-01/l15>,
         <https://example.org/data/component/ia-q-01/p13>,
         <https://example.org/data/component/ia-q-01/s12-h> ;
     dds:hasOrder 3 ;
@@ -166,28 +176,28 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-q-01/s15> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/p17>,
-        <https://example.org/data/component/ia-q-01/s15-h>,
-        <https://example.org/data/component/ia-q-01/t16> ;
+<https://example.org/data/component/ia-q-01/s16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/p18>,
+        <https://example.org/data/component/ia-q-01/s16-h>,
+        <https://example.org/data/component/ia-q-01/t17> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-q-01/s15-h> a dds:Component ;
+<https://example.org/data/component/ia-q-01/s16-h> a dds:Component ;
     dds:hasContent "③ 접근 범위별 위험도와 감사 추적(Audit Trail) 사각지대"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-q-01/s18> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l20>,
-        <https://example.org/data/component/ia-q-01/p19>,
-        <https://example.org/data/component/ia-q-01/p21>,
+<https://example.org/data/component/ia-q-01/s19> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/l21>,
+        <https://example.org/data/component/ia-q-01/p20>,
         <https://example.org/data/component/ia-q-01/p22>,
-        <https://example.org/data/component/ia-q-01/s18-h> ;
+        <https://example.org/data/component/ia-q-01/p23>,
+        <https://example.org/data/component/ia-q-01/s19-h> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-q-01/s18-h> a dds:Component ;
+<https://example.org/data/component/ia-q-01/s19-h> a dds:Component ;
     dds:hasContent "④ AI 서비스 기획자가 네트워크를 알아야 하는 이유"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -204,13 +214,13 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-q-01/s23> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/l24>,
-        <https://example.org/data/component/ia-q-01/s23-h> ;
+<https://example.org/data/component/ia-q-01/s24> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/l25>,
+        <https://example.org/data/component/ia-q-01/s24-h> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-q-01/s23-h> a dds:Component ;
+<https://example.org/data/component/ia-q-01/s24-h> a dds:Component ;
     dds:hasContent "3. 한 줄 정리 (Takeaway)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
@@ -229,8 +239,8 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
 
 <https://example.org/data/component/ia-q-01/s8> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-q-01/s12>,
-        <https://example.org/data/component/ia-q-01/s15>,
-        <https://example.org/data/component/ia-q-01/s18>,
+        <https://example.org/data/component/ia-q-01/s16>,
+        <https://example.org/data/component/ia-q-01/s19>,
         <https://example.org/data/component/ia-q-01/s8-h>,
         <https://example.org/data/component/ia-q-01/s9> ;
     dds:hasOrder 4 ;
@@ -359,108 +369,108 @@ tags: [꼬리질문, 베스천, 우회경로, 감사추적, 신뢰경계, 네트
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r1>,
-        <https://example.org/data/component/ia-q-01/t16-r2>,
-        <https://example.org/data/component/ia-q-01/t16-r3>,
-        <https://example.org/data/component/ia-q-01/t16-r4>,
-        <https://example.org/data/component/ia-q-01/t16-r5>,
-        <https://example.org/data/component/ia-q-01/t16-r6> ;
+<https://example.org/data/component/ia-q-01/t17> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r1>,
+        <https://example.org/data/component/ia-q-01/t17-r2>,
+        <https://example.org/data/component/ia-q-01/t17-r3>,
+        <https://example.org/data/component/ia-q-01/t17-r4>,
+        <https://example.org/data/component/ia-q-01/t17-r5>,
+        <https://example.org/data/component/ia-q-01/t17-r6> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-q-01/t16-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r1-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r1-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r1-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r1-c2> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r1-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r1-c1> a dds:Component ;
     dds:hasContent "상황"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r1-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r1-c2> a dds:Component ;
     dds:hasContent "일반적인 위험도"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r2-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r2-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r2-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r2-c2> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r2-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r2-c1> a dds:Component ;
     dds:hasContent "사내망에서만 우회 가능"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r2-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r2-c2> a dds:Component ;
     dds:hasContent "중간 ~ 높음"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r3-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r3-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r3-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r3-c2> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r3-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r3-c1> a dds:Component ;
     dds:hasContent "외부 인터넷에서 직접 접근 가능"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r3-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r3-c2> a dds:Component ;
     dds:hasContent "높음"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r4-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r4-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r4-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r4-c2> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r4-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r4-c1> a dds:Component ;
     dds:hasContent "다중 인증(MFA) 우회 가능"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r4-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r4-c2> a dds:Component ;
     dds:hasContent "매우 높음"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r5-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r5-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r5> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r5-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r5-c2> ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r5-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r5-c1> a dds:Component ;
     dds:hasContent "운영 DB 및 개인정보 접근 가능"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r5-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r5-c2> a dds:Component ;
     dds:hasContent "매우 높음"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-q-01/t16-r6-c1>,
-        <https://example.org/data/component/ia-q-01/t16-r6-c2> ;
+<https://example.org/data/component/ia-q-01/t17-r6> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-q-01/t17-r6-c1>,
+        <https://example.org/data/component/ia-q-01/t17-r6-c2> ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-q-01/t16-r6-c1> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r6-c1> a dds:Component ;
     dds:hasContent "실제 무단 접근 및 정보 유출 확인"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-q-01/t16-r6-c2> a dds:Component ;
+<https://example.org/data/component/ia-q-01/t17-r6-c2> a dds:Component ;
     dds:hasContent "**보안 사고**"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .

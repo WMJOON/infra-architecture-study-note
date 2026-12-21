@@ -47,6 +47,23 @@ DNS는 전 세계 모든 도메인을 단일 서버에 모아 두지 않고, 관
 
 온톨로지 관점에서 보면 DNS는 **계층적 네임스페이스**와 **관리 권한의 위임**이라는 구조적 공통점을 가진다. 다만 DNS 계층은 개념의 의미를 분류하는 분류 체계(Taxonomy)가 아니라, 이름 공간과 운영 관리 권한을 구분하기 위한 체계다.
 
+```mermaid
+sequenceDiagram
+    participant C as 클라이언트
+    participant R as Recursive Resolver
+    participant Root as Root DNS
+    participant TLD as TLD DNS (.com)
+    participant Auth as Authoritative DNS
+    C->>R: 1. api.example.com 질의
+    R->>Root: 2. .com 담당 서버 위치?
+    Root-->>R: 3. TLD DNS 주소 응답
+    R->>TLD: 4. example.com 담당 서버 위치?
+    TLD-->>R: 5. Authoritative DNS 주소 응답
+    R->>Auth: 6. api.example.com의 A 레코드?
+    Auth-->>R: 7. 203.0.113.10 응답 (TTL 포함)
+    R-->>C: 8. 203.0.113.10 반환 및 캐싱
+```
+
 ---
 
 ## 5.3 주요 DNS 레코드

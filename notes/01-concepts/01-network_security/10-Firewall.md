@@ -125,7 +125,7 @@ flowchart LR
 
 ## 10.6 AI 서비스 방화벽 정책 사례
 
-AICC 서비스를 구성할 때는 기본적으로 모든 접근을 차단하고 필요한 통신만 명시적으로 허용하는 **Default Deny** 정책을 적용한다. 이는 **최소 권한 원칙**(Principle of Least Privilege)을 네트워크 계층에 구현한 사례다.
+AI Agent 서비스를 구성할 때는 기본적으로 모든 접근을 차단하고 필요한 통신만 명시적으로 허용하는 **Default Deny** 정책을 적용한다. 이는 **최소 권한 원칙**(Principle of Least Privilege)을 네트워크 계층에 구현한 사례다.
 
 | 출발지 | 목적지 | Port | 정책 |
 | :--- | :--- | :--- | :--- |

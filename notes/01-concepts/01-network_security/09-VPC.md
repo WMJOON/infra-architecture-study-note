@@ -40,7 +40,7 @@ AWS나 GCP의 물리적 인프라는 여러 고객이 공유하지만, 각 고�
 
 ## 9.3 AI 서비스 VPC 설계 사례
 
-AICC 서비스를 클라우드에서 운영할 때 계층별로 서브넷을 분리한 전형적인 3-Tier VPC 구조는 다음과 같다.
+AI Agent 서비스를 클라우드에서 운영할 때 계층별로 서브넷을 분리한 전형적인 3-Tier VPC 구조는 다음과 같다.
 
 ```mermaid
 flowchart LR
@@ -91,6 +91,13 @@ AWS VPC에서는 대표적으로 **Security Group**과 **Network ACL**(NACL)을 
 | 응답 트래픽 | 허용된 연결의 응답 자동 허용 | 응답 방향의 규칙도 별도 필요 |
 
 **Stateful**이란 연결 상태를 기억한다는 뜻이다. 예를 들어 사용자 요청이 Security Group에서 허용되었다면, 해당 연결에 대한 응답 트래픽은 반대 방향의 허용 규칙을 따로 작성하지 않아도 자동으로 전달된다.
+
+```mermaid
+flowchart LR
+    Req["외부 요청 (TCP 443)"] --> NACL["Network ACL (서브넷 경계 · Stateless)<br>Inbound/Outbound 규칙 각각 평가"]
+    NACL --> SG["Security Group (ENI 경계 · Stateful)<br>허용된 요청의 응답은 자동 허용"]
+    SG --> Srv["API / AI Agent 서버"]
+```
 
 ## 9.5 서비스 간 접근 정책
 
