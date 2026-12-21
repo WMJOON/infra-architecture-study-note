@@ -111,7 +111,7 @@ doc:ia-notes-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-notes-readme/t4-r3-c2> a dds:Component ;
-    dds:hasContent "4트랙 16개 로드맵 (9종 실행 예제 완료)"@ko ;
+    dds:hasContent "4트랙 16종 전체 완료"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 

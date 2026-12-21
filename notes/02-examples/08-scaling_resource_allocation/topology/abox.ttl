@@ -1,0 +1,52 @@
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix scale: <http://example.org/infra/scaling#> .
+
+# =============================================================================
+# Compute Pools (Pricing & Capacity in data/instance_pricing.csv)
+# =============================================================================
+
+scale:Pool_ReservedInstance a scale:ComputePool ;
+    rdfs:label "Reserved Instance (1-Yr Commitment)"@en ;
+    scale:poolKey "reserved" ;
+    scale:isPreemptible "false"^^xsd:boolean .
+
+scale:Pool_OnDemandInstance a scale:ComputePool ;
+    rdfs:label "On-Demand Instance"@en ;
+    scale:poolKey "on_demand" ;
+    scale:isPreemptible "false"^^xsd:boolean .
+
+scale:Pool_SpotFallback a scale:ComputePool ;
+    rdfs:label "Spot Fallback Instance"@en ;
+    scale:poolKey "spot" ;
+    scale:isPreemptible "true"^^xsd:boolean .
+
+# =============================================================================
+# Scaling Policies
+# =============================================================================
+
+scale:Policy_ScheduledBaseline a scale:ScalingPolicy ;
+    rdfs:label "Scheduled Baseline Provisioning"@en ;
+    scale:policyKey "scheduled_baseline" .
+
+scale:Policy_ReactiveAutoScale a scale:ScalingPolicy ;
+    rdfs:label "Reactive Auto-Scaling"@en ;
+    scale:policyKey "reactive_autoscale" .
+
+# =============================================================================
+# Service Tiers (Hourly RPS Demand in data/hourly_demand.csv)
+# =============================================================================
+
+scale:Tier_RealtimeAgent a scale:ServiceTier ;
+    rdfs:label "RealtimeAgent"@en ;
+    scale:tierKey "realtime_agent" ;
+    scale:slaCritical "true"^^xsd:boolean ;
+    scale:allowedComputePool scale:Pool_ReservedInstance, scale:Pool_OnDemandInstance ;
+    scale:governedByPolicy scale:Policy_ScheduledBaseline, scale:Policy_ReactiveAutoScale .
+
+scale:Tier_AsyncBatch a scale:ServiceTier ;
+    rdfs:label "AsyncBatch"@en ;
+    scale:tierKey "async_batch" ;
+    scale:slaCritical "false"^^xsd:boolean ;
+    scale:allowedComputePool scale:Pool_ReservedInstance, scale:Pool_OnDemandInstance, scale:Pool_SpotFallback ;
+    scale:governedByPolicy scale:Policy_ReactiveAutoScale .

@@ -1,0 +1,212 @@
+{
+  "example": "04-finops_cost_attribution",
+  "shacl_conforms": true,
+  "platform_summary": {
+    "total_monthly_revenue_usd": 42500.0,
+    "total_direct_cost_usd": 6400.0,
+    "total_shared_cost_usd": 12000.0,
+    "total_cost_usd": 18400.0,
+    "total_contribution_margin_usd": 36100.0,
+    "total_contribution_margin_pct": 84.94,
+    "total_gross_margin_usd": 24100.0,
+    "total_gross_margin_pct": 56.71,
+    "hidden_unprofitable_tenants": [
+      "GrowthB"
+    ]
+  },
+  "tenants": [
+    {
+      "tenant_key": "enterprise_a",
+      "tenant_label": "EnterpriseA",
+      "tier": "Enterprise",
+      "monthly_revenue_usd": 28000.0,
+      "active_seats": 120,
+      "tokens_1m": 300.0,
+      "vector_queries_1k": 600.0,
+      "driver_shares_pct": {
+        "token_share": 25.0,
+        "query_share": 30.0,
+        "seat_share": 66.67
+      },
+      "direct_cost_usd": 1680.0,
+      "direct_cost_by_feature_usd": {
+        "AnalyticsCopilot": 480.0,
+        "DocSearch": 536.0,
+        "SupportAgent": 664.0
+      },
+      "contribution_margin_usd": 26320.0,
+      "contribution_margin_pct": 94.0,
+      "abc_shared_cost_usd": 3900.0,
+      "abc_total_cost_usd": 5580.0,
+      "abc_gross_margin_usd": 22420.0,
+      "abc_gross_margin_pct": 80.07,
+      "naive_shared_cost_usd": 4000.0,
+      "naive_total_cost_usd": 5680.0,
+      "naive_gross_margin_usd": 22320.0,
+      "naive_gross_margin_pct": 79.71,
+      "allocation_distortion_usd": -100.0
+    },
+    {
+      "tenant_key": "growth_b",
+      "tenant_label": "GrowthB",
+      "tier": "Growth",
+      "monthly_revenue_usd": 9000.0,
+      "active_seats": 40,
+      "tokens_1m": 800.0,
+      "vector_queries_1k": 1200.0,
+      "driver_shares_pct": {
+        "token_share": 66.67,
+        "query_share": 60.0,
+        "seat_share": 22.22
+      },
+      "direct_cost_usd": 4160.0,
+      "direct_cost_by_feature_usd": {
+        "AnalyticsCopilot": 2080.0,
+        "DocSearch": 672.0,
+        "SupportAgent": 1408.0
+      },
+      "contribution_margin_usd": 4840.0,
+      "contribution_margin_pct": 53.78,
+      "abc_shared_cost_usd": 7000.0,
+      "abc_total_cost_usd": 11160.0,
+      "abc_gross_margin_usd": -2160.0,
+      "abc_gross_margin_pct": -24.0,
+      "naive_shared_cost_usd": 4000.0,
+      "naive_total_cost_usd": 8160.0,
+      "naive_gross_margin_usd": 840.0,
+      "naive_gross_margin_pct": 9.33,
+      "allocation_distortion_usd": 3000.0
+    },
+    {
+      "tenant_key": "starter_c",
+      "tenant_label": "StarterC",
+      "tier": "Starter",
+      "monthly_revenue_usd": 5500.0,
+      "active_seats": 20,
+      "tokens_1m": 100.0,
+      "vector_queries_1k": 200.0,
+      "driver_shares_pct": {
+        "token_share": 8.33,
+        "query_share": 10.0,
+        "seat_share": 11.11
+      },
+      "direct_cost_usd": 560.0,
+      "direct_cost_by_feature_usd": {
+        "AnalyticsCopilot": 104.0,
+        "DocSearch": 212.0,
+        "SupportAgent": 244.0
+      },
+      "contribution_margin_usd": 4940.0,
+      "contribution_margin_pct": 89.82,
+      "abc_shared_cost_usd": 1100.0,
+      "abc_total_cost_usd": 1660.0,
+      "abc_gross_margin_usd": 3840.0,
+      "abc_gross_margin_pct": 69.82,
+      "naive_shared_cost_usd": 4000.0,
+      "naive_total_cost_usd": 4560.0,
+      "naive_gross_margin_usd": 940.0,
+      "naive_gross_margin_pct": 17.09,
+      "allocation_distortion_usd": -2900.0
+    }
+  ],
+  "features": [
+    {
+      "feature_key": "analytics_copilot",
+      "feature_label": "AnalyticsCopilot",
+      "total_direct_cost_usd": 2664.0,
+      "share_of_direct_cost_pct": 41.62,
+      "by_tenant_usd": {
+        "EnterpriseA": 480.0,
+        "GrowthB": 2080.0,
+        "StarterC": 104.0
+      }
+    },
+    {
+      "feature_key": "doc_search",
+      "feature_label": "DocSearch",
+      "total_direct_cost_usd": 1420.0,
+      "share_of_direct_cost_pct": 22.19,
+      "by_tenant_usd": {
+        "EnterpriseA": 536.0,
+        "GrowthB": 672.0,
+        "StarterC": 212.0
+      }
+    },
+    {
+      "feature_key": "support_agent",
+      "feature_label": "SupportAgent",
+      "total_direct_cost_usd": 2316.0,
+      "share_of_direct_cost_pct": 36.19,
+      "by_tenant_usd": {
+        "EnterpriseA": 664.0,
+        "GrowthB": 1408.0,
+        "StarterC": 244.0
+      }
+    }
+  ],
+  "shared_pools": [
+    {
+      "pool_key": "pool_platform_observability",
+      "pool_label": "Platform Observability & Core Infra",
+      "driver_key": "seat_share",
+      "driver_label": "Active Seat Share",
+      "monthly_fixed_usd": 1800.0,
+      "abc_allocation_usd": {
+        "EnterpriseA": 1200.0,
+        "GrowthB": 400.0,
+        "StarterC": 200.0
+      },
+      "naive_equal_allocation_usd": {
+        "EnterpriseA": 600.0,
+        "GrowthB": 600.0,
+        "StarterC": 600.0
+      }
+    },
+    {
+      "pool_key": "pool_shared_gpu",
+      "pool_label": "Shared GPU Inference Cluster",
+      "driver_key": "token_share",
+      "driver_label": "LLM Token Usage Share",
+      "monthly_fixed_usd": 7200.0,
+      "abc_allocation_usd": {
+        "EnterpriseA": 1800.0,
+        "GrowthB": 4800.0,
+        "StarterC": 600.0
+      },
+      "naive_equal_allocation_usd": {
+        "EnterpriseA": 2400.0,
+        "GrowthB": 2400.0,
+        "StarterC": 2400.0
+      }
+    },
+    {
+      "pool_key": "pool_vector_cluster",
+      "pool_label": "Shared Vector Index Cluster",
+      "driver_key": "query_share",
+      "driver_label": "Vector Query Share",
+      "monthly_fixed_usd": 3000.0,
+      "abc_allocation_usd": {
+        "EnterpriseA": 900.0,
+        "GrowthB": 1800.0,
+        "StarterC": 300.0
+      },
+      "naive_equal_allocation_usd": {
+        "EnterpriseA": 1000.0,
+        "GrowthB": 1000.0,
+        "StarterC": 1000.0
+      }
+    }
+  ],
+  "pm_recommendations": [
+    {
+      "tenant": "GrowthB",
+      "finding": "Naive 균등 배부에서는 월 +$840.00 흑자로 보이나, 실제 ABC 귀속 기준 월 -$2,160.00 (-24.00%) 적자",
+      "action": "Growth 티어에 월간 토큰/쿼리 초과 과금(Overage Metering) 도입 또는 Enterprise 플랜 업셀링(목표 마진 50% 기준 월 최소 $22,320.00) 및 AnalyticsCopilot 배치 쿼리 Rate Limit 적용"
+    },
+    {
+      "tenant": "StarterC",
+      "finding": "Naive 균등 배부로 월 $2,900.00 과대 배부되어 마진이 17.09%로 저평가됨(실제 ABC 마진 69.82%)",
+      "action": "불필요한 가격 인상 대신 고마진 우량 고객으로 분류해 유지(Retention) 및 좌석 확장 유도"
+    }
+  ]
+}

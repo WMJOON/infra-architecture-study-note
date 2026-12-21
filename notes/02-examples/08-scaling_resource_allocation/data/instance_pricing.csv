@@ -1,0 +1,4 @@
+pool_key,hourly_cost_usd,capacity_rps,effective_capacity_factor,max_instances,reactive_cold_start_penalty_usd_per_scaleup
+reserved,1.65,60.0,1.00,40,0.00
+on_demand,3.00,60.0,1.00,40,0.45
+spot,0.90,60.0,0.85,20,0.20

@@ -1,0 +1,88 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix finops: <http://example.org/infra/finops#> .
+
+<http://example.org/infra/finops>
+    a owl:Ontology ;
+    rdfs:label "FinOps & Cost Attribution Topology (TBox)"@en ;
+    rdfs:comment "멀티테넌트 AI Agent SaaS의 고객사·기능·원가풀·배부기준 순수 구조 온톨로지 (단가·사용량·매출 수치는 data/*.csv에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure Only — No Numeric Metrics)
+# =============================================================================
+
+finops:Tenant a owl:Class ;
+    rdfs:label "SaaS Tenant"@en ;
+    rdfs:comment "AI Agent 플랫폼을 구독하는 기업 고객사"@ko .
+
+finops:Feature a owl:Class ;
+    rdfs:label "AI Agent Feature"@en ;
+    rdfs:comment "고객사가 사용하는 AI Agent 기능 모듈(SupportAgent · DocSearch · AnalyticsCopilot)"@ko .
+
+finops:CostPool a owl:Class ;
+    rdfs:label "FinOps Cost Pool"@en ;
+    rdfs:comment "직접원가(Direct) 또는 공유원가(Shared)를 집계하는 비용 풀"@ko .
+
+finops:AllocationDriver a owl:Class ;
+    rdfs:label "Shared Cost Allocation Driver"@en ;
+    rdfs:comment "공유원가 풀을 고객사별로 배부하기 위한 활동 기준(token_share · query_share · seat_share)"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+finops:usesFeature a owl:ObjectProperty ;
+    rdfs:domain finops:Tenant ;
+    rdfs:range finops:Feature ;
+    rdfs:label "uses feature"@en .
+
+finops:incursDirectPool a owl:ObjectProperty ;
+    rdfs:domain finops:Feature ;
+    rdfs:range finops:CostPool ;
+    rdfs:label "incurs direct cost pool"@en .
+
+finops:allocatedBy a owl:ObjectProperty ;
+    rdfs:domain finops:CostPool ;
+    rdfs:range finops:AllocationDriver ;
+    rdfs:label "allocated by driver"@en .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Categorical Metadata Only)
+# =============================================================================
+
+finops:tenantKey a owl:DatatypeProperty ;
+    rdfs:domain finops:Tenant ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 tenant_revenue.csv 및 usage_metrics.csv와 조인하는 고객사 키"@ko .
+
+finops:tierLabel a owl:DatatypeProperty ;
+    rdfs:domain finops:Tenant ;
+    rdfs:range xsd:string ;
+    rdfs:comment "구독 요금제 티어 라벨(Enterprise · Growth · Starter)"@ko .
+
+finops:featureKey a owl:DatatypeProperty ;
+    rdfs:domain finops:Feature ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 usage_metrics.csv와 조인하는 기능 키"@ko .
+
+finops:costPoolKey a owl:DatatypeProperty ;
+    rdfs:domain finops:CostPool ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 cost_pools.csv와 조인하는 원가 풀 키"@ko .
+
+finops:costType a owl:DatatypeProperty ;
+    rdfs:domain finops:CostPool ;
+    rdfs:range xsd:string ;
+    rdfs:comment "원가 풀 유형(Direct 또는 Shared)"@ko .
+
+finops:usageMetricKey a owl:DatatypeProperty ;
+    rdfs:domain finops:CostPool ;
+    rdfs:range xsd:string ;
+    rdfs:comment "직접원가 풀이 참조하는 usage_metrics.csv 컬럼 키"@ko .
+
+finops:driverKey a owl:DatatypeProperty ;
+    rdfs:domain finops:AllocationDriver ;
+    rdfs:range xsd:string ;
+    rdfs:comment "배부 기준 식별 키(token_share · query_share · seat_share)"@ko .

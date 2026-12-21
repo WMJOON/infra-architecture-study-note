@@ -1,0 +1,93 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix finops: <http://example.org/infra/finops#> .
+
+# =============================================================================
+# Allocation Drivers (Pure Categorical Keys)
+# =============================================================================
+
+finops:Driver_TokenShare a finops:AllocationDriver ;
+    rdfs:label "LLM Token Usage Share"@en ;
+    finops:driverKey "token_share" .
+
+finops:Driver_QueryShare a finops:AllocationDriver ;
+    rdfs:label "Vector Query Share"@en ;
+    finops:driverKey "query_share" .
+
+finops:Driver_SeatShare a finops:AllocationDriver ;
+    rdfs:label "Active Seat Share"@en ;
+    finops:driverKey "seat_share" .
+
+# =============================================================================
+# Cost Pools (Unit Rates & Monthly Fixed Costs in data/cost_pools.csv)
+# =============================================================================
+
+finops:Pool_LLMAPI a finops:CostPool ;
+    rdfs:label "LLM API Inference (Direct)"@en ;
+    finops:costPoolKey "pool_llm_api" ;
+    finops:costType "Direct" ;
+    finops:usageMetricKey "tokens_1m" .
+
+finops:Pool_VectorQuery a finops:CostPool ;
+    rdfs:label "Vector DB Query Execution (Direct)"@en ;
+    finops:costPoolKey "pool_vector_query" ;
+    finops:costType "Direct" ;
+    finops:usageMetricKey "vector_queries_1k" .
+
+finops:Pool_SharedGPU a finops:CostPool ;
+    rdfs:label "Shared GPU Inference Cluster"@en ;
+    finops:costPoolKey "pool_shared_gpu" ;
+    finops:costType "Shared" ;
+    finops:allocatedBy finops:Driver_TokenShare .
+
+finops:Pool_VectorCluster a finops:CostPool ;
+    rdfs:label "Shared Vector Index Cluster"@en ;
+    finops:costPoolKey "pool_vector_cluster" ;
+    finops:costType "Shared" ;
+    finops:allocatedBy finops:Driver_QueryShare .
+
+finops:Pool_PlatformObservability a finops:CostPool ;
+    rdfs:label "Platform Observability & Core Infra"@en ;
+    finops:costPoolKey "pool_platform_observability" ;
+    finops:costType "Shared" ;
+    finops:allocatedBy finops:Driver_SeatShare .
+
+# =============================================================================
+# AI Agent Features
+# =============================================================================
+
+finops:Feature_SupportAgent a finops:Feature ;
+    rdfs:label "SupportAgent"@en ;
+    finops:featureKey "support_agent" ;
+    finops:incursDirectPool finops:Pool_LLMAPI, finops:Pool_VectorQuery .
+
+finops:Feature_DocSearch a finops:Feature ;
+    rdfs:label "DocSearch"@en ;
+    finops:featureKey "doc_search" ;
+    finops:incursDirectPool finops:Pool_LLMAPI, finops:Pool_VectorQuery .
+
+finops:Feature_AnalyticsCopilot a finops:Feature ;
+    rdfs:label "AnalyticsCopilot"@en ;
+    finops:featureKey "analytics_copilot" ;
+    finops:incursDirectPool finops:Pool_LLMAPI, finops:Pool_VectorQuery .
+
+# =============================================================================
+# Tenants (Revenue & Usage Volumes in data/*.csv)
+# =============================================================================
+
+finops:Tenant_EnterpriseA a finops:Tenant ;
+    rdfs:label "EnterpriseA"@en ;
+    finops:tenantKey "enterprise_a" ;
+    finops:tierLabel "Enterprise" ;
+    finops:usesFeature finops:Feature_SupportAgent, finops:Feature_DocSearch, finops:Feature_AnalyticsCopilot .
+
+finops:Tenant_GrowthB a finops:Tenant ;
+    rdfs:label "GrowthB"@en ;
+    finops:tenantKey "growth_b" ;
+    finops:tierLabel "Growth" ;
+    finops:usesFeature finops:Feature_SupportAgent, finops:Feature_DocSearch, finops:Feature_AnalyticsCopilot .
+
+finops:Tenant_StarterC a finops:Tenant ;
+    rdfs:label "StarterC"@en ;
+    finops:tenantKey "starter_c" ;
+    finops:tierLabel "Starter" ;
+    finops:usesFeature finops:Feature_SupportAgent, finops:Feature_DocSearch, finops:Feature_AnalyticsCopilot .

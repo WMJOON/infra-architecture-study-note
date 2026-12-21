@@ -1,0 +1,12 @@
+hours_per_year: 8760
+minutes_per_year: 525600
+hourly_revenue_loss_usd: 12000
+target_sla_pct: 99.95
+stretch_sla_pct: 99.99
+monte_carlo_years: 5000
+random_seed: 42
+sla_penalty_tiers:
+  - threshold_sla_pct: 99.90
+    annual_penalty_usd: 120000
+  - threshold_sla_pct: 99.95
+    annual_penalty_usd: 40000

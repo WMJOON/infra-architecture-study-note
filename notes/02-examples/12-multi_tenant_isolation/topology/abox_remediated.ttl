@@ -1,0 +1,181 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mt:   <http://example.org/infra/multitenant#> .
+
+# =============================================================================
+# ABox (Remediated): All 3 multi-tenant isolation breaches fixed
+#   1. Revoked Grant_A_CrossTenantLeak (TenantA_Agent -> TenantB_VectorIndex)
+#   2. Enabled hasTenantKeyPartition=true on SharedSemanticCache
+#   3. Provisioned Dedicated TenantB_ExecutionPod for TenantB_HealthCo and
+#      enabled encryptedWithTenantKMS=true on TenantB_VectorIndex
+# =============================================================================
+
+# Tenants
+mt:TenantA_FinCorp a mt:Tenant ;
+    rdfs:label "TenantA_FinCorp" ;
+    mt:tenantKey "TenantA_FinCorp" ;
+    mt:complianceTier "regulated-finance" ;
+    mt:requiresDedicatedCompute true ;
+    mt:requiresDedicatedKMS true .
+
+mt:TenantB_HealthCo a mt:Tenant ;
+    rdfs:label "TenantB_HealthCo" ;
+    mt:tenantKey "TenantB_HealthCo" ;
+    mt:complianceTier "regulated-hipaa" ;
+    mt:requiresDedicatedCompute true ;
+    mt:requiresDedicatedKMS true .
+
+mt:TenantC_Retail a mt:Tenant ;
+    rdfs:label "TenantC_Retail" ;
+    mt:tenantKey "TenantC_Retail" ;
+    mt:complianceTier "standard" ;
+    mt:requiresDedicatedCompute false ;
+    mt:requiresDedicatedKMS false .
+
+# Identities
+mt:TenantA_Agent a mt:AgentIdentity ;
+    rdfs:label "TenantA_Agent" ;
+    mt:identityKey "TenantA_Agent" ;
+    mt:belongsToTenant mt:TenantA_FinCorp .
+
+mt:TenantB_Agent a mt:AgentIdentity ;
+    rdfs:label "TenantB_Agent" ;
+    mt:identityKey "TenantB_Agent" ;
+    mt:belongsToTenant mt:TenantB_HealthCo .
+
+mt:TenantC_Agent a mt:AgentIdentity ;
+    rdfs:label "TenantC_Agent" ;
+    mt:identityKey "TenantC_Agent" ;
+    mt:belongsToTenant mt:TenantC_Retail .
+
+# Resources — Tenant A (Dedicated)
+mt:TenantA_VectorIndex a mt:VectorIndex ;
+    rdfs:label "TenantA_VectorIndex" ;
+    mt:resourceKey "TenantA_VectorIndex" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantA_FinCorp ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+mt:TenantA_ObjectBucket a mt:ObjectBucket ;
+    rdfs:label "TenantA_ObjectBucket" ;
+    mt:resourceKey "TenantA_ObjectBucket" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantA_FinCorp ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+mt:TenantA_ExecutionPod a mt:ExecutionPod ;
+    rdfs:label "TenantA_ExecutionPod" ;
+    mt:resourceKey "TenantA_ExecutionPod" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantA_FinCorp ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+# Resources — Tenant B (Dedicated + Tenant KMS enabled)
+mt:TenantB_VectorIndex a mt:VectorIndex ;
+    rdfs:label "TenantB_VectorIndex" ;
+    mt:resourceKey "TenantB_VectorIndex" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantB_HealthCo ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+mt:TenantB_ObjectBucket a mt:ObjectBucket ;
+    rdfs:label "TenantB_ObjectBucket" ;
+    mt:resourceKey "TenantB_ObjectBucket" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantB_HealthCo ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+mt:TenantB_ExecutionPod a mt:ExecutionPod ;
+    rdfs:label "TenantB_ExecutionPod" ;
+    mt:resourceKey "TenantB_ExecutionPod" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantB_HealthCo ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS true .
+
+# Resources — Tenant C (Dedicated Storage)
+mt:TenantC_VectorIndex a mt:VectorIndex ;
+    rdfs:label "TenantC_VectorIndex" ;
+    mt:resourceKey "TenantC_VectorIndex" ;
+    mt:isolationModel "Dedicated" ;
+    mt:ownedByTenant mt:TenantC_Retail ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS false .
+
+# Resources — Pooled Shared Resources (Partitioned)
+mt:SharedSemanticCache a mt:CacheNamespace ;
+    rdfs:label "SharedSemanticCache" ;
+    mt:resourceKey "SharedSemanticCache" ;
+    mt:isolationModel "Pooled" ;
+    mt:sharedByTenant mt:TenantA_FinCorp , mt:TenantB_HealthCo , mt:TenantC_Retail ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS false .
+
+mt:SharedExecutionPod a mt:ExecutionPod ;
+    rdfs:label "SharedExecutionPod" ;
+    mt:resourceKey "SharedExecutionPod" ;
+    mt:isolationModel "Pooled" ;
+    mt:sharedByTenant mt:TenantC_Retail ;
+    mt:hasTenantKeyPartition true ;
+    mt:encryptedWithTenantKMS false .
+
+# Access Grants — Clean & Isolated
+mt:Grant_A_Vector a mt:AccessGrant ;
+    mt:grantedTo mt:TenantA_Agent ;
+    mt:grantsResource mt:TenantA_VectorIndex ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_A_Bucket a mt:AccessGrant ;
+    mt:grantedTo mt:TenantA_Agent ;
+    mt:grantsResource mt:TenantA_ObjectBucket ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_A_Pod a mt:AccessGrant ;
+    mt:grantedTo mt:TenantA_Agent ;
+    mt:grantsResource mt:TenantA_ExecutionPod ;
+    mt:permissionScope "execute" .
+
+mt:Grant_A_Cache a mt:AccessGrant ;
+    mt:grantedTo mt:TenantA_Agent ;
+    mt:grantsResource mt:SharedSemanticCache ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_B_Vector a mt:AccessGrant ;
+    mt:grantedTo mt:TenantB_Agent ;
+    mt:grantsResource mt:TenantB_VectorIndex ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_B_Bucket a mt:AccessGrant ;
+    mt:grantedTo mt:TenantB_Agent ;
+    mt:grantsResource mt:TenantB_ObjectBucket ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_B_Pod a mt:AccessGrant ;
+    mt:grantedTo mt:TenantB_Agent ;
+    mt:grantsResource mt:TenantB_ExecutionPod ;
+    mt:permissionScope "execute" .
+
+mt:Grant_B_Cache a mt:AccessGrant ;
+    mt:grantedTo mt:TenantB_Agent ;
+    mt:grantsResource mt:SharedSemanticCache ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_C_Vector a mt:AccessGrant ;
+    mt:grantedTo mt:TenantC_Agent ;
+    mt:grantsResource mt:TenantC_VectorIndex ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_C_Cache a mt:AccessGrant ;
+    mt:grantedTo mt:TenantC_Agent ;
+    mt:grantsResource mt:SharedSemanticCache ;
+    mt:permissionScope "read-write" .
+
+mt:Grant_C_Pod a mt:AccessGrant ;
+    mt:grantedTo mt:TenantC_Agent ;
+    mt:grantsResource mt:SharedExecutionPod ;
+    mt:permissionScope "execute" .

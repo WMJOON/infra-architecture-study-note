@@ -1,0 +1,70 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rel:  <http://example.org/infra/reliability#> .
+
+# =============================================================================
+# TBox: System Availability & Redundancy Topology Ontology
+# Pure structural topology ONLY — no numeric MTBF/MTTR, prices, or SLA values.
+# =============================================================================
+
+rel:SystemArchitecture a owl:Class ;
+    rdfs:label "System Architecture" ;
+    rdfs:comment "Candidate deployment architecture composed of component redundancy groups." .
+
+rel:Component a owl:Class ;
+    rdfs:label "Component" ;
+    rdfs:comment "Logical infrastructure or service component (e.g., ALB, AgentApp, VectorDB)." .
+
+rel:RedundancyGroup a owl:Class ;
+    rdfs:label "Redundancy Group" ;
+    rdfs:comment "Structural placement of a Component within a SystemArchitecture." .
+
+rel:SeriesGroup a owl:Class ;
+    rdfs:subClassOf rel:RedundancyGroup ;
+    rdfs:label "Series Group" ;
+    rdfs:comment "Single-instance (non-redundant) component group forming a series SPOF." .
+
+rel:ParallelGroup a owl:Class ;
+    rdfs:subClassOf rel:RedundancyGroup ;
+    rdfs:label "Parallel Group" ;
+    rdfs:comment "Redundant component group configured as ActiveActive, ActivePassive, or Failover." .
+
+# Object Properties
+rel:hasReplicaGroup a owl:ObjectProperty ;
+    rdfs:domain rel:SystemArchitecture ;
+    rdfs:range rel:RedundancyGroup .
+
+rel:componentRef a owl:ObjectProperty ;
+    rdfs:domain rel:RedundancyGroup ;
+    rdfs:range rel:Component .
+
+rel:dependsOn a owl:ObjectProperty ;
+    rdfs:domain rel:RedundancyGroup ;
+    rdfs:range rel:RedundancyGroup .
+
+# Datatype Properties
+rel:archKey a owl:DatatypeProperty ;
+    rdfs:domain rel:SystemArchitecture ;
+    rdfs:range xsd:string .
+
+rel:deploymentScope a owl:DatatypeProperty ;
+    rdfs:domain rel:SystemArchitecture ;
+    rdfs:range xsd:string .
+
+rel:componentKey a owl:DatatypeProperty ;
+    rdfs:domain rel:Component ;
+    rdfs:range xsd:string .
+
+rel:componentRole a owl:DatatypeProperty ;
+    rdfs:domain rel:Component ;
+    rdfs:range xsd:string .
+
+rel:groupKey a owl:DatatypeProperty ;
+    rdfs:domain rel:RedundancyGroup ;
+    rdfs:range xsd:string .
+
+rel:redundancyMode a owl:DatatypeProperty ;
+    rdfs:domain rel:RedundancyGroup ;
+    rdfs:range xsd:string .

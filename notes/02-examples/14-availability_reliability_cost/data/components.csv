@@ -1,0 +1,16 @@
+arch_key,component_key,mtbf_hours,mttr_hours,monthly_cost_per_node_usd,replica_count,failover_minutes
+SingleAZ_Baseline,ALB,2000,0.5,250,1,0.0
+SingleAZ_Baseline,AgentApp,600,0.5,2400,1,0.0
+SingleAZ_Baseline,VectorDB,720,0.75,2200,1,0.0
+SingleAZ_Baseline,PrimaryDB,800,1.0,2800,1,0.0
+SingleAZ_Baseline,ExternalLLM,450,0.5,1500,1,0.0
+MultiAZ_ActiveActive,ALB,2000,0.5,250,2,0.0
+MultiAZ_ActiveActive,AgentApp,600,0.5,2400,2,0.0
+MultiAZ_ActiveActive,VectorDB,720,0.75,2200,2,0.0
+MultiAZ_ActiveActive,PrimaryDB,800,1.0,2800,2,6.0
+MultiAZ_ActiveActive,ExternalLLM,450,0.5,1500,2,3.0
+MultiRegion_ActivePassive,ALB,2000,0.5,350,4,0.0
+MultiRegion_ActivePassive,AgentApp,600,0.5,2600,4,0.0
+MultiRegion_ActivePassive,VectorDB,720,0.75,2400,4,0.0
+MultiRegion_ActivePassive,PrimaryDB,800,1.0,3200,4,1.0
+MultiRegion_ActivePassive,ExternalLLM,450,0.5,1800,3,0.5

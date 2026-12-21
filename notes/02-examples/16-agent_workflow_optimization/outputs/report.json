@@ -1,0 +1,399 @@
+{
+  "example": "16-agent_workflow_optimization",
+  "shacl_conforms": true,
+  "step_count": 6,
+  "trace_count": 500,
+  "monthly_workflows": 200000,
+  "quality_sla_min": 0.94,
+  "topological_order": [
+    "IntentClassify",
+    "RetrieveOrder",
+    "RetrievePolicy",
+    "VerifyCompliance",
+    "DraftResponse",
+    "QualityReview"
+  ],
+  "parallelizable_groups": [
+    [
+      "RetrieveOrder",
+      "RetrievePolicy"
+    ]
+  ],
+  "top_latency_bottleneck": "DraftResponse",
+  "top_retry_waste_span": "RetrieveOrder",
+  "step_telemetry": [
+    {
+      "step_key": "IntentClassify",
+      "sequential_order": 1,
+      "span_count": 500,
+      "avg_base_latency_ms": 480.1,
+      "p95_base_latency_ms": 602.02,
+      "avg_retry_latency_ms": 37.66,
+      "p95_retry_latency_ms": 388.49,
+      "avg_total_latency_ms": 517.76,
+      "p95_total_latency_ms": 787.92,
+      "avg_retries_per_span": 0.07,
+      "retry_rate": 0.054,
+      "failure_rate": 0.006,
+      "empirical_quality_pass_rate": 0.992,
+      "avg_input_tokens": 597.0,
+      "avg_output_tokens": 79.2,
+      "retry_latency_share_pct": 7.27
+    },
+    {
+      "step_key": "RetrievePolicy",
+      "sequential_order": 2,
+      "span_count": 500,
+      "avg_base_latency_ms": 912.67,
+      "p95_base_latency_ms": 1207.83,
+      "avg_retry_latency_ms": 138.46,
+      "p95_retry_latency_ms": 1055.03,
+      "avg_total_latency_ms": 1051.14,
+      "p95_total_latency_ms": 2061.71,
+      "avg_retries_per_span": 0.142,
+      "retry_rate": 0.122,
+      "failure_rate": 0.0,
+      "empirical_quality_pass_rate": 0.992,
+      "avg_input_tokens": 1805.6,
+      "avg_output_tokens": 221.1,
+      "retry_latency_share_pct": 13.17
+    },
+    {
+      "step_key": "RetrieveOrder",
+      "sequential_order": 3,
+      "span_count": 500,
+      "avg_base_latency_ms": 770.6,
+      "p95_base_latency_ms": 1028.74,
+      "avg_retry_latency_ms": 212.94,
+      "p95_retry_latency_ms": 1182.09,
+      "avg_total_latency_ms": 983.54,
+      "p95_total_latency_ms": 2005.41,
+      "avg_retries_per_span": 0.25,
+      "retry_rate": 0.196,
+      "failure_rate": 0.006,
+      "empirical_quality_pass_rate": 0.992,
+      "avg_input_tokens": 901.4,
+      "avg_output_tokens": 159.3,
+      "retry_latency_share_pct": 21.65
+    },
+    {
+      "step_key": "VerifyCompliance",
+      "sequential_order": 4,
+      "span_count": 500,
+      "avg_base_latency_ms": 1151.62,
+      "p95_base_latency_ms": 1491.53,
+      "avg_retry_latency_ms": 78.96,
+      "p95_retry_latency_ms": 809.85,
+      "avg_total_latency_ms": 1230.58,
+      "p95_total_latency_ms": 2008.34,
+      "avg_retries_per_span": 0.084,
+      "retry_rate": 0.062,
+      "failure_rate": 0.006,
+      "empirical_quality_pass_rate": 0.992,
+      "avg_input_tokens": 2587.9,
+      "avg_output_tokens": 320.5,
+      "retry_latency_share_pct": 6.42
+    },
+    {
+      "step_key": "DraftResponse",
+      "sequential_order": 5,
+      "span_count": 500,
+      "avg_base_latency_ms": 1852.39,
+      "p95_base_latency_ms": 2394.59,
+      "avg_retry_latency_ms": 74.29,
+      "p95_retry_latency_ms": 40.91,
+      "avg_total_latency_ms": 1926.68,
+      "p95_total_latency_ms": 2618.8,
+      "avg_retries_per_span": 0.062,
+      "retry_rate": 0.05,
+      "failure_rate": 0.004,
+      "empirical_quality_pass_rate": 0.99,
+      "avg_input_tokens": 3395.2,
+      "avg_output_tokens": 653.7,
+      "retry_latency_share_pct": 3.86
+    },
+    {
+      "step_key": "QualityReview",
+      "sequential_order": 6,
+      "span_count": 500,
+      "avg_base_latency_ms": 741.46,
+      "p95_base_latency_ms": 935.62,
+      "avg_retry_latency_ms": 44.63,
+      "p95_retry_latency_ms": 572.96,
+      "avg_total_latency_ms": 786.09,
+      "p95_total_latency_ms": 1220.54,
+      "avg_retries_per_span": 0.064,
+      "retry_rate": 0.054,
+      "failure_rate": 0.004,
+      "empirical_quality_pass_rate": 0.982,
+      "avg_input_tokens": 2200.5,
+      "avg_output_tokens": 179.1,
+      "retry_latency_share_pct": 5.68
+    }
+  ],
+  "plans": [
+    {
+      "plan_key": "Baseline",
+      "label": "Baseline (Sequential · All-Large · Blind Retry)",
+      "parallel_dag": false,
+      "smart_retry": false,
+      "prompt_cache": false,
+      "e2e_avg_latency_ms": 6495.78,
+      "e2e_p95_latency_ms": 11709.66,
+      "avg_latency_reduction_pct": 0.0,
+      "p95_latency_reduction_pct": 0.0,
+      "critical_path_avg": [
+        "IntentClassify",
+        "RetrievePolicy",
+        "RetrieveOrder",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "critical_path_p95": [
+        "IntentClassify",
+        "RetrievePolicy",
+        "RetrieveOrder",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "cost_per_workflow_usd": 0.089428,
+      "monthly_cost_usd": 17885.59,
+      "monthly_savings_usd": 0.0,
+      "cost_reduction_pct": 0.0,
+      "e2e_quality_pass_rate": 0.9684,
+      "meets_quality_sla": true,
+      "step_breakdown": [
+        {
+          "step_key": "IntentClassify",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 517.76,
+          "p95_latency_ms": 990.51,
+          "cost_per_workflow_usd": 0.004465,
+          "quality_pass_rate": 0.996
+        },
+        {
+          "step_key": "RetrievePolicy",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 1051.13,
+          "p95_latency_ms": 2262.86,
+          "cost_per_workflow_usd": 0.014097,
+          "quality_pass_rate": 0.995
+        },
+        {
+          "step_key": "RetrieveOrder",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 983.54,
+          "p95_latency_ms": 2210.83,
+          "cost_per_workflow_usd": 0.008621,
+          "quality_pass_rate": 0.997
+        },
+        {
+          "step_key": "VerifyCompliance",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 1230.58,
+          "p95_latency_ms": 2301.38,
+          "cost_per_workflow_usd": 0.019238,
+          "quality_pass_rate": 0.993
+        },
+        {
+          "step_key": "DraftResponse",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 1926.68,
+          "p95_latency_ms": 2435.5,
+          "cost_per_workflow_usd": 0.028442,
+          "quality_pass_rate": 0.991
+        },
+        {
+          "step_key": "QualityReview",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 786.09,
+          "p95_latency_ms": 1508.58,
+          "cost_per_workflow_usd": 0.014565,
+          "quality_pass_rate": 0.996
+        }
+      ]
+    },
+    {
+      "plan_key": "Plan_A_Parallel_SmartRetry",
+      "label": "Plan A (Parallel DAG · All-Large · Smart Retry)",
+      "parallel_dag": true,
+      "smart_retry": true,
+      "prompt_cache": false,
+      "e2e_avg_latency_ms": 5269.14,
+      "e2e_p95_latency_ms": 7635.13,
+      "avg_latency_reduction_pct": 18.88,
+      "p95_latency_reduction_pct": 34.8,
+      "critical_path_avg": [
+        "IntentClassify",
+        "RetrievePolicy",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "critical_path_p95": [
+        "IntentClassify",
+        "RetrievePolicy",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "cost_per_workflow_usd": 0.08436,
+      "monthly_cost_usd": 16872.05,
+      "monthly_savings_usd": 1013.54,
+      "cost_reduction_pct": 5.67,
+      "e2e_quality_pass_rate": 0.9684,
+      "meets_quality_sla": true,
+      "step_breakdown": [
+        {
+          "step_key": "IntentClassify",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 493.28,
+          "p95_latency_ms": 737.99,
+          "cost_per_workflow_usd": 0.004275,
+          "quality_pass_rate": 0.996
+        },
+        {
+          "step_key": "RetrievePolicy",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 961.13,
+          "p95_latency_ms": 1577.09,
+          "cost_per_workflow_usd": 0.012958,
+          "quality_pass_rate": 0.995
+        },
+        {
+          "step_key": "RetrieveOrder",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 845.13,
+          "p95_latency_ms": 1442.47,
+          "cost_per_workflow_usd": 0.0075,
+          "quality_pass_rate": 0.997
+        },
+        {
+          "step_key": "VerifyCompliance",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 1179.26,
+          "p95_latency_ms": 1774.98,
+          "cost_per_workflow_usd": 0.018269,
+          "quality_pass_rate": 0.993
+        },
+        {
+          "step_key": "DraftResponse",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 1878.39,
+          "p95_latency_ms": 2408.91,
+          "cost_per_workflow_usd": 0.027363,
+          "quality_pass_rate": 0.991
+        },
+        {
+          "step_key": "QualityReview",
+          "assigned_tier": "Large",
+          "cache_applied": false,
+          "avg_latency_ms": 757.08,
+          "p95_latency_ms": 1136.16,
+          "cost_per_workflow_usd": 0.013996,
+          "quality_pass_rate": 0.996
+        }
+      ]
+    },
+    {
+      "plan_key": "Plan_B_RightSized_Cached",
+      "label": "Plan B (Parallel DAG · Tier Right-Sizing · Smart Retry · Prompt Cache)",
+      "parallel_dag": true,
+      "smart_retry": true,
+      "prompt_cache": true,
+      "e2e_avg_latency_ms": 2796.24,
+      "e2e_p95_latency_ms": 3936.95,
+      "avg_latency_reduction_pct": 56.95,
+      "p95_latency_reduction_pct": 66.38,
+      "critical_path_avg": [
+        "IntentClassify",
+        "RetrieveOrder",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "critical_path_p95": [
+        "IntentClassify",
+        "RetrieveOrder",
+        "VerifyCompliance",
+        "DraftResponse",
+        "QualityReview"
+      ],
+      "cost_per_workflow_usd": 0.022818,
+      "monthly_cost_usd": 4563.69,
+      "monthly_savings_usd": 13321.9,
+      "cost_reduction_pct": 74.48,
+      "e2e_quality_pass_rate": 0.9472,
+      "meets_quality_sla": true,
+      "step_breakdown": [
+        {
+          "step_key": "IntentClassify",
+          "assigned_tier": "Small",
+          "cache_applied": true,
+          "avg_latency_ms": 134.81,
+          "p95_latency_ms": 207.26,
+          "cost_per_workflow_usd": 0.000137,
+          "quality_pass_rate": 0.992
+        },
+        {
+          "step_key": "RetrievePolicy",
+          "assigned_tier": "Small",
+          "cache_applied": true,
+          "avg_latency_ms": 263.75,
+          "p95_latency_ms": 446.69,
+          "cost_per_workflow_usd": 0.000411,
+          "quality_pass_rate": 0.99
+        },
+        {
+          "step_key": "RetrieveOrder",
+          "assigned_tier": "Small",
+          "cache_applied": false,
+          "avg_latency_ms": 270.44,
+          "p95_latency_ms": 461.59,
+          "cost_per_workflow_usd": 0.000375,
+          "quality_pass_rate": 0.994
+        },
+        {
+          "step_key": "VerifyCompliance",
+          "assigned_tier": "Medium",
+          "cache_applied": true,
+          "avg_latency_ms": 583.78,
+          "p95_latency_ms": 899.72,
+          "cost_per_workflow_usd": 0.002786,
+          "quality_pass_rate": 0.988
+        },
+        {
+          "step_key": "DraftResponse",
+          "assigned_tier": "Large",
+          "cache_applied": true,
+          "avg_latency_ms": 1600.53,
+          "p95_latency_ms": 2049.72,
+          "cost_per_workflow_usd": 0.01869,
+          "quality_pass_rate": 0.991
+        },
+        {
+          "step_key": "QualityReview",
+          "assigned_tier": "Small",
+          "cache_applied": true,
+          "avg_latency_ms": 206.68,
+          "p95_latency_ms": 318.66,
+          "cost_per_workflow_usd": 0.000419,
+          "quality_pass_rate": 0.991
+        }
+      ]
+    }
+  ]
+}

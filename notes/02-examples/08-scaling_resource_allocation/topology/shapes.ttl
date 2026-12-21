@@ -1,0 +1,79 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix scale: <http://example.org/infra/scaling#> .
+
+# SHACL Shapes: Structural Integrity & RealtimeAgent Non-Preemptible Reliability Rule
+
+scale:ComputePoolShape a sh:NodeShape ;
+    sh:targetClass scale:ComputePool ;
+    sh:property [
+        sh:path scale:poolKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path scale:isPreemptible ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+scale:ScalingPolicyShape a sh:NodeShape ;
+    sh:targetClass scale:ScalingPolicy ;
+    sh:property [
+        sh:path scale:policyKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+scale:ServiceTierShape a sh:NodeShape ;
+    sh:targetClass scale:ServiceTier ;
+    sh:property [
+        sh:path scale:tierKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path scale:slaCritical ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path scale:allowedComputePool ;
+        sh:class scale:ComputePool ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path scale:governedByPolicy ;
+        sh:class scale:ScalingPolicy ;
+        sh:minCount 1 ;
+    ] ;
+    sh:or (
+        [
+            sh:property [
+                sh:path scale:slaCritical ;
+                sh:hasValue "false"^^xsd:boolean ;
+            ] ;
+        ]
+        [
+            sh:property [
+                sh:path scale:slaCritical ;
+                sh:hasValue "true"^^xsd:boolean ;
+            ] ;
+            sh:property [
+                sh:path scale:allowedComputePool ;
+                sh:qualifiedValueShape [
+                    sh:property [
+                        sh:path scale:isPreemptible ;
+                        sh:hasValue "false"^^xsd:boolean ;
+                    ] ;
+                ] ;
+                sh:qualifiedMinCount 1 ;
+            ] ;
+        ]
+    ) ;
+    sh:message "SLA-critical ServiceTier (e.g., RealtimeAgent) cannot rely solely on preemptible SpotFallback pools; it must allow at least one non-preemptible ComputePool." .

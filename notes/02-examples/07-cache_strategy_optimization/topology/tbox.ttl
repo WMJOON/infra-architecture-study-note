@@ -1,0 +1,66 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix cache: <http://example.org/infra/cache#> .
+
+<http://example.org/infra/cache>
+    a owl:Ontology ;
+    rdfs:label "AI Agent Cache Strategy Topology (TBox)"@en ;
+    rdfs:comment "캐시 계층·워크로드·개인정보(PII) 캐싱 정책의 순수 구조 온톨로지 (TTL·유사도 임계값·단가·트래픽 수치는 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structural / Policy Metadata Only)
+# =============================================================================
+
+cache:CacheLayer a owl:Class ;
+    rdfs:label "Cache Layer"@en ;
+    rdfs:comment "AI Agent 추론 경로에 배치되는 캐시 계층(PromptCache · SemanticCache · ResponseCache)"@ko .
+
+cache:WorkloadType a owl:Class ;
+    rdfs:label "Workload Type"@en ;
+    rdfs:comment "캐싱 대상 AI Agent 워크로드 유형(FAQ · PolicyLookup · PersonalizedOrder)"@ko .
+
+cache:CachingPolicy a owl:Class ;
+    rdfs:label "Caching Policy Rule"@en ;
+    rdfs:comment "특정 워크로드가 허용된 캐시 계층을 사용하도록 연결하는 정책 규칙"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+cache:appliesToWorkload a owl:ObjectProperty ;
+    rdfs:domain cache:CachingPolicy ;
+    rdfs:range cache:WorkloadType ;
+    rdfs:label "applies to workload"@en .
+
+cache:usesCacheLayer a owl:ObjectProperty ;
+    rdfs:domain cache:CachingPolicy ;
+    rdfs:range cache:CacheLayer ;
+    rdfs:label "uses cache layer"@en .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Boolean Governance Flags Only)
+# =============================================================================
+
+cache:layerKey a owl:DatatypeProperty ;
+    rdfs:domain cache:CacheLayer ;
+    rdfs:range xsd:string .
+
+cache:sharedScope a owl:DatatypeProperty ;
+    rdfs:domain cache:CacheLayer ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "다수 사용자 간 캐시 엔트리 공유 여부(true이면 PII 워크로드 사용 금지)"@ko .
+
+cache:workloadKey a owl:DatatypeProperty ;
+    rdfs:domain cache:WorkloadType ;
+    rdfs:range xsd:string .
+
+cache:containsPII a owl:DatatypeProperty ;
+    rdfs:domain cache:WorkloadType ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "워크로드 입력·응답에 개인정보 또는 사용자별 주문 정보 포함 여부"@ko .
+
+cache:policyKey a owl:DatatypeProperty ;
+    rdfs:domain cache:CachingPolicy ;
+    rdfs:range xsd:string .

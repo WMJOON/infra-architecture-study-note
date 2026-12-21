@@ -1,0 +1,105 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix tx:  <http://example.org/infra/tx#> .
+
+# =============================================================================
+# SHACL Core Shapes: Distributed Transaction Consistency Rules
+# =============================================================================
+
+tx:TransactionStepBaseShape a sh:NodeShape ;
+    sh:targetClass tx:TransactionStep ;
+    sh:property [
+        sh:path tx:stepKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tx:stepOrder ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+    ] ;
+    sh:property [
+        sh:path tx:hasSideEffect ;
+        sh:class tx:SideEffectType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tx:hasIdempotencyKey ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tx:publishesEvent ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path tx:usesTransactionalOutbox ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+# Rule 1: ExternalPayment steps MUST enforce hasIdempotencyKey = true
+tx:ExternalPaymentIdempotencyShape a sh:NodeShape ;
+    sh:targetClass tx:TransactionStep ;
+    sh:message "ExternalPayment step must enable hasIdempotencyKey=true to prevent duplicate refunds on network retry." ;
+    sh:or (
+        [
+            sh:property [
+                sh:path tx:hasSideEffect ;
+                sh:not [ sh:hasValue tx:ExternalPayment ] ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path tx:hasIdempotencyKey ;
+                sh:hasValue true ;
+            ]
+        ]
+    ) .
+
+# Rule 2: Mutating or ExternalPayment steps MUST declare compensatedBy
+tx:MutatingStepCompensationShape a sh:NodeShape ;
+    sh:targetClass tx:TransactionStep ;
+    sh:message "Mutating or ExternalPayment step must declare a compensatedBy CompensationStep for Saga rollback." ;
+    sh:or (
+        [
+            sh:property [
+                sh:path tx:hasSideEffect ;
+                sh:hasValue tx:ReadOnly ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path tx:compensatedBy ;
+                sh:class tx:CompensationStep ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) .
+
+# Rule 3: Event-publishing steps MUST use Transactional Outbox
+tx:EventPublishingOutboxShape a sh:NodeShape ;
+    sh:targetClass tx:TransactionStep ;
+    sh:message "Event-publishing step must enable usesTransactionalOutbox=true to prevent dual-write inconsistency." ;
+    sh:or (
+        [
+            sh:property [
+                sh:path tx:publishesEvent ;
+                sh:hasValue false ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path tx:usesTransactionalOutbox ;
+                sh:hasValue true ;
+            ]
+        ]
+    ) .

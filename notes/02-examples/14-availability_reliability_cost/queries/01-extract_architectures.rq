@@ -1,0 +1,23 @@
+PREFIX rel: <http://example.org/infra/reliability#>
+
+SELECT ?archKey ?deploymentScope ?groupKey ?componentKey ?groupType ?redundancyMode
+WHERE {
+  ?arch a rel:SystemArchitecture ;
+        rel:archKey ?archKey ;
+        rel:deploymentScope ?deploymentScope ;
+        rel:hasReplicaGroup ?group .
+  ?group rel:groupKey ?groupKey ;
+         rel:componentRef ?comp ;
+         rel:redundancyMode ?redundancyMode .
+  ?comp rel:componentKey ?componentKey .
+  {
+    ?group a rel:SeriesGroup .
+    BIND("Series" AS ?groupType)
+  }
+  UNION
+  {
+    ?group a rel:ParallelGroup .
+    BIND("Parallel" AS ?groupType)
+  }
+}
+ORDER BY ?archKey ?componentKey

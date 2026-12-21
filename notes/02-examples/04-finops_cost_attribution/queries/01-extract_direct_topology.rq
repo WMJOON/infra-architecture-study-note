@@ -1,0 +1,23 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX finops: <http://example.org/infra/finops#>
+
+SELECT ?tenantKey ?tenantLabel ?tierLabel ?featureKey ?featureLabel ?poolKey ?poolLabel ?usageMetricKey
+WHERE {
+    ?tenant a finops:Tenant ;
+            finops:tenantKey ?tenantKey ;
+            rdfs:label ?tenantLabel ;
+            finops:tierLabel ?tierLabel ;
+            finops:usesFeature ?feature .
+
+    ?feature a finops:Feature ;
+             finops:featureKey ?featureKey ;
+             rdfs:label ?featureLabel ;
+             finops:incursDirectPool ?pool .
+
+    ?pool a finops:CostPool ;
+          finops:costPoolKey ?poolKey ;
+          rdfs:label ?poolLabel ;
+          finops:costType "Direct" ;
+          finops:usageMetricKey ?usageMetricKey .
+}
+ORDER BY ?tenantKey ?featureKey ?poolKey

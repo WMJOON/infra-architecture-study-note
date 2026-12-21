@@ -1,0 +1,117 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix wf:   <http://example.org/infra/wf#> .
+
+# =============================================================================
+# Enterprise AI Agent Support & Refund Workflow DAG
+# Currently executed sequentially (1->2->3->4->5->6) on Large tier.
+# True data dependency DAG reveals RetrievePolicy and RetrieveOrder are independent
+# (both depend only on IntentClassify) and can execute in parallel!
+# =============================================================================
+
+wf:CustomerSupportWorkflow a wf:Workflow ;
+    rdfs:label "Enterprise AI Agent Customer Support Workflow"@en ;
+    wf:hasStep wf:IntentClassify,
+               wf:RetrievePolicy,
+               wf:RetrieveOrder,
+               wf:VerifyCompliance,
+               wf:DraftResponse,
+               wf:QualityReview .
+
+# Tools
+wf:Tool_IntentClassifier a wf:ToolCall ;
+    wf:toolKey "Tool_IntentClassifier" .
+
+wf:Tool_PolicyVectorDB a wf:ToolCall ;
+    wf:toolKey "Tool_PolicyVectorDB" .
+
+wf:Tool_OrderERPAPI a wf:ToolCall ;
+    wf:toolKey "Tool_OrderERPAPI" .
+
+wf:Tool_ComplianceRules a wf:ToolCall ;
+    wf:toolKey "Tool_ComplianceRules" .
+
+wf:Tool_ResponseGenerator a wf:ToolCall ;
+    wf:toolKey "Tool_ResponseGenerator" .
+
+wf:Tool_GuardrailEval a wf:ToolCall ;
+    wf:toolKey "Tool_GuardrailEval" .
+
+# Workflow Steps
+wf:IntentClassify a wf:WorkflowStep ;
+    wf:stepKey "IntentClassify" ;
+    wf:sequentialOrder 1 ;
+    wf:usesTool wf:Tool_IntentClassifier ;
+    wf:eligibleTier wf:Small, wf:Medium, wf:Large ;
+    wf:cacheablePrompt true .
+
+wf:RetrievePolicy a wf:WorkflowStep ;
+    wf:stepKey "RetrievePolicy" ;
+    wf:sequentialOrder 2 ;
+    wf:dependsOn wf:IntentClassify ;
+    wf:usesTool wf:Tool_PolicyVectorDB ;
+    wf:eligibleTier wf:Small, wf:Medium, wf:Large ;
+    wf:cacheablePrompt true .
+
+wf:RetrieveOrder a wf:WorkflowStep ;
+    wf:stepKey "RetrieveOrder" ;
+    wf:sequentialOrder 3 ;
+    wf:dependsOn wf:IntentClassify ;
+    wf:usesTool wf:Tool_OrderERPAPI ;
+    wf:eligibleTier wf:Small, wf:Medium, wf:Large ;
+    wf:cacheablePrompt false .
+
+wf:VerifyCompliance a wf:WorkflowStep ;
+    wf:stepKey "VerifyCompliance" ;
+    wf:sequentialOrder 4 ;
+    wf:dependsOn wf:RetrievePolicy, wf:RetrieveOrder ;
+    wf:usesTool wf:Tool_ComplianceRules ;
+    wf:eligibleTier wf:Medium, wf:Large ;
+    wf:cacheablePrompt true .
+
+wf:DraftResponse a wf:WorkflowStep ;
+    wf:stepKey "DraftResponse" ;
+    wf:sequentialOrder 5 ;
+    wf:dependsOn wf:VerifyCompliance ;
+    wf:usesTool wf:Tool_ResponseGenerator ;
+    wf:eligibleTier wf:Medium, wf:Large ;
+    wf:cacheablePrompt true .
+
+wf:QualityReview a wf:WorkflowStep ;
+    wf:stepKey "QualityReview" ;
+    wf:sequentialOrder 6 ;
+    wf:dependsOn wf:DraftResponse ;
+    wf:usesTool wf:Tool_GuardrailEval ;
+    wf:eligibleTier wf:Small, wf:Medium, wf:Large ;
+    wf:cacheablePrompt true .
+
+# Explicit DataDependency Artifacts (Why each DAG edge exists)
+wf:Dep_IntentToPolicy a wf:DataDependency ;
+    wf:sourceStep wf:IntentClassify ;
+    wf:targetStep wf:RetrievePolicy ;
+    wf:artifactName "intent_category" .
+
+wf:Dep_IntentToOrder a wf:DataDependency ;
+    wf:sourceStep wf:IntentClassify ;
+    wf:targetStep wf:RetrieveOrder ;
+    wf:artifactName "order_id_entity" .
+
+wf:Dep_PolicyToCompliance a wf:DataDependency ;
+    wf:sourceStep wf:RetrievePolicy ;
+    wf:targetStep wf:VerifyCompliance ;
+    wf:artifactName "policy_clauses" .
+
+wf:Dep_OrderToCompliance a wf:DataDependency ;
+    wf:sourceStep wf:RetrieveOrder ;
+    wf:targetStep wf:VerifyCompliance ;
+    wf:artifactName "order_status_record" .
+
+wf:Dep_ComplianceToDraft a wf:DataDependency ;
+    wf:sourceStep wf:VerifyCompliance ;
+    wf:targetStep wf:DraftResponse ;
+    wf:artifactName "compliance_verdict" .
+
+wf:Dep_DraftToReview a wf:DataDependency ;
+    wf:sourceStep wf:DraftResponse ;
+    wf:targetStep wf:QualityReview ;
+    wf:artifactName "draft_reply_text" .

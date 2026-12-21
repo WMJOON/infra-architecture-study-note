@@ -1,0 +1,161 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix mt:   <http://example.org/infra/multitenant#> .
+
+mt:MTPrefixes
+    sh:declare [
+        sh:prefix "mt" ;
+        sh:namespace "http://example.org/infra/multitenant#"^^xsd:anyURI ;
+    ] ;
+    sh:declare [
+        sh:prefix "rdf" ;
+        sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ;
+    ] ;
+    sh:declare [
+        sh:prefix "rdfs" ;
+        sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+    ] .
+
+# =============================================================================
+# Core Structural Shapes
+# =============================================================================
+
+mt:IdentityShape a sh:NodeShape ;
+    sh:targetClass mt:Identity ;
+    sh:property [
+        sh:path mt:belongsToTenant ;
+        sh:class mt:Tenant ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Identity must belong to exactly one Tenant." ;
+    ] .
+
+mt:ResourceShape a sh:NodeShape ;
+    sh:targetClass mt:Resource ;
+    sh:property [
+        sh:path mt:isolationModel ;
+        sh:datatype xsd:string ;
+        sh:in ( "Dedicated" "Pooled" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Resource must declare isolationModel as Dedicated or Pooled." ;
+    ] ;
+    sh:property [
+        sh:path mt:hasTenantKeyPartition ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Resource must declare hasTenantKeyPartition boolean." ;
+    ] ;
+    sh:property [
+        sh:path mt:encryptedWithTenantKMS ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every Resource must declare encryptedWithTenantKMS boolean." ;
+    ] .
+
+mt:AccessGrantShape a sh:NodeShape ;
+    sh:targetClass mt:AccessGrant ;
+    sh:property [
+        sh:path mt:grantedTo ;
+        sh:class mt:Identity ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every AccessGrant must specify exactly one grantedTo Identity." ;
+    ] ;
+    sh:property [
+        sh:path mt:grantsResource ;
+        sh:class mt:Resource ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every AccessGrant must specify exactly one grantsResource Resource." ;
+    ] .
+
+# =============================================================================
+# Multi-Tenant Isolation Policy Shapes
+# =============================================================================
+
+# 1. Cross-Tenant Direct Access Prohibition
+mt:CrossTenantAccessShape a sh:NodeShape ;
+    sh:targetClass mt:Identity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Cross-tenant direct access violation: Identity accesses a Dedicated Resource owned by another Tenant." ;
+        sh:prefixes mt:MTPrefixes ;
+        sh:select """
+            SELECT $this ?resource ?ownerTenant
+            WHERE {
+                $this mt:belongsToTenant ?actorTenant .
+                {
+                    $this mt:canAccess ?resource .
+                } UNION {
+                    ?grant a mt:AccessGrant ;
+                           mt:grantedTo $this ;
+                           mt:grantsResource ?resource .
+                }
+                ?resource mt:ownedByTenant ?ownerTenant .
+                FILTER (?actorTenant != ?ownerTenant)
+            }
+        """ ;
+    ] .
+
+# 2. Pooled Cache Must Enforce Tenant Key Partitioning
+mt:PooledCachePartitionShape a sh:NodeShape ;
+    sh:targetClass mt:CacheNamespace ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Unpartitioned shared cache violation: Pooled CacheNamespace must enforce hasTenantKeyPartition=true." ;
+        sh:prefixes mt:MTPrefixes ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this mt:isolationModel "Pooled" ;
+                      mt:hasTenantKeyPartition false .
+            }
+        """ ;
+    ] .
+
+# 3a. Regulated Tenant Dedicated Compute Compliance
+mt:DedicatedComputeComplianceShape a sh:NodeShape ;
+    sh:targetClass mt:Identity ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Dedicated-tier compute violation: Identity of a tenant requiring dedicated compute is scheduled on a Pooled ExecutionPod." ;
+        sh:prefixes mt:MTPrefixes ;
+        sh:select """
+            SELECT $this ?pod
+            WHERE {
+                $this mt:belongsToTenant ?tenant .
+                ?tenant mt:requiresDedicatedCompute true .
+                {
+                    $this mt:canAccess ?pod .
+                } UNION {
+                    ?grant a mt:AccessGrant ;
+                           mt:grantedTo $this ;
+                           mt:grantsResource ?pod .
+                }
+                ?pod a mt:ExecutionPod ;
+                     mt:isolationModel "Pooled" .
+            }
+        """ ;
+    ] .
+
+# 3b. Regulated Tenant KMS Encryption Compliance
+mt:DedicatedKMSComplianceShape a sh:NodeShape ;
+    sh:targetClass mt:Resource ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Dedicated-tier KMS violation: Dedicated Resource owned by a tenant requiring tenant-specific KMS has encryptedWithTenantKMS=false." ;
+        sh:prefixes mt:MTPrefixes ;
+        sh:select """
+            SELECT $this ?tenant
+            WHERE {
+                $this mt:isolationModel "Dedicated" ;
+                      mt:ownedByTenant ?tenant ;
+                      mt:encryptedWithTenantKMS false .
+                ?tenant mt:requiresDedicatedKMS true .
+            }
+        """ ;
+    ] .

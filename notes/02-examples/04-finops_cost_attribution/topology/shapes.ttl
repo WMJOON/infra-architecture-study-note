@@ -1,0 +1,101 @@
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix finops: <http://example.org/infra/finops#> .
+
+# SHACL Shapes: Structural Integrity & Shared Cost Driver Enforcement
+
+finops:TenantShape a sh:NodeShape ;
+    sh:targetClass finops:Tenant ;
+    sh:property [
+        sh:path finops:tenantKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Tenant must define exactly one tenantKey." ;
+    ] ;
+    sh:property [
+        sh:path finops:tierLabel ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "Enterprise" "Growth" "Starter" ) ;
+        sh:message "Tenant tierLabel must be one of Enterprise, Growth, Starter." ;
+    ] ;
+    sh:property [
+        sh:path finops:usesFeature ;
+        sh:class finops:Feature ;
+        sh:minCount 1 ;
+        sh:message "Every Tenant must use at least one Feature." ;
+    ] .
+
+finops:FeatureShape a sh:NodeShape ;
+    sh:targetClass finops:Feature ;
+    sh:property [
+        sh:path finops:featureKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Feature must define exactly one featureKey." ;
+    ] ;
+    sh:property [
+        sh:path finops:incursDirectPool ;
+        sh:class finops:CostPool ;
+        sh:minCount 1 ;
+        sh:message "Every Feature must incur at least one direct CostPool." ;
+    ] .
+
+finops:AllocationDriverShape a sh:NodeShape ;
+    sh:targetClass finops:AllocationDriver ;
+    sh:property [
+        sh:path finops:driverKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "token_share" "query_share" "seat_share" ) ;
+        sh:message "AllocationDriver driverKey must be token_share, query_share, or seat_share." ;
+    ] .
+
+finops:CostPoolShape a sh:NodeShape ;
+    sh:targetClass finops:CostPool ;
+    sh:property [
+        sh:path finops:costPoolKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "CostPool must define exactly one costPoolKey." ;
+    ] ;
+    sh:property [
+        sh:path finops:costType ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in ( "Direct" "Shared" ) ;
+        sh:message "CostPool costType must be either Direct or Shared." ;
+    ] ;
+    sh:or (
+        [
+            sh:property [
+                sh:path finops:costType ;
+                sh:hasValue "Direct" ;
+            ] ;
+            sh:property [
+                sh:path finops:usageMetricKey ;
+                sh:datatype xsd:string ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+            ] ;
+        ]
+        [
+            sh:property [
+                sh:path finops:costType ;
+                sh:hasValue "Shared" ;
+            ] ;
+            sh:property [
+                sh:path finops:allocatedBy ;
+                sh:class finops:AllocationDriver ;
+                sh:minCount 1 ;
+                sh:maxCount 1 ;
+            ] ;
+        ]
+    ) ;
+    sh:message "Direct CostPool must define usageMetricKey, and Shared CostPool must reference exactly one AllocationDriver." .

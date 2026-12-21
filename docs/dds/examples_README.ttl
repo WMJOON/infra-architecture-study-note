@@ -347,7 +347,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t12-r5-c2> a dds:Component ;
-    dds:hasContent "`04-finops_cost_attribution`"@ko ;
+    dds:hasContent "[04-finops_cost_attribution](04-finops_cost_attribution/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -362,12 +362,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t12-r5-c5> a dds:Component ;
-    dds:hasContent "집계 · 직접비/공통비 배부"@ko ;
+    dds:hasContent "집계 · 직접비/공통비 ABC 배부"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t12-r5-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -516,7 +516,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r4-c2> a dds:Component ;
-    dds:hasContent "`07-cache_strategy_optimization`"@ko ;
+    dds:hasContent "[07-cache_strategy_optimization](07-cache_strategy_optimization/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -531,12 +531,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r4-c5> a dds:Component ;
-    dds:hasContent "확률 · 민감도 · 시뮬레이션"@ko ;
+    dds:hasContent "확률 · 민감도 · 몬테카를로 시뮬레이션"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r4-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -556,7 +556,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r5-c2> a dds:Component ;
-    dds:hasContent "`08-scaling_resource_allocation`"@ko ;
+    dds:hasContent "[08-scaling_resource_allocation](08-scaling_resource_allocation/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -571,12 +571,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r5-c5> a dds:Component ;
-    dds:hasContent "시계열 예측 · 최적화"@ko ;
+    dds:hasContent "24h 수요 프로파일 · MILP 정수계획법"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t14-r5-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -765,7 +765,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r5-c2> a dds:Component ;
-    dds:hasContent "`12-multi_tenant_isolation`"@ko ;
+    dds:hasContent "[12-multi_tenant_isolation](12-multi_tenant_isolation/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -780,12 +780,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r5-c5> a dds:Component ;
-    dds:hasContent "교차 접근 경로 분석"@ko ;
+    dds:hasContent "교차 접근 경로 분석 · SPARQL · SHACL"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t16-r5-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -894,7 +894,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r3-c2> a dds:Component ;
-    dds:hasContent "`14-availability_reliability_cost`"@ko ;
+    dds:hasContent "[14-availability_reliability_cost](14-availability_reliability_cost/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -909,12 +909,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r3-c5> a dds:Component ;
-    dds:hasContent "신뢰성 모델 · 몬테카를로"@ko ;
+    dds:hasContent "직렬·병렬 신뢰성 모델 · 몬테카를로"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r3-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -934,7 +934,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r4-c2> a dds:Component ;
-    dds:hasContent "`15-transaction_consistency`"@ko ;
+    dds:hasContent "[15-transaction_consistency](15-transaction_consistency/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -949,12 +949,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r4-c5> a dds:Component ;
-    dds:hasContent "상태 전이 · 불변조건 검증"@ko ;
+    dds:hasContent "Saga 상태 전이 · 불변조건(SHACL) · 시뮬레이션"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r4-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
@@ -974,7 +974,7 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r5-c2> a dds:Component ;
-    dds:hasContent "`16-agent_workflow_optimization`"@ko ;
+    dds:hasContent "[16-agent_workflow_optimization](16-agent_workflow_optimization/README.md)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
@@ -989,12 +989,12 @@ doc:ia-examples-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r5-c5> a dds:Component ;
-    dds:hasContent "실행 그래프 · 통계 · 최적화"@ko ;
+    dds:hasContent "DAG 임계경로 · 트레이스 통계 · 파레토 최적화"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-examples-readme/t18-r5-c6> a dds:Component ;
-    dds:hasContent "예정"@ko ;
+    dds:hasContent "완료"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 

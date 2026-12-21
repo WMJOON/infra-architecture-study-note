@@ -1,0 +1,51 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rel:  <http://example.org/infra/reliability#> .
+
+# =============================================================================
+# Structural SHACL Shapes for Availability & Redundancy Topology
+# =============================================================================
+
+rel:SystemArchitectureShape a sh:NodeShape ;
+    sh:targetClass rel:SystemArchitecture ;
+    sh:property [
+        sh:path rel:archKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every SystemArchitecture must have exactly one archKey." ;
+    ] ;
+    sh:property [
+        sh:path rel:hasReplicaGroup ;
+        sh:class rel:RedundancyGroup ;
+        sh:minCount 1 ;
+        sh:message "Every SystemArchitecture must include at least one RedundancyGroup." ;
+    ] .
+
+rel:RedundancyGroupShape a sh:NodeShape ;
+    sh:targetClass rel:RedundancyGroup ;
+    sh:property [
+        sh:path rel:groupKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every RedundancyGroup must have exactly one groupKey." ;
+    ] ;
+    sh:property [
+        sh:path rel:componentRef ;
+        sh:class rel:Component ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every RedundancyGroup must reference exactly one Component." ;
+    ] .
+
+rel:ParallelGroupModeShape a sh:NodeShape ;
+    sh:targetClass rel:ParallelGroup ;
+    sh:property [
+        sh:path rel:redundancyMode ;
+        sh:datatype xsd:string ;
+        sh:in ( "ActiveActive" "ActivePassive" "Failover" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Every ParallelGroup must declare redundancyMode as ActiveActive, ActivePassive, or Failover." ;
+    ] .

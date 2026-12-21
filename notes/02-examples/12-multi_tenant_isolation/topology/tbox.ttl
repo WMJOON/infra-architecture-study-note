@@ -1,0 +1,122 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mt:   <http://example.org/infra/multitenant#> .
+
+# =============================================================================
+# TBox: Multi-Tenant AI Agent Isolation & Compliance Topology Ontology
+# Pure structural / relational / policy schema (no prices or runtime metrics)
+# =============================================================================
+
+mt:Tenant a owl:Class ;
+    rdfs:label "Tenant" ;
+    rdfs:comment "Customer organization subscribing to the multi-tenant AI Agent platform." .
+
+mt:Identity a owl:Class ;
+    rdfs:label "Identity" ;
+    rdfs:comment "Execution identity bound to a single Tenant." .
+
+mt:AgentIdentity a owl:Class ;
+    rdfs:subClassOf mt:Identity ;
+    rdfs:label "Agent Identity" ;
+    rdfs:comment "AI Agent workload identity executing on behalf of a Tenant." .
+
+mt:ServiceAccount a owl:Class ;
+    rdfs:subClassOf mt:Identity ;
+    rdfs:label "Service Account" ;
+    rdfs:comment "Backend service account bound to a Tenant." .
+
+mt:Resource a owl:Class ;
+    rdfs:label "Resource" ;
+    rdfs:comment "Data or compute resource hosted on the platform." .
+
+mt:VectorIndex a owl:Class ;
+    rdfs:subClassOf mt:Resource ;
+    rdfs:label "Vector Index" ;
+    rdfs:comment "Embedding vector index storing tenant RAG knowledge." .
+
+mt:ObjectBucket a owl:Class ;
+    rdfs:subClassOf mt:Resource ;
+    rdfs:label "Object Bucket" ;
+    rdfs:comment "Object storage bucket holding tenant documents and artifacts." .
+
+mt:CacheNamespace a owl:Class ;
+    rdfs:subClassOf mt:Resource ;
+    rdfs:label "Cache Namespace" ;
+    rdfs:comment "Semantic or prompt cache namespace." .
+
+mt:ExecutionPod a owl:Class ;
+    rdfs:subClassOf mt:Resource ;
+    rdfs:label "Execution Pod" ;
+    rdfs:comment "Runtime compute pod executing AI Agent inference and tool calls." .
+
+mt:AccessGrant a owl:Class ;
+    rdfs:label "Access Grant" ;
+    rdfs:comment "IAM or runtime policy grant authorizing an Identity to access a Resource." .
+
+# Object Properties
+mt:belongsToTenant a owl:ObjectProperty ;
+    rdfs:domain mt:Identity ;
+    rdfs:range mt:Tenant .
+
+mt:ownedByTenant a owl:ObjectProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range mt:Tenant .
+
+mt:sharedByTenant a owl:ObjectProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range mt:Tenant .
+
+mt:canAccess a owl:ObjectProperty ;
+    rdfs:domain mt:Identity ;
+    rdfs:range mt:Resource .
+
+mt:grantedTo a owl:ObjectProperty ;
+    rdfs:domain mt:AccessGrant ;
+    rdfs:range mt:Identity .
+
+mt:grantsResource a owl:ObjectProperty ;
+    rdfs:domain mt:AccessGrant ;
+    rdfs:range mt:Resource .
+
+# Datatype Properties
+mt:tenantKey a owl:DatatypeProperty ;
+    rdfs:domain mt:Tenant ;
+    rdfs:range xsd:string .
+
+mt:complianceTier a owl:DatatypeProperty ;
+    rdfs:domain mt:Tenant ;
+    rdfs:range xsd:string .
+
+mt:requiresDedicatedCompute a owl:DatatypeProperty ;
+    rdfs:domain mt:Tenant ;
+    rdfs:range xsd:boolean .
+
+mt:requiresDedicatedKMS a owl:DatatypeProperty ;
+    rdfs:domain mt:Tenant ;
+    rdfs:range xsd:boolean .
+
+mt:identityKey a owl:DatatypeProperty ;
+    rdfs:domain mt:Identity ;
+    rdfs:range xsd:string .
+
+mt:resourceKey a owl:DatatypeProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range xsd:string .
+
+mt:isolationModel a owl:DatatypeProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range xsd:string .
+
+mt:hasTenantKeyPartition a owl:DatatypeProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range xsd:boolean .
+
+mt:encryptedWithTenantKMS a owl:DatatypeProperty ;
+    rdfs:domain mt:Resource ;
+    rdfs:range xsd:boolean .
+
+mt:permissionScope a owl:DatatypeProperty ;
+    rdfs:domain mt:AccessGrant ;
+    rdfs:range xsd:string .

@@ -1,0 +1,143 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rel:  <http://example.org/infra/reliability#> .
+
+# =============================================================================
+# ABox: 3 Candidate Architectures for AI Agent Platform Availability Decision
+#   1. SingleAZ_Baseline         (All SeriesGroup, no redundancy)
+#   2. MultiAZ_ActiveActive      (ActiveActive stateless/vector + Failover DB/LLM)
+#   3. MultiRegion_ActivePassive (Multi-region ActiveActive + warm standby DB)
+# =============================================================================
+
+# Core Logical Components
+rel:ALB a rel:Component ;
+    rdfs:label "ALB" ;
+    rel:componentKey "ALB" ;
+    rel:componentRole "edge-load-balancer" .
+
+rel:AgentApp a rel:Component ;
+    rdfs:label "AgentApp" ;
+    rel:componentKey "AgentApp" ;
+    rel:componentRole "agent-runtime" .
+
+rel:VectorDB a rel:Component ;
+    rdfs:label "VectorDB" ;
+    rel:componentKey "VectorDB" ;
+    rel:componentRole "rag-vector-store" .
+
+rel:PrimaryDB a rel:Component ;
+    rdfs:label "PrimaryDB" ;
+    rel:componentKey "PrimaryDB" ;
+    rel:componentRole "transactional-db" .
+
+rel:ExternalLLM a rel:Component ;
+    rdfs:label "ExternalLLM" ;
+    rel:componentKey "ExternalLLM" ;
+    rel:componentRole "llm-inference-provider" .
+
+# -----------------------------------------------------------------------------
+# 1. SingleAZ_Baseline
+# -----------------------------------------------------------------------------
+rel:SingleAZ_Baseline a rel:SystemArchitecture ;
+    rdfs:label "SingleAZ_Baseline" ;
+    rel:archKey "SingleAZ_Baseline" ;
+    rel:deploymentScope "single-az" ;
+    rel:hasReplicaGroup rel:SAZ_ALB , rel:SAZ_AgentApp , rel:SAZ_VectorDB , rel:SAZ_PrimaryDB , rel:SAZ_ExternalLLM .
+
+rel:SAZ_ALB a rel:SeriesGroup ;
+    rel:groupKey "SAZ_ALB" ;
+    rel:componentRef rel:ALB ;
+    rel:redundancyMode "None" ;
+    rel:dependsOn rel:SAZ_AgentApp .
+
+rel:SAZ_AgentApp a rel:SeriesGroup ;
+    rel:groupKey "SAZ_AgentApp" ;
+    rel:componentRef rel:AgentApp ;
+    rel:redundancyMode "None" ;
+    rel:dependsOn rel:SAZ_VectorDB , rel:SAZ_PrimaryDB , rel:SAZ_ExternalLLM .
+
+rel:SAZ_VectorDB a rel:SeriesGroup ;
+    rel:groupKey "SAZ_VectorDB" ;
+    rel:componentRef rel:VectorDB ;
+    rel:redundancyMode "None" .
+
+rel:SAZ_PrimaryDB a rel:SeriesGroup ;
+    rel:groupKey "SAZ_PrimaryDB" ;
+    rel:componentRef rel:PrimaryDB ;
+    rel:redundancyMode "None" .
+
+rel:SAZ_ExternalLLM a rel:SeriesGroup ;
+    rel:groupKey "SAZ_ExternalLLM" ;
+    rel:componentRef rel:ExternalLLM ;
+    rel:redundancyMode "None" .
+
+# -----------------------------------------------------------------------------
+# 2. MultiAZ_ActiveActive
+# -----------------------------------------------------------------------------
+rel:MultiAZ_ActiveActive a rel:SystemArchitecture ;
+    rdfs:label "MultiAZ_ActiveActive" ;
+    rel:archKey "MultiAZ_ActiveActive" ;
+    rel:deploymentScope "multi-az" ;
+    rel:hasReplicaGroup rel:MAZ_ALB , rel:MAZ_AgentApp , rel:MAZ_VectorDB , rel:MAZ_PrimaryDB , rel:MAZ_ExternalLLM .
+
+rel:MAZ_ALB a rel:ParallelGroup ;
+    rel:groupKey "MAZ_ALB" ;
+    rel:componentRef rel:ALB ;
+    rel:redundancyMode "ActiveActive" ;
+    rel:dependsOn rel:MAZ_AgentApp .
+
+rel:MAZ_AgentApp a rel:ParallelGroup ;
+    rel:groupKey "MAZ_AgentApp" ;
+    rel:componentRef rel:AgentApp ;
+    rel:redundancyMode "ActiveActive" ;
+    rel:dependsOn rel:MAZ_VectorDB , rel:MAZ_PrimaryDB , rel:MAZ_ExternalLLM .
+
+rel:MAZ_VectorDB a rel:ParallelGroup ;
+    rel:groupKey "MAZ_VectorDB" ;
+    rel:componentRef rel:VectorDB ;
+    rel:redundancyMode "ActiveActive" .
+
+rel:MAZ_PrimaryDB a rel:ParallelGroup ;
+    rel:groupKey "MAZ_PrimaryDB" ;
+    rel:componentRef rel:PrimaryDB ;
+    rel:redundancyMode "Failover" .
+
+rel:MAZ_ExternalLLM a rel:ParallelGroup ;
+    rel:groupKey "MAZ_ExternalLLM" ;
+    rel:componentRef rel:ExternalLLM ;
+    rel:redundancyMode "Failover" .
+
+# -----------------------------------------------------------------------------
+# 3. MultiRegion_ActivePassive
+# -----------------------------------------------------------------------------
+rel:MultiRegion_ActivePassive a rel:SystemArchitecture ;
+    rdfs:label "MultiRegion_ActivePassive" ;
+    rel:archKey "MultiRegion_ActivePassive" ;
+    rel:deploymentScope "multi-region" ;
+    rel:hasReplicaGroup rel:MR_ALB , rel:MR_AgentApp , rel:MR_VectorDB , rel:MR_PrimaryDB , rel:MR_ExternalLLM .
+
+rel:MR_ALB a rel:ParallelGroup ;
+    rel:groupKey "MR_ALB" ;
+    rel:componentRef rel:ALB ;
+    rel:redundancyMode "ActiveActive" ;
+    rel:dependsOn rel:MR_AgentApp .
+
+rel:MR_AgentApp a rel:ParallelGroup ;
+    rel:groupKey "MR_AgentApp" ;
+    rel:componentRef rel:AgentApp ;
+    rel:redundancyMode "ActiveActive" ;
+    rel:dependsOn rel:MR_VectorDB , rel:MR_PrimaryDB , rel:MR_ExternalLLM .
+
+rel:MR_VectorDB a rel:ParallelGroup ;
+    rel:groupKey "MR_VectorDB" ;
+    rel:componentRef rel:VectorDB ;
+    rel:redundancyMode "ActiveActive" .
+
+rel:MR_PrimaryDB a rel:ParallelGroup ;
+    rel:groupKey "MR_PrimaryDB" ;
+    rel:componentRef rel:PrimaryDB ;
+    rel:redundancyMode "ActivePassive" .
+
+rel:MR_ExternalLLM a rel:ParallelGroup ;
+    rel:groupKey "MR_ExternalLLM" ;
+    rel:componentRef rel:ExternalLLM ;
+    rel:redundancyMode "ActiveActive" .

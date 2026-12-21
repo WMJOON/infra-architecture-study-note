@@ -1,0 +1,34 @@
+# Runtime failure probabilities, retry rates, and unit financial losses
+# Separated from RDF topology (topology/*.ttl contains pure structural/policy facts only)
+
+simulation:
+  monthly_transactions: 100000
+  monte_carlo_seed: 42
+  monte_carlo_runs: 100000
+
+unit_losses_usd:
+  duplicate_refund: 45.0
+  orphan_cancelled_order: 25.0
+  missed_notification_cs: 5.0
+
+steps:
+  Step1_ValidatePolicy:
+    failure_prob: 0.005
+    network_retry_prob: 0.010
+    broker_fail_prob: 0.000
+  Step2_CancelOrder:
+    failure_prob: 0.008
+    network_retry_prob: 0.015
+    broker_fail_prob: 0.000
+  Step3_RefundPayment:
+    failure_prob: 0.020
+    network_retry_prob: 0.035
+    broker_fail_prob: 0.000
+  Step4_RestoreInventory:
+    failure_prob: 0.015
+    network_retry_prob: 0.010
+    broker_fail_prob: 0.000
+  Step5_SendNotification:
+    failure_prob: 0.005
+    network_retry_prob: 0.010
+    broker_fail_prob: 0.025

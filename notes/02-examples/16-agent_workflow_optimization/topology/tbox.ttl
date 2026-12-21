@@ -1,0 +1,107 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix wf:   <http://example.org/infra/wf#> .
+
+wf:AgentWorkflowTopology a owl:Ontology ;
+    rdfs:label "Enterprise AI Agent Workflow DAG Topology (TBox)"@en ;
+    rdfs:comment "AI Agent 멀티스텝 워크플로우의 순수 DAG 의존성·도구·허용 모델 티어·캐시 가능성 구조 (실행 지연·토큰·단가·품질은 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure & Policy Only)
+# =============================================================================
+
+wf:Workflow a owl:Class ;
+    rdfs:label "Agent Workflow"@en ;
+    rdfs:comment "복수 추론 및 도구 호출 단계로 구성된 AI Agent 업무 워크플로우"@ko .
+
+wf:WorkflowStep a owl:Class ;
+    rdfs:label "Workflow Step"@en ;
+    rdfs:comment "워크플로우 DAG 내 개별 실행 스팬(단계)"@ko .
+
+wf:ToolCall a owl:Class ;
+    rdfs:label "Tool Call"@en ;
+    rdfs:comment "단계가 호출하는 내부 API·벡터DB·LLM 추론 도구"@ko .
+
+wf:DataDependency a owl:Class ;
+    rdfs:label "Data Dependency"@en ;
+    rdfs:comment "선행 단계와 후행 단계 사이의 명시적 데이터 산출물 의존성"@ko .
+
+wf:ModelTier a owl:Class ;
+    rdfs:label "Model Tier"@en ;
+    rdfs:comment "단계에 할당 가능한 LLM 모델 티어 (Small, Medium, Large)"@ko .
+
+# ModelTier Enumeration Individuals
+wf:Small a wf:ModelTier ;
+    wf:tierKey "Small" ;
+    rdfs:label "Small Model Tier"@en .
+
+wf:Medium a wf:ModelTier ;
+    wf:tierKey "Medium" ;
+    rdfs:label "Medium Model Tier"@en .
+
+wf:Large a wf:ModelTier ;
+    wf:tierKey "Large" ;
+    rdfs:label "Large Model Tier"@en .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+wf:hasStep a owl:ObjectProperty ;
+    rdfs:domain wf:Workflow ;
+    rdfs:range wf:WorkflowStep .
+
+wf:dependsOn a owl:ObjectProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range wf:WorkflowStep ;
+    rdfs:comment "후행 단계가 반드시 선행 단계의 출력을 필요로 하는 DAG 의존 엣지"@ko .
+
+wf:usesTool a owl:ObjectProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range wf:ToolCall .
+
+wf:eligibleTier a owl:ObjectProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range wf:ModelTier ;
+    rdfs:comment "해당 단계의 난이도·보안 정책상 허용되는 모델 티어"@ko .
+
+wf:sourceStep a owl:ObjectProperty ;
+    rdfs:domain wf:DataDependency ;
+    rdfs:range wf:WorkflowStep .
+
+wf:targetStep a owl:ObjectProperty ;
+    rdfs:domain wf:DataDependency ;
+    rdfs:range wf:WorkflowStep .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Structural Flags Only)
+# =============================================================================
+
+wf:stepKey a owl:DatatypeProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 traces.csv / optimization_options.yaml 조인용 단계 식별자"@ko .
+
+wf:sequentialOrder a owl:DatatypeProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "기존 순차 실행(Baseline)에서의 실행 순서"@ko .
+
+wf:toolKey a owl:DatatypeProperty ;
+    rdfs:domain wf:ToolCall ;
+    rdfs:range xsd:string .
+
+wf:tierKey a owl:DatatypeProperty ;
+    rdfs:domain wf:ModelTier ;
+    rdfs:range xsd:string .
+
+wf:cacheablePrompt a owl:DatatypeProperty ;
+    rdfs:domain wf:WorkflowStep ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "시스템 프롬프트 및 정책 컨텍스트가 고정되어 Prompt Cache 적용이 가능한지 여부"@ko .
+
+wf:artifactName a owl:DatatypeProperty ;
+    rdfs:domain wf:DataDependency ;
+    rdfs:range xsd:string .

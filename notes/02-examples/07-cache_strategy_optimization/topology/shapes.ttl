@@ -1,0 +1,73 @@
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix cache: <http://example.org/infra/cache#> .
+
+# SHACL Shapes: Structural Integrity & PII Shared-Cache Prohibition
+
+cache:CacheLayerShape a sh:NodeShape ;
+    sh:targetClass cache:CacheLayer ;
+    sh:property [
+        sh:path cache:layerKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cache:sharedScope ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+cache:WorkloadTypeShape a sh:NodeShape ;
+    sh:targetClass cache:WorkloadType ;
+    sh:property [
+        sh:path cache:workloadKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cache:containsPII ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+cache:CachingPolicyShape a sh:NodeShape ;
+    sh:targetClass cache:CachingPolicy ;
+    sh:property [
+        sh:path cache:policyKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cache:appliesToWorkload ;
+        sh:class cache:WorkloadType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path cache:usesCacheLayer ;
+        sh:class cache:CacheLayer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:not [
+        sh:and (
+            [
+                sh:property [
+                    sh:path ( cache:appliesToWorkload cache:containsPII ) ;
+                    sh:hasValue "true"^^xsd:boolean ;
+                ] ;
+            ]
+            [
+                sh:property [
+                    sh:path ( cache:usesCacheLayer cache:sharedScope ) ;
+                    sh:hasValue "true"^^xsd:boolean ;
+                ] ;
+            ]
+        ) ;
+    ] ;
+    sh:message "PII/personalized workloads MUST NOT use a CacheLayer with sharedScope = true (such as SemanticCache or ResponseCache)." .

@@ -1,0 +1,86 @@
+PREFIX mt: <http://example.org/infra/multitenant#>
+
+SELECT DISTINCT ?category ?actorTenantKey ?identityKey ?resourceKey ?ownerOrScope ?detail
+WHERE {
+  {
+    # 1. Cross-Tenant Direct Access
+    BIND("cross_tenant_direct_access" AS ?category)
+    ?identity mt:belongsToTenant ?actorTenant ;
+              mt:identityKey ?identityKey .
+    ?actorTenant mt:tenantKey ?actorTenantKey .
+    {
+      ?identity mt:canAccess ?resource .
+    } UNION {
+      ?grant a mt:AccessGrant ;
+             mt:grantedTo ?identity ;
+             mt:grantsResource ?resource .
+    }
+    ?resource mt:resourceKey ?resourceKey ;
+              mt:ownedByTenant ?ownerTenant .
+    ?ownerTenant mt:tenantKey ?ownerOrScope .
+    FILTER (?actorTenant != ?ownerTenant)
+    BIND("Identity has direct access grant to another tenant's dedicated resource" AS ?detail)
+  }
+  UNION
+  {
+    # 2. Unpartitioned Shared Cache
+    BIND("unpartitioned_shared_cache" AS ?category)
+    ?resource a mt:CacheNamespace ;
+              mt:resourceKey ?resourceKey ;
+              mt:isolationModel "Pooled" ;
+              mt:hasTenantKeyPartition false .
+    ?id1 mt:belongsToTenant ?t1 .
+    ?id2 mt:belongsToTenant ?t2 .
+    {
+      ?id1 mt:canAccess ?resource .
+    } UNION {
+      ?g1 a mt:AccessGrant ; mt:grantedTo ?id1 ; mt:grantsResource ?resource .
+    }
+    {
+      ?id2 mt:canAccess ?resource .
+    } UNION {
+      ?g2 a mt:AccessGrant ; mt:grantedTo ?id2 ; mt:grantsResource ?resource .
+    }
+    FILTER (?t1 != ?t2)
+    BIND("MULTI_TENANT" AS ?actorTenantKey)
+    BIND("MULTIPLE_IDENTITIES" AS ?identityKey)
+    BIND("Pooled" AS ?ownerOrScope)
+    BIND("Pooled CacheNamespace accessed by multiple tenants without tenant key partitioning" AS ?detail)
+  }
+  UNION
+  {
+    # 3a. Dedicated-Tier Compute Compliance Violation
+    BIND("dedicated_compute_violation" AS ?category)
+    ?identity mt:belongsToTenant ?actorTenant ;
+              mt:identityKey ?identityKey .
+    ?actorTenant mt:tenantKey ?actorTenantKey ;
+                 mt:requiresDedicatedCompute true .
+    {
+      ?identity mt:canAccess ?resource .
+    } UNION {
+      ?grant a mt:AccessGrant ;
+             mt:grantedTo ?identity ;
+             mt:grantsResource ?resource .
+    }
+    ?resource a mt:ExecutionPod ;
+              mt:resourceKey ?resourceKey ;
+              mt:isolationModel "Pooled" .
+    BIND("Pooled" AS ?ownerOrScope)
+    BIND("Regulated tenant requiring dedicated compute is scheduled on a Pooled ExecutionPod" AS ?detail)
+  }
+  UNION
+  {
+    # 3b. Dedicated-Tier KMS Compliance Violation
+    BIND("dedicated_kms_violation" AS ?category)
+    ?resource mt:resourceKey ?resourceKey ;
+              mt:isolationModel "Dedicated" ;
+              mt:ownedByTenant ?actorTenant ;
+              mt:encryptedWithTenantKMS false .
+    ?actorTenant mt:tenantKey ?actorTenantKey ;
+                 mt:requiresDedicatedKMS true .
+    BIND("RESOURCE_POLICY" AS ?identityKey)
+    BIND("Dedicated" AS ?ownerOrScope)
+    BIND("Dedicated resource of regulated tenant lacks tenant-specific KMS encryption" AS ?detail)
+  }
+}
+ORDER BY ?category ?actorTenantKey ?resourceKey

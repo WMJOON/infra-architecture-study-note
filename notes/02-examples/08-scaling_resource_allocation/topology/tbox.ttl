@@ -1,0 +1,66 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix scale: <http://example.org/infra/scaling#> .
+
+<http://example.org/infra/scaling>
+    a owl:Ontology ;
+    rdfs:label "Scaling & Resource Allocation Topology (TBox)"@en ;
+    rdfs:comment "컴퓨팅 풀·스케일링 정책·서비스 티어의 순수 구조 온톨로지 (시간대별 RPS·인스턴스 단가·용량 수치는 data/*.csv에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structural / Reliability Metadata Only)
+# =============================================================================
+
+scale:ComputePool a owl:Class ;
+    rdfs:label "Compute Instance Pool"@en ;
+    rdfs:comment "인스턴스 과금·가용성 풀(ReservedInstance · OnDemandInstance · SpotFallback)"@ko .
+
+scale:ScalingPolicy a owl:Class ;
+    rdfs:label "Scaling Policy"@en ;
+    rdfs:comment "오토스케일링 전략 유형(ScheduledBaseline · ReactiveAutoScale)"@ko .
+
+scale:ServiceTier a owl:Class ;
+    rdfs:label "AI Agent Service Tier"@en ;
+    rdfs:comment "SLA 요구 수준이 다른 AI Agent 서비스 티어(RealtimeAgent · AsyncBatch)"@ko .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+scale:allowedComputePool a owl:ObjectProperty ;
+    rdfs:domain scale:ServiceTier ;
+    rdfs:range scale:ComputePool ;
+    rdfs:label "allowed compute pool"@en .
+
+scale:governedByPolicy a owl:ObjectProperty ;
+    rdfs:domain scale:ServiceTier ;
+    rdfs:range scale:ScalingPolicy ;
+    rdfs:label "governed by scaling policy"@en .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Boolean Reliability Flags Only)
+# =============================================================================
+
+scale:poolKey a owl:DatatypeProperty ;
+    rdfs:domain scale:ComputePool ;
+    rdfs:range xsd:string .
+
+scale:isPreemptible a owl:DatatypeProperty ;
+    rdfs:domain scale:ComputePool ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "선점(중단) 가능 여부(Spot은 true, Reserved/On-Demand는 false)"@ko .
+
+scale:policyKey a owl:DatatypeProperty ;
+    rdfs:domain scale:ScalingPolicy ;
+    rdfs:range xsd:string .
+
+scale:tierKey a owl:DatatypeProperty ;
+    rdfs:domain scale:ServiceTier ;
+    rdfs:range xsd:string .
+
+scale:slaCritical a owl:DatatypeProperty ;
+    rdfs:domain scale:ServiceTier ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "실시간 SLA 필수 여부(true인 티어는 SpotFallback 단독 의존 금지)"@ko .

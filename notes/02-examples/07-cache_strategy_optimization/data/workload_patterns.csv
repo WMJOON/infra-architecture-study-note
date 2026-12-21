@@ -1,0 +1,4 @@
+workload_key,monthly_requests,repeat_concentration,avg_input_tokens,avg_output_tokens,base_latency_ms,p95_latency_ms,knowledge_change_rate_per_day,avg_entry_kb
+faq,500000,0.72,600,250,950,1800,0.02,12.0
+policy_lookup,300000,0.58,1400,400,1350,2400,0.18,18.0
+personalized_order,200000,0.35,900,300,1150,2100,0.80,14.0

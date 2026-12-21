@@ -1,0 +1,87 @@
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix cache: <http://example.org/infra/cache#> .
+
+# =============================================================================
+# Cache Layers (Pure Scope Metadata — TTL & Costs in data/)
+# =============================================================================
+
+cache:Layer_PromptCache a cache:CacheLayer ;
+    rdfs:label "Prompt Prefix Cache"@en ;
+    cache:layerKey "prompt_cache" ;
+    cache:sharedScope "false"^^xsd:boolean .
+
+cache:Layer_SemanticCache a cache:CacheLayer ;
+    rdfs:label "Semantic Vector Cache"@en ;
+    cache:layerKey "semantic_cache" ;
+    cache:sharedScope "true"^^xsd:boolean .
+
+cache:Layer_ResponseCache a cache:CacheLayer ;
+    rdfs:label "Exact Response Cache"@en ;
+    cache:layerKey "response_cache" ;
+    cache:sharedScope "true"^^xsd:boolean .
+
+# =============================================================================
+# Workload Types (Traffic & Token Profiles in data/workload_patterns.csv)
+# =============================================================================
+
+cache:Workload_FAQ a cache:WorkloadType ;
+    rdfs:label "FAQ"@en ;
+    cache:workloadKey "faq" ;
+    cache:containsPII "false"^^xsd:boolean .
+
+cache:Workload_PolicyLookup a cache:WorkloadType ;
+    rdfs:label "PolicyLookup"@en ;
+    cache:workloadKey "policy_lookup" ;
+    cache:containsPII "false"^^xsd:boolean .
+
+cache:Workload_PersonalizedOrder a cache:WorkloadType ;
+    rdfs:label "PersonalizedOrder"@en ;
+    cache:workloadKey "personalized_order" ;
+    cache:containsPII "true"^^xsd:boolean .
+
+# =============================================================================
+# Allowed Caching Policies (PII Workload Restricted to Non-Shared PromptCache)
+# =============================================================================
+
+cache:Policy_FAQ_Prompt a cache:CachingPolicy ;
+    rdfs:label "FAQ -> PromptCache"@en ;
+    cache:policyKey "faq_prompt" ;
+    cache:appliesToWorkload cache:Workload_FAQ ;
+    cache:usesCacheLayer cache:Layer_PromptCache .
+
+cache:Policy_FAQ_Semantic a cache:CachingPolicy ;
+    rdfs:label "FAQ -> SemanticCache"@en ;
+    cache:policyKey "faq_semantic" ;
+    cache:appliesToWorkload cache:Workload_FAQ ;
+    cache:usesCacheLayer cache:Layer_SemanticCache .
+
+cache:Policy_FAQ_Response a cache:CachingPolicy ;
+    rdfs:label "FAQ -> ResponseCache"@en ;
+    cache:policyKey "faq_response" ;
+    cache:appliesToWorkload cache:Workload_FAQ ;
+    cache:usesCacheLayer cache:Layer_ResponseCache .
+
+cache:Policy_Policy_Prompt a cache:CachingPolicy ;
+    rdfs:label "PolicyLookup -> PromptCache"@en ;
+    cache:policyKey "policy_prompt" ;
+    cache:appliesToWorkload cache:Workload_PolicyLookup ;
+    cache:usesCacheLayer cache:Layer_PromptCache .
+
+cache:Policy_Policy_Semantic a cache:CachingPolicy ;
+    rdfs:label "PolicyLookup -> SemanticCache"@en ;
+    cache:policyKey "policy_semantic" ;
+    cache:appliesToWorkload cache:Workload_PolicyLookup ;
+    cache:usesCacheLayer cache:Layer_SemanticCache .
+
+cache:Policy_Policy_Response a cache:CachingPolicy ;
+    rdfs:label "PolicyLookup -> ResponseCache"@en ;
+    cache:policyKey "policy_response" ;
+    cache:appliesToWorkload cache:Workload_PolicyLookup ;
+    cache:usesCacheLayer cache:Layer_ResponseCache .
+
+cache:Policy_Order_Prompt a cache:CachingPolicy ;
+    rdfs:label "PersonalizedOrder -> PromptCache (Isolated)"@en ;
+    cache:policyKey "order_prompt" ;
+    cache:appliesToWorkload cache:Workload_PersonalizedOrder ;
+    cache:usesCacheLayer cache:Layer_PromptCache .

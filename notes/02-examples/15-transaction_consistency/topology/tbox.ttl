@@ -1,0 +1,106 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix tx:   <http://example.org/infra/tx#> .
+
+tx:TransactionConsistencyTopology a owl:Ontology ;
+    rdfs:label "AI Agent Distributed Transaction Consistency Topology (TBox)"@en ;
+    rdfs:comment "분산 Saga 워크플로우의 순수 구조·부작용·보상·멱등성·아웃박스 토폴로지 (장애 확률·재시도율·손실 단가는 data/에서 관리)"@ko .
+
+# =============================================================================
+# Classes (Pure Structure & Policy Only)
+# =============================================================================
+
+tx:SagaWorkflow a owl:Class ;
+    rdfs:label "Saga Workflow"@en ;
+    rdfs:comment "복수 마이크로서비스에 걸친 AI Agent 분산 업무 트랜잭션"@ko .
+
+tx:TransactionStep a owl:Class ;
+    rdfs:label "Transaction Step"@en ;
+    rdfs:comment "Saga 워크플로우를 구성하는 개별 실행 단계"@ko .
+
+tx:SideEffectType a owl:Class ;
+    rdfs:label "Side Effect Type"@en ;
+    rdfs:comment "단계가 시스템 및 외부 환경에 미치는 부작용 유형 (ReadOnly, Mutating, ExternalPayment)"@ko .
+
+tx:CompensationStep a owl:Class ;
+    rdfs:label "Compensation Step"@en ;
+    rdfs:comment "후속 단계 실패 시 상태를 원복하기 위한 보상 트랜잭션 단계"@ko .
+
+tx:IdempotencyGuard a owl:Class ;
+    rdfs:label "Idempotency Guard"@en ;
+    rdfs:comment "동일 요청의 네트워크 재시도 시 중복 실행을 차단하는 멱등성 키 가드"@ko .
+
+tx:OutboxPattern a owl:Class ;
+    rdfs:label "Transactional Outbox Pattern"@en ;
+    rdfs:comment "로컬 DB 커밋과 이벤트 발행을 원자적으로 묶는 트랜잭셔널 아웃박스 메커니즘"@ko .
+
+# SideEffectType Enumeration Individuals
+tx:ReadOnly a tx:SideEffectType ;
+    rdfs:label "ReadOnly"@en .
+
+tx:Mutating a tx:SideEffectType ;
+    rdfs:label "Mutating"@en .
+
+tx:ExternalPayment a tx:SideEffectType ;
+    rdfs:label "ExternalPayment"@en .
+
+# =============================================================================
+# Object Properties
+# =============================================================================
+
+tx:hasStep a owl:ObjectProperty ;
+    rdfs:domain tx:SagaWorkflow ;
+    rdfs:range tx:TransactionStep .
+
+tx:hasSideEffect a owl:ObjectProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range tx:SideEffectType .
+
+tx:precedes a owl:ObjectProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range tx:TransactionStep ;
+    rdfs:comment "선행 실행 순서 관계"@ko .
+
+tx:compensatedBy a owl:ObjectProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range tx:CompensationStep ;
+    rdfs:comment "실패 시 역방향 롤백을 수행하는 보상 트랜잭션 연결"@ko .
+
+tx:protectedByGuard a owl:ObjectProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range tx:IdempotencyGuard .
+
+tx:usesOutbox a owl:ObjectProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range tx:OutboxPattern .
+
+# =============================================================================
+# Datatype Properties (Join Keys & Structural Flags Only)
+# =============================================================================
+
+tx:stepKey a owl:DatatypeProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 failure_rates.yaml 조인용 단계 식별자"@ko .
+
+tx:stepOrder a owl:DatatypeProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range xsd:integer .
+
+tx:hasIdempotencyKey a owl:DatatypeProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range xsd:boolean .
+
+tx:publishesEvent a owl:DatatypeProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range xsd:boolean .
+
+tx:usesTransactionalOutbox a owl:DatatypeProperty ;
+    rdfs:domain tx:TransactionStep ;
+    rdfs:range xsd:boolean .
+
+tx:compensationKey a owl:DatatypeProperty ;
+    rdfs:domain tx:CompensationStep ;
+    rdfs:range xsd:string .

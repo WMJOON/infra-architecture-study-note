@@ -1,0 +1,217 @@
+{
+  "example": "15-transaction_consistency",
+  "monthly_transactions": 100000,
+  "unit_losses_usd": {
+    "duplicate_refund": 45.0,
+    "orphan_cancelled_order": 25.0,
+    "missed_notification_cs": 5.0
+  },
+  "before_remediation": {
+    "abox_file": "abox.ttl",
+    "shacl_conforms": false,
+    "violation_count": 3,
+    "violations": [
+      {
+        "focus_node": "Step2_CancelOrder",
+        "source_shape": "MutatingStepCompensationShape",
+        "message": "Mutating or ExternalPayment step must declare a compensatedBy CompensationStep for Saga rollback."
+      },
+      {
+        "focus_node": "Step3_RefundPayment",
+        "source_shape": "ExternalPaymentIdempotencyShape",
+        "message": "ExternalPayment step must enable hasIdempotencyKey=true to prevent duplicate refunds on network retry."
+      },
+      {
+        "focus_node": "Step5_SendNotification",
+        "source_shape": "EventPublishingOutboxShape",
+        "message": "Event-publishing step must enable usesTransactionalOutbox=true to prevent dual-write inconsistency."
+      }
+    ],
+    "step_count": 5,
+    "steps": [
+      {
+        "step_key": "Step1_ValidatePolicy",
+        "step_order": 1,
+        "side_effect": "ReadOnly",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": null,
+        "next_step_key": "Step2_CancelOrder"
+      },
+      {
+        "step_key": "Step2_CancelOrder",
+        "step_order": 2,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": null,
+        "next_step_key": "Step3_RefundPayment"
+      },
+      {
+        "step_key": "Step3_RefundPayment",
+        "step_order": 3,
+        "side_effect": "ExternalPayment",
+        "has_idempotency_key": false,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_VoidOrReverseRefund",
+        "next_step_key": "Step4_RestoreInventory"
+      },
+      {
+        "step_key": "Step4_RestoreInventory",
+        "step_order": 4,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_ReReserveInventory",
+        "next_step_key": "Step5_SendNotification"
+      },
+      {
+        "step_key": "Step5_SendNotification",
+        "step_order": 5,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": true,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_LogNotificationAudit",
+        "next_step_key": null
+      }
+    ],
+    "deterministic": {
+      "monthly_transactions": 100000,
+      "expected_incidents": {
+        "duplicate_refund": 3385.55,
+        "orphan_cancelled_order": 3901.42,
+        "missed_notification_cs": 2370.06,
+        "total": 9657.03
+      },
+      "expected_monthly_loss_usd": {
+        "duplicate_refund": 152349.75,
+        "orphan_cancelled_order": 97535.5,
+        "missed_notification_cs": 11850.3,
+        "total": 261735.55
+      }
+    },
+    "monte_carlo": {
+      "seed": 42,
+      "runs": 100000,
+      "completed_saga_count": 94791,
+      "aborted_saga_count": 5209,
+      "simulated_incidents": {
+        "duplicate_refund": 3412,
+        "orphan_cancelled_order": 3857,
+        "missed_notification_cs": 2348,
+        "total": 9617
+      },
+      "simulated_monthly_loss_usd": {
+        "duplicate_refund": 153540.0,
+        "orphan_cancelled_order": 96425.0,
+        "missed_notification_cs": 11740.0,
+        "total": 261705.0
+      }
+    }
+  },
+  "after_remediation": {
+    "abox_file": "abox_remediated.ttl",
+    "shacl_conforms": true,
+    "violation_count": 0,
+    "violations": [],
+    "step_count": 5,
+    "steps": [
+      {
+        "step_key": "Step1_ValidatePolicy",
+        "step_order": 1,
+        "side_effect": "ReadOnly",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": null,
+        "next_step_key": "Step2_CancelOrder"
+      },
+      {
+        "step_key": "Step2_CancelOrder",
+        "step_order": 2,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_RestoreOrderStatus",
+        "next_step_key": "Step3_RefundPayment"
+      },
+      {
+        "step_key": "Step3_RefundPayment",
+        "step_order": 3,
+        "side_effect": "ExternalPayment",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_VoidOrReverseRefund",
+        "next_step_key": "Step4_RestoreInventory"
+      },
+      {
+        "step_key": "Step4_RestoreInventory",
+        "step_order": 4,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": false,
+        "uses_transactional_outbox": false,
+        "compensation_key": "Comp_ReReserveInventory",
+        "next_step_key": "Step5_SendNotification"
+      },
+      {
+        "step_key": "Step5_SendNotification",
+        "step_order": 5,
+        "side_effect": "Mutating",
+        "has_idempotency_key": true,
+        "publishes_event": true,
+        "uses_transactional_outbox": true,
+        "compensation_key": "Comp_LogNotificationAudit",
+        "next_step_key": null
+      }
+    ],
+    "deterministic": {
+      "monthly_transactions": 100000,
+      "expected_incidents": {
+        "duplicate_refund": 0.0,
+        "orphan_cancelled_order": 0.0,
+        "missed_notification_cs": 0.0,
+        "total": 0.0
+      },
+      "expected_monthly_loss_usd": {
+        "duplicate_refund": 0.0,
+        "orphan_cancelled_order": 0.0,
+        "missed_notification_cs": 0.0,
+        "total": 0.0
+      }
+    },
+    "monte_carlo": {
+      "seed": 42,
+      "runs": 100000,
+      "completed_saga_count": 94818,
+      "aborted_saga_count": 5182,
+      "simulated_incidents": {
+        "duplicate_refund": 0,
+        "orphan_cancelled_order": 0,
+        "missed_notification_cs": 0,
+        "total": 0
+      },
+      "simulated_monthly_loss_usd": {
+        "duplicate_refund": 0.0,
+        "orphan_cancelled_order": 0.0,
+        "missed_notification_cs": 0.0,
+        "total": 0.0
+      }
+    }
+  },
+  "impact_summary": {
+    "shacl_violations_eliminated": 3,
+    "deterministic_monthly_savings_usd": 261735.55,
+    "deterministic_annual_savings_usd": 3140826.6,
+    "monte_carlo_monthly_savings_usd": 261705.0,
+    "monte_carlo_annual_savings_usd": 3140460.0,
+    "consistency_loss_reduction_pct": 100.0
+  }
+}

@@ -1,0 +1,81 @@
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix wf:  <http://example.org/infra/wf#> .
+
+# =============================================================================
+# SHACL Shapes: Workflow Step Completeness & DAG Acyclicity
+# =============================================================================
+
+wf:WorkflowStepShape a sh:NodeShape ;
+    sh:targetClass wf:WorkflowStep ;
+    sh:property [
+        sh:path wf:stepKey ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "WorkflowStep must declare exactly one stepKey." ;
+    ] ;
+    sh:property [
+        sh:path wf:sequentialOrder ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:minInclusive 1 ;
+    ] ;
+    sh:property [
+        sh:path wf:usesTool ;
+        sh:class wf:ToolCall ;
+        sh:minCount 1 ;
+        sh:message "WorkflowStep must link to at least one ToolCall." ;
+    ] ;
+    sh:property [
+        sh:path wf:eligibleTier ;
+        sh:class wf:ModelTier ;
+        sh:minCount 1 ;
+        sh:message "WorkflowStep must declare at least one eligible ModelTier." ;
+    ] ;
+    sh:property [
+        sh:path wf:cacheablePrompt ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Workflow DAG violation: cyclic dependsOn path detected for step {$this}." ;
+        sh:prefixes [
+            sh:declare [
+                sh:prefix "wf" ;
+                sh:namespace "http://example.org/infra/wf#"^^xsd:anyURI ;
+            ]
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this wf:dependsOn+ $this .
+            }
+        """ ;
+    ] .
+
+wf:DataDependencyShape a sh:NodeShape ;
+    sh:targetClass wf:DataDependency ;
+    sh:property [
+        sh:path wf:sourceStep ;
+        sh:class wf:WorkflowStep ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path wf:targetStep ;
+        sh:class wf:WorkflowStep ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:disjoint wf:sourceStep ;
+        sh:message "DataDependency cannot reference the same step as source and target." ;
+    ] ;
+    sh:property [
+        sh:path wf:artifactName ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .

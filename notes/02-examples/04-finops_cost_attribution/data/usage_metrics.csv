@@ -1,0 +1,10 @@
+tenant_key,feature_key,tokens_1m,vector_queries_1k
+enterprise_a,support_agent,130.0,180.0
+enterprise_a,doc_search,70.0,320.0
+enterprise_a,analytics_copilot,100.0,100.0
+growth_b,support_agent,280.0,360.0
+growth_b,doc_search,120.0,240.0
+growth_b,analytics_copilot,400.0,600.0
+starter_c,support_agent,45.0,80.0
+starter_c,doc_search,35.0,90.0
+starter_c,analytics_copilot,20.0,30.0

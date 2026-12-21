@@ -1,0 +1,6 @@
+cost_pool_key,cost_type,unit_rate_usd,monthly_fixed_usd
+pool_llm_api,Direct,4.00,0.00
+pool_vector_query,Direct,0.80,0.00
+pool_shared_gpu,Shared,0.00,7200.00
+pool_vector_cluster,Shared,0.00,3000.00
+pool_platform_observability,Shared,0.00,1800.00

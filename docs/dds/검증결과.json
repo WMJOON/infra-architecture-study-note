@@ -2,8 +2,8 @@
   "repository": "infra-architecture-study-note",
   "design_system": "PlanningSystem",
   "lang": "ko",
-  "total": 44,
-  "pass": 44,
+  "total": 51,
+  "pass": 51,
   "fail": 0,
   "documents": [
     {
@@ -273,6 +273,13 @@
       "returncode": 0
     },
     {
+      "source": "notes/02-examples/04-finops_cost_attribution/README.md",
+      "ttl": "docs/dds/EX04-finops_cost_attribution.ttl",
+      "doc_id": "ia-ex-04",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
       "source": "notes/02-examples/05-capacity_planning/README.md",
       "ttl": "docs/dds/EX05-capacity_planning.ttl",
       "doc_id": "ia-ex-05",
@@ -283,6 +290,20 @@
       "source": "notes/02-examples/06-model_routing_optimization/README.md",
       "ttl": "docs/dds/EX06-model_routing_optimization.ttl",
       "doc_id": "ia-ex-06",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/07-cache_strategy_optimization/README.md",
+      "ttl": "docs/dds/EX07-cache_strategy_optimization.ttl",
+      "doc_id": "ia-ex-07",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/08-scaling_resource_allocation/README.md",
+      "ttl": "docs/dds/EX08-scaling_resource_allocation.ttl",
+      "doc_id": "ia-ex-08",
       "status": "PASS",
       "returncode": 0
     },
@@ -308,9 +329,37 @@
       "returncode": 0
     },
     {
+      "source": "notes/02-examples/12-multi_tenant_isolation/README.md",
+      "ttl": "docs/dds/EX12-multi_tenant_isolation.ttl",
+      "doc_id": "ia-ex-12",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
       "source": "notes/02-examples/13-dependency_blast_radius/README.md",
       "ttl": "docs/dds/EX13-dependency_blast_radius.ttl",
       "doc_id": "ia-ex-13",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/14-availability_reliability_cost/README.md",
+      "ttl": "docs/dds/EX14-availability_reliability_cost.ttl",
+      "doc_id": "ia-ex-14",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/15-transaction_consistency/README.md",
+      "ttl": "docs/dds/EX15-transaction_consistency.ttl",
+      "doc_id": "ia-ex-15",
+      "status": "PASS",
+      "returncode": 0
+    },
+    {
+      "source": "notes/02-examples/16-agent_workflow_optimization/README.md",
+      "ttl": "docs/dds/EX16-agent_workflow_optimization.ttl",
+      "doc_id": "ia-ex-16",
       "status": "PASS",
       "returncode": 0
     }

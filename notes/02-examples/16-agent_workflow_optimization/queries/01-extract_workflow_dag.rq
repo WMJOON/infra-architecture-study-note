@@ -1,0 +1,18 @@
+PREFIX wf: <http://example.org/infra/wf#>
+
+SELECT ?stepKey ?seqOrder ?toolKey ?cacheablePrompt ?dependsOnKey ?eligibleTierKey
+WHERE {
+    ?step a wf:WorkflowStep ;
+          wf:stepKey ?stepKey ;
+          wf:sequentialOrder ?seqOrder ;
+          wf:usesTool ?tool ;
+          wf:cacheablePrompt ?cacheablePrompt ;
+          wf:eligibleTier ?tier .
+    ?tool wf:toolKey ?toolKey .
+    ?tier wf:tierKey ?eligibleTierKey .
+    OPTIONAL {
+        ?step wf:dependsOn ?dep .
+        ?dep wf:stepKey ?dependsOnKey .
+    }
+}
+ORDER BY ?seqOrder ?dependsOnKey ?eligibleTierKey

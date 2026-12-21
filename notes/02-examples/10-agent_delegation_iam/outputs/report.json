@@ -8,7 +8,7 @@
     "shacl_violations": [
       {
         "focus_node": "Cred_SupportStaticKey",
-        "shape": "n1f1bad79b395405c9ad6675d674844ebb5",
+        "shape": "ne2bea19f3297411987a84e32ae120d8bb5",
         "message": "AI Agent Credential TTL must not exceed 24 hours (short-lived Workload Identity required)."
       },
       {

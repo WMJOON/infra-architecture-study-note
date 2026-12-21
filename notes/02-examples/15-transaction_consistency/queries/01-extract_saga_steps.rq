@@ -1,0 +1,22 @@
+PREFIX tx: <http://example.org/infra/tx#>
+
+SELECT ?stepKey ?stepOrder ?sideEffect ?hasIdempotencyKey ?publishesEvent ?usesTransactionalOutbox ?compensationKey ?nextStepKey
+WHERE {
+    ?step a tx:TransactionStep ;
+          tx:stepKey ?stepKey ;
+          tx:stepOrder ?stepOrder ;
+          tx:hasSideEffect ?seNode ;
+          tx:hasIdempotencyKey ?hasIdempotencyKey ;
+          tx:publishesEvent ?publishesEvent ;
+          tx:usesTransactionalOutbox ?usesTransactionalOutbox .
+    BIND(STRAFTER(STR(?seNode), "#") AS ?sideEffect)
+    OPTIONAL {
+        ?step tx:compensatedBy ?comp .
+        ?comp tx:compensationKey ?compensationKey .
+    }
+    OPTIONAL {
+        ?step tx:precedes ?nextStep .
+        ?nextStep tx:stepKey ?nextStepKey .
+    }
+}
+ORDER BY ?stepOrder

@@ -1,0 +1,1083 @@
+{
+  "example": "07-cache_strategy_optimization",
+  "shacl_conforms": true,
+  "baseline_no_cache": {
+    "total_monthly_requests": 1000000,
+    "monthly_llm_cost_usd": 5300.0,
+    "blended_p95_latency_ms": 2040.0
+  },
+  "pii_governance_summary": {
+    "FAQ": {
+      "contains_pii": false,
+      "allowed_layers": [
+        "prompt_cache",
+        "response_cache",
+        "semantic_cache"
+      ]
+    },
+    "PersonalizedOrder": {
+      "contains_pii": true,
+      "allowed_layers": [
+        "prompt_cache"
+      ]
+    },
+    "PolicyLookup": {
+      "contains_pii": false,
+      "allowed_layers": [
+        "prompt_cache",
+        "response_cache",
+        "semantic_cache"
+      ]
+    }
+  },
+  "optimal_config": {
+    "config_id": "ttl60m_s095",
+    "ttl_minutes": 60,
+    "similarity_threshold": 0.95,
+    "full_hit_rate_pct": 33.1,
+    "prompt_hit_rate_pct": 22.57,
+    "token_savings_usd": 1952.17,
+    "cache_memory_gb": 0.031,
+    "cache_infra_cost_usd": 1.38,
+    "staleness_penalty_usd": 173.8,
+    "false_positive_penalty_usd": 106.0,
+    "net_monthly_savings_usd": 1670.99,
+    "net_savings_pct_of_baseline": 31.53,
+    "effective_p95_latency_ms": 1620.4,
+    "p95_latency_reduction_pct": 20.57,
+    "monte_carlo": {
+      "trials": 2000,
+      "mean_net_savings_usd": 1658.83,
+      "p05_net_savings_usd": 1319.46,
+      "p95_net_savings_usd": 1992.55,
+      "prob_positive_roi_pct": 100.0
+    },
+    "workload_breakdown": {
+      "FAQ": {
+        "contains_pii": false,
+        "allowed_layers": [
+          "prompt_cache",
+          "response_cache",
+          "semantic_cache"
+        ],
+        "full_hit_rate_pct": 44.62,
+        "prompt_hit_rate_pct": 23.64,
+        "token_savings_usd": 981.09,
+        "staleness_cost_usd": 32.53,
+        "fp_cost_usd": 71.46,
+        "net_savings_usd": 876.43
+      },
+      "PersonalizedOrder": {
+        "contains_pii": true,
+        "allowed_layers": [
+          "prompt_cache"
+        ],
+        "full_hit_rate_pct": 0.0,
+        "prompt_hit_rate_pct": 20.75,
+        "token_savings_usd": 46.68,
+        "staleness_cost_usd": 0.0,
+        "fp_cost_usd": 0.0,
+        "net_savings_usd": 46.63
+      },
+      "PolicyLookup": {
+        "contains_pii": false,
+        "allowed_layers": [
+          "prompt_cache",
+          "response_cache",
+          "semantic_cache"
+        ],
+        "full_hit_rate_pct": 35.95,
+        "prompt_hit_rate_pct": 22.02,
+        "token_savings_usd": 924.41,
+        "staleness_cost_usd": 141.27,
+        "fp_cost_usd": 34.54,
+        "net_savings_usd": 747.93
+      }
+    }
+  },
+  "worst_config": {
+    "config_id": "ttl1440m_s085",
+    "ttl_minutes": 1440,
+    "similarity_threshold": 0.85,
+    "net_monthly_savings_usd": -12508.3,
+    "staleness_penalty_usd": 7196.81,
+    "false_positive_penalty_usd": 8489.32
+  },
+  "grid_evaluation": [
+    {
+      "config_id": "ttl5m_s085",
+      "ttl_minutes": 5,
+      "similarity_threshold": 0.85,
+      "full_hit_rate_pct": 6.22,
+      "prompt_hit_rate_pct": 4.76,
+      "token_savings_usd": 371.48,
+      "cache_memory_gb": 0.003,
+      "cache_infra_cost_usd": 0.12,
+      "staleness_penalty_usd": 2.73,
+      "false_positive_penalty_usd": 892.74,
+      "net_monthly_savings_usd": -524.1,
+      "net_savings_pct_of_baseline": -9.89,
+      "effective_p95_latency_ms": 1961.1,
+      "p95_latency_reduction_pct": 3.87,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -523.69,
+        "p05_net_savings_usd": -853.63,
+        "p95_net_savings_usd": -224.39,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 8.39,
+          "prompt_hit_rate_pct": 5.58,
+          "token_savings_usd": 188.73,
+          "staleness_cost_usd": 0.51,
+          "fp_cost_usd": 601.85,
+          "net_savings_usd": -413.69
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 2.96,
+          "token_savings_usd": 6.67,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 6.66
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 6.76,
+          "prompt_hit_rate_pct": 4.58,
+          "token_savings_usd": 176.09,
+          "staleness_cost_usd": 2.22,
+          "fp_cost_usd": 290.89,
+          "net_savings_usd": -117.07
+        }
+      }
+    },
+    {
+      "config_id": "ttl5m_s090",
+      "ttl_minutes": 5,
+      "similarity_threshold": 0.9,
+      "full_hit_rate_pct": 5.62,
+      "prompt_hit_rate_pct": 4.79,
+      "token_savings_usd": 340.66,
+      "cache_memory_gb": 0.003,
+      "cache_infra_cost_usd": 0.12,
+      "staleness_penalty_usd": 2.46,
+      "false_positive_penalty_usd": 133.43,
+      "net_monthly_savings_usd": 204.66,
+      "net_savings_pct_of_baseline": 3.86,
+      "effective_p95_latency_ms": 1968.8,
+      "p95_latency_reduction_pct": 3.49,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 202.85,
+        "p05_net_savings_usd": 146.16,
+        "p95_net_savings_usd": 265.88,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 7.57,
+          "prompt_hit_rate_pct": 5.63,
+          "token_savings_usd": 172.56,
+          "staleness_cost_usd": 0.46,
+          "fp_cost_usd": 89.95,
+          "net_savings_usd": 82.09
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 2.96,
+          "token_savings_usd": 6.67,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 6.66
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 6.1,
+          "prompt_hit_rate_pct": 4.61,
+          "token_savings_usd": 161.44,
+          "staleness_cost_usd": 2.0,
+          "fp_cost_usd": 43.48,
+          "net_savings_usd": 115.91
+        }
+      }
+    },
+    {
+      "config_id": "ttl5m_s095",
+      "ttl_minutes": 5,
+      "similarity_threshold": 0.95,
+      "full_hit_rate_pct": 4.73,
+      "prompt_hit_rate_pct": 4.84,
+      "token_savings_usd": 295.46,
+      "cache_memory_gb": 0.003,
+      "cache_infra_cost_usd": 0.12,
+      "staleness_penalty_usd": 2.07,
+      "false_positive_penalty_usd": 15.14,
+      "net_monthly_savings_usd": 278.14,
+      "net_savings_pct_of_baseline": 5.25,
+      "effective_p95_latency_ms": 1980.1,
+      "p95_latency_reduction_pct": 2.94,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 276.24,
+        "p05_net_savings_usd": 220.09,
+        "p95_net_savings_usd": 331.3,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 6.37,
+          "prompt_hit_rate_pct": 5.71,
+          "token_savings_usd": 148.84,
+          "staleness_cost_usd": 0.39,
+          "fp_cost_usd": 10.21,
+          "net_savings_usd": 138.2
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 2.96,
+          "token_savings_usd": 6.67,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 6.66
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 5.13,
+          "prompt_hit_rate_pct": 4.66,
+          "token_savings_usd": 139.95,
+          "staleness_cost_usd": 1.68,
+          "fp_cost_usd": 4.93,
+          "net_savings_usd": 133.28
+        }
+      }
+    },
+    {
+      "config_id": "ttl30m_s085",
+      "ttl_minutes": 30,
+      "similarity_threshold": 0.85,
+      "full_hit_rate_pct": 28.79,
+      "prompt_hit_rate_pct": 16.05,
+      "token_savings_usd": 1657.45,
+      "cache_memory_gb": 0.015,
+      "cache_infra_cost_usd": 0.69,
+      "staleness_penalty_usd": 75.66,
+      "false_positive_penalty_usd": 4130.76,
+      "net_monthly_savings_usd": -2549.65,
+      "net_savings_pct_of_baseline": -48.11,
+      "effective_p95_latency_ms": 1675.0,
+      "p95_latency_reduction_pct": 17.89,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -2547.19,
+        "p05_net_savings_usd": -4100.44,
+        "p95_net_savings_usd": -1172.23,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 38.82,
+          "prompt_hit_rate_pct": 17.25,
+          "token_savings_usd": 841.06,
+          "staleness_cost_usd": 14.15,
+          "fp_cost_usd": 2784.78,
+          "net_savings_usd": -1958.2
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 13.71,
+          "token_savings_usd": 30.85,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 30.82
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 31.27,
+          "prompt_hit_rate_pct": 15.61,
+          "token_savings_usd": 785.55,
+          "staleness_cost_usd": 61.5,
+          "fp_cost_usd": 1345.98,
+          "net_savings_usd": -622.27
+        }
+      }
+    },
+    {
+      "config_id": "ttl30m_s090",
+      "ttl_minutes": 30,
+      "similarity_threshold": 0.9,
+      "full_hit_rate_pct": 25.98,
+      "prompt_hit_rate_pct": 16.79,
+      "token_savings_usd": 1520.84,
+      "cache_memory_gb": 0.015,
+      "cache_infra_cost_usd": 0.69,
+      "staleness_penalty_usd": 68.28,
+      "false_positive_penalty_usd": 617.37,
+      "net_monthly_savings_usd": 834.49,
+      "net_savings_pct_of_baseline": 15.75,
+      "effective_p95_latency_ms": 1710.6,
+      "p95_latency_reduction_pct": 16.15,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 826.59,
+        "p05_net_savings_usd": 574.35,
+        "p95_net_savings_usd": 1102.79,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 35.03,
+          "prompt_hit_rate_pct": 18.32,
+          "token_savings_usd": 769.39,
+          "staleness_cost_usd": 12.77,
+          "fp_cost_usd": 416.2,
+          "net_savings_usd": 340.08
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 13.71,
+          "token_savings_usd": 30.85,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 30.82
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 28.22,
+          "prompt_hit_rate_pct": 16.31,
+          "token_savings_usd": 720.6,
+          "staleness_cost_usd": 55.51,
+          "fp_cost_usd": 201.17,
+          "net_savings_usd": 463.6
+        }
+      }
+    },
+    {
+      "config_id": "ttl30m_s095",
+      "ttl_minutes": 30,
+      "similarity_threshold": 0.95,
+      "full_hit_rate_pct": 21.87,
+      "prompt_hit_rate_pct": 17.88,
+      "token_savings_usd": 1320.47,
+      "cache_memory_gb": 0.015,
+      "cache_infra_cost_usd": 0.69,
+      "staleness_penalty_usd": 57.47,
+      "false_positive_penalty_usd": 70.04,
+      "net_monthly_savings_usd": 1192.27,
+      "net_savings_pct_of_baseline": 22.5,
+      "effective_p95_latency_ms": 1762.8,
+      "p95_latency_reduction_pct": 13.59,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 1183.9,
+        "p05_net_savings_usd": 944.1,
+        "p95_net_savings_usd": 1418.99,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 29.48,
+          "prompt_hit_rate_pct": 19.89,
+          "token_savings_usd": 664.27,
+          "staleness_cost_usd": 10.75,
+          "fp_cost_usd": 47.22,
+          "net_savings_usd": 605.97
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 13.71,
+          "token_savings_usd": 30.85,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 30.82
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 23.75,
+          "prompt_hit_rate_pct": 17.32,
+          "token_savings_usd": 625.35,
+          "staleness_cost_usd": 46.72,
+          "fp_cost_usd": 22.82,
+          "net_savings_usd": 555.48
+        }
+      }
+    },
+    {
+      "config_id": "ttl60m_s085",
+      "ttl_minutes": 60,
+      "similarity_threshold": 0.85,
+      "full_hit_rate_pct": 43.57,
+      "prompt_hit_rate_pct": 18.39,
+      "token_savings_usd": 2447.54,
+      "cache_memory_gb": 0.031,
+      "cache_infra_cost_usd": 1.38,
+      "staleness_penalty_usd": 228.82,
+      "false_positive_penalty_usd": 6251.56,
+      "net_monthly_savings_usd": -4034.22,
+      "net_savings_pct_of_baseline": -76.12,
+      "effective_p95_latency_ms": 1487.6,
+      "p95_latency_reduction_pct": 27.08,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -4029.85,
+        "p05_net_savings_usd": -6412.46,
+        "p95_net_savings_usd": -1945.43,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 58.75,
+          "prompt_hit_rate_pct": 17.61,
+          "token_savings_usd": 1240.97,
+          "staleness_cost_usd": 42.83,
+          "fp_cost_usd": 4214.53,
+          "net_savings_usd": -3017.05
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 20.75,
+          "token_savings_usd": 46.68,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 46.63
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 47.32,
+          "prompt_hit_rate_pct": 18.11,
+          "token_savings_usd": 1159.88,
+          "staleness_cost_usd": 185.99,
+          "fp_cost_usd": 2037.02,
+          "net_savings_usd": -1063.8
+        }
+      }
+    },
+    {
+      "config_id": "ttl60m_s090",
+      "ttl_minutes": 60,
+      "similarity_threshold": 0.9,
+      "full_hit_rate_pct": 39.32,
+      "prompt_hit_rate_pct": 20.08,
+      "token_savings_usd": 2246.71,
+      "cache_memory_gb": 0.031,
+      "cache_infra_cost_usd": 1.38,
+      "staleness_penalty_usd": 206.51,
+      "false_positive_penalty_usd": 934.34,
+      "net_monthly_savings_usd": 1104.48,
+      "net_savings_pct_of_baseline": 20.84,
+      "effective_p95_latency_ms": 1541.4,
+      "p95_latency_reduction_pct": 24.44,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 1093.1,
+        "p05_net_savings_usd": 722.35,
+        "p95_net_savings_usd": 1504.38,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 53.02,
+          "prompt_hit_rate_pct": 20.05,
+          "token_savings_usd": 1135.61,
+          "staleness_cost_usd": 38.65,
+          "fp_cost_usd": 629.89,
+          "net_savings_usd": 466.41
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 20.75,
+          "token_savings_usd": 46.68,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 46.63
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 42.71,
+          "prompt_hit_rate_pct": 19.7,
+          "token_savings_usd": 1064.42,
+          "staleness_cost_usd": 167.86,
+          "fp_cost_usd": 304.45,
+          "net_savings_usd": 591.45
+        }
+      }
+    },
+    {
+      "config_id": "ttl60m_s095",
+      "ttl_minutes": 60,
+      "similarity_threshold": 0.95,
+      "full_hit_rate_pct": 33.1,
+      "prompt_hit_rate_pct": 22.57,
+      "token_savings_usd": 1952.17,
+      "cache_memory_gb": 0.031,
+      "cache_infra_cost_usd": 1.38,
+      "staleness_penalty_usd": 173.8,
+      "false_positive_penalty_usd": 106.0,
+      "net_monthly_savings_usd": 1670.99,
+      "net_savings_pct_of_baseline": 31.53,
+      "effective_p95_latency_ms": 1620.4,
+      "p95_latency_reduction_pct": 20.57,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 1658.83,
+        "p05_net_savings_usd": 1319.46,
+        "p95_net_savings_usd": 1992.55,
+        "prob_positive_roi_pct": 100.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 44.62,
+          "prompt_hit_rate_pct": 23.64,
+          "token_savings_usd": 981.09,
+          "staleness_cost_usd": 32.53,
+          "fp_cost_usd": 71.46,
+          "net_savings_usd": 876.43
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 20.75,
+          "token_savings_usd": 46.68,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 46.63
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 35.95,
+          "prompt_hit_rate_pct": 22.02,
+          "token_savings_usd": 924.41,
+          "staleness_cost_usd": 141.27,
+          "fp_cost_usd": 34.54,
+          "net_savings_usd": 747.93
+        }
+      }
+    },
+    {
+      "config_id": "ttl360m_s085",
+      "ttl_minutes": 360,
+      "similarity_threshold": 0.85,
+      "full_hit_rate_pct": 59.15,
+      "prompt_hit_rate_pct": 14.36,
+      "token_savings_usd": 3210.06,
+      "cache_memory_gb": 0.184,
+      "cache_infra_cost_usd": 8.29,
+      "staleness_penalty_usd": 1849.25,
+      "false_positive_penalty_usd": 8486.47,
+      "net_monthly_savings_usd": -7133.95,
+      "net_savings_pct_of_baseline": -134.6,
+      "effective_p95_latency_ms": 1290.1,
+      "p95_latency_reduction_pct": 36.76,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -7123.0,
+        "p05_net_savings_usd": -10577.23,
+        "p95_net_savings_usd": -4059.77,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 79.75,
+          "prompt_hit_rate_pct": 10.21,
+          "token_savings_usd": 1633.26,
+          "staleness_cost_usd": 348.47,
+          "fp_cost_usd": 5721.22,
+          "net_savings_usd": -4440.41
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 54.79
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 64.24,
+          "prompt_hit_rate_pct": 14.52,
+          "token_savings_usd": 1521.67,
+          "staleness_cost_usd": 1500.78,
+          "fp_cost_usd": 2765.25,
+          "net_savings_usd": -2748.34
+        }
+      }
+    },
+    {
+      "config_id": "ttl360m_s090",
+      "ttl_minutes": 360,
+      "similarity_threshold": 0.9,
+      "full_hit_rate_pct": 53.38,
+      "prompt_hit_rate_pct": 17.08,
+      "token_savings_usd": 2941.73,
+      "cache_memory_gb": 0.184,
+      "cache_infra_cost_usd": 8.29,
+      "staleness_penalty_usd": 1669.0,
+      "false_positive_penalty_usd": 1268.36,
+      "net_monthly_savings_usd": -3.91,
+      "net_savings_pct_of_baseline": -0.07,
+      "effective_p95_latency_ms": 1363.2,
+      "p95_latency_reduction_pct": 33.18,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -14.78,
+        "p05_net_savings_usd": -836.82,
+        "p95_net_savings_usd": 773.14,
+        "prob_positive_roi_pct": 49.05
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 71.98,
+          "prompt_hit_rate_pct": 14.12,
+          "token_savings_usd": 1492.48,
+          "staleness_cost_usd": 314.5,
+          "fp_cost_usd": 855.07,
+          "net_savings_usd": 318.93
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 54.79
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 57.98,
+          "prompt_hit_rate_pct": 17.06,
+          "token_savings_usd": 1394.13,
+          "staleness_cost_usd": 1354.5,
+          "fp_cost_usd": 413.29,
+          "net_savings_usd": -377.63
+        }
+      }
+    },
+    {
+      "config_id": "ttl360m_s095",
+      "ttl_minutes": 360,
+      "similarity_threshold": 0.95,
+      "full_hit_rate_pct": 44.93,
+      "prompt_hit_rate_pct": 21.07,
+      "token_savings_usd": 2548.2,
+      "cache_memory_gb": 0.184,
+      "cache_infra_cost_usd": 8.29,
+      "staleness_penalty_usd": 1404.63,
+      "false_positive_penalty_usd": 143.9,
+      "net_monthly_savings_usd": 991.38,
+      "net_savings_pct_of_baseline": 18.71,
+      "effective_p95_latency_ms": 1470.4,
+      "p95_latency_reduction_pct": 27.92,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": 978.8,
+        "p05_net_savings_usd": 400.43,
+        "p95_net_savings_usd": 1599.3,
+        "prob_positive_roi_pct": 99.8
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 60.57,
+          "prompt_hit_rate_pct": 19.87,
+          "token_savings_usd": 1286.01,
+          "staleness_cost_usd": 264.68,
+          "fp_cost_usd": 97.01,
+          "net_savings_usd": 920.33
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 54.79
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 48.8,
+          "prompt_hit_rate_pct": 20.79,
+          "token_savings_usd": 1207.06,
+          "staleness_cost_usd": 1139.94,
+          "fp_cost_usd": 46.89,
+          "net_savings_usd": 16.25
+        }
+      }
+    },
+    {
+      "config_id": "ttl1440m_s085",
+      "ttl_minutes": 1440,
+      "similarity_threshold": 0.85,
+      "full_hit_rate_pct": 59.17,
+      "prompt_hit_rate_pct": 14.35,
+      "token_savings_usd": 3210.98,
+      "cache_memory_gb": 0.737,
+      "cache_infra_cost_usd": 33.16,
+      "staleness_penalty_usd": 7196.81,
+      "false_positive_penalty_usd": 8489.32,
+      "net_monthly_savings_usd": -12508.3,
+      "net_savings_pct_of_baseline": -236.01,
+      "effective_p95_latency_ms": 1289.9,
+      "p95_latency_reduction_pct": 36.77,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -12470.56,
+        "p05_net_savings_usd": -17593.89,
+        "p95_net_savings_usd": -7913.47,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 79.78,
+          "prompt_hit_rate_pct": 10.19,
+          "token_savings_usd": 1633.74,
+          "staleness_cost_usd": 1389.12,
+          "fp_cost_usd": 5723.14,
+          "net_savings_usd": -5494.45
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 53.8
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 64.26,
+          "prompt_hit_rate_pct": 14.51,
+          "token_savings_usd": 1522.11,
+          "staleness_cost_usd": 5807.68,
+          "fp_cost_usd": 2766.18,
+          "net_savings_usd": -7067.66
+        }
+      }
+    },
+    {
+      "config_id": "ttl1440m_s090",
+      "ttl_minutes": 1440,
+      "similarity_threshold": 0.9,
+      "full_hit_rate_pct": 53.4,
+      "prompt_hit_rate_pct": 17.07,
+      "token_savings_usd": 2942.57,
+      "cache_memory_gb": 0.737,
+      "cache_infra_cost_usd": 33.16,
+      "staleness_penalty_usd": 6495.31,
+      "false_positive_penalty_usd": 1268.78,
+      "net_monthly_savings_usd": -4854.69,
+      "net_savings_pct_of_baseline": -91.6,
+      "effective_p95_latency_ms": 1363.0,
+      "p95_latency_reduction_pct": 33.19,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -4841.37,
+        "p05_net_savings_usd": -7800.4,
+        "p95_net_savings_usd": -2147.1,
+        "prob_positive_roi_pct": 0.0
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 72.0,
+          "prompt_hit_rate_pct": 14.11,
+          "token_savings_usd": 1492.92,
+          "staleness_cost_usd": 1253.72,
+          "fp_cost_usd": 855.36,
+          "net_savings_usd": -632.09
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 53.8
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 58.0,
+          "prompt_hit_rate_pct": 17.05,
+          "token_savings_usd": 1394.52,
+          "staleness_cost_usd": 5241.59,
+          "fp_cost_usd": 413.42,
+          "net_savings_usd": -4276.4
+        }
+      }
+    },
+    {
+      "config_id": "ttl1440m_s095",
+      "ttl_minutes": 1440,
+      "similarity_threshold": 0.95,
+      "full_hit_rate_pct": 44.94,
+      "prompt_hit_rate_pct": 21.06,
+      "token_savings_usd": 2548.9,
+      "cache_memory_gb": 0.737,
+      "cache_infra_cost_usd": 33.16,
+      "staleness_penalty_usd": 5466.45,
+      "false_positive_penalty_usd": 143.95,
+      "net_monthly_savings_usd": -3094.66,
+      "net_savings_pct_of_baseline": -58.39,
+      "effective_p95_latency_ms": 1470.2,
+      "p95_latency_reduction_pct": 27.93,
+      "monte_carlo": {
+        "trials": 2000,
+        "mean_net_savings_usd": -3086.86,
+        "p05_net_savings_usd": -5390.61,
+        "p95_net_savings_usd": -876.69,
+        "prob_positive_roi_pct": 0.75
+      },
+      "workload_breakdown": {
+        "FAQ": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 60.6,
+          "prompt_hit_rate_pct": 19.86,
+          "token_savings_usd": 1286.38,
+          "staleness_cost_usd": 1055.13,
+          "fp_cost_usd": 97.04,
+          "net_savings_usd": 118.27
+        },
+        "PersonalizedOrder": {
+          "contains_pii": true,
+          "allowed_layers": [
+            "prompt_cache"
+          ],
+          "full_hit_rate_pct": 0.0,
+          "prompt_hit_rate_pct": 24.5,
+          "token_savings_usd": 55.12,
+          "staleness_cost_usd": 0.0,
+          "fp_cost_usd": 0.0,
+          "net_savings_usd": 53.8
+        },
+        "PolicyLookup": {
+          "contains_pii": false,
+          "allowed_layers": [
+            "prompt_cache",
+            "response_cache",
+            "semantic_cache"
+          ],
+          "full_hit_rate_pct": 48.81,
+          "prompt_hit_rate_pct": 20.78,
+          "token_savings_usd": 1207.39,
+          "staleness_cost_usd": 4411.32,
+          "fp_cost_usd": 46.9,
+          "net_savings_usd": -3266.74
+        }
+      }
+    }
+  ]
+}

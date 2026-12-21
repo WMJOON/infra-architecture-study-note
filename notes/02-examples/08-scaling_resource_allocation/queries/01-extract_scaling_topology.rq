@@ -1,0 +1,17 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX scale: <http://example.org/infra/scaling#>
+
+SELECT ?tierKey ?tierLabel ?slaCritical ?poolKey ?poolLabel ?isPreemptible
+WHERE {
+    ?tier a scale:ServiceTier ;
+          scale:tierKey ?tierKey ;
+          rdfs:label ?tierLabel ;
+          scale:slaCritical ?slaCritical ;
+          scale:allowedComputePool ?pool .
+
+    ?pool a scale:ComputePool ;
+          scale:poolKey ?poolKey ;
+          rdfs:label ?poolLabel ;
+          scale:isPreemptible ?isPreemptible .
+}
+ORDER BY ?tierKey ?poolKey

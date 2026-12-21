@@ -1,0 +1,16 @@
+PREFIX rdfs:   <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX finops: <http://example.org/infra/finops#>
+
+SELECT ?poolKey ?poolLabel ?driverKey ?driverLabel
+WHERE {
+    ?pool a finops:CostPool ;
+          finops:costPoolKey ?poolKey ;
+          rdfs:label ?poolLabel ;
+          finops:costType "Shared" ;
+          finops:allocatedBy ?driver .
+
+    ?driver a finops:AllocationDriver ;
+            finops:driverKey ?driverKey ;
+            rdfs:label ?driverLabel .
+}
+ORDER BY ?poolKey

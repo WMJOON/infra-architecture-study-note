@@ -1,0 +1,21 @@
+PREFIX rdfs:  <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX cache: <http://example.org/infra/cache#>
+
+SELECT ?policyKey ?workloadKey ?workloadLabel ?containsPII ?layerKey ?layerLabel ?sharedScope
+WHERE {
+    ?policy a cache:CachingPolicy ;
+            cache:policyKey ?policyKey ;
+            cache:appliesToWorkload ?workload ;
+            cache:usesCacheLayer ?layer .
+
+    ?workload a cache:WorkloadType ;
+              cache:workloadKey ?workloadKey ;
+              rdfs:label ?workloadLabel ;
+              cache:containsPII ?containsPII .
+
+    ?layer a cache:CacheLayer ;
+           cache:layerKey ?layerKey ;
+           rdfs:label ?layerLabel ;
+           cache:sharedScope ?sharedScope .
+}
+ORDER BY ?workloadKey ?layerKey

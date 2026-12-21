@@ -1,0 +1,94 @@
+# Runtime pricing, optimization levers, and SLA targets
+# Separated from RDF topology (topology/*.ttl contains pure DAG structure & policy only)
+
+workload:
+  monthly_workflows: 200000
+  quality_sla_min: 0.94
+
+model_tiers:
+  Large:
+    cost_per_1k_input_tokens: 0.0050
+    cost_per_1k_output_tokens: 0.0150
+    latency_multiplier: 1.00
+  Medium:
+    cost_per_1k_input_tokens: 0.0012
+    cost_per_1k_output_tokens: 0.0036
+    latency_multiplier: 0.58
+  Small:
+    cost_per_1k_input_tokens: 0.00025
+    cost_per_1k_output_tokens: 0.00075
+    latency_multiplier: 0.32
+
+# Empirical per-step quality pass rate by model tier (from offline eval benchmark)
+step_tier_quality_pass_rate:
+  IntentClassify:
+    Small: 0.992
+    Medium: 0.995
+    Large: 0.996
+  RetrievePolicy:
+    Small: 0.990
+    Medium: 0.994
+    Large: 0.995
+  RetrieveOrder:
+    Small: 0.994
+    Medium: 0.996
+    Large: 0.997
+  VerifyCompliance:
+    Medium: 0.988
+    Large: 0.993
+  DraftResponse:
+    Medium: 0.972
+    Large: 0.991
+  QualityReview:
+    Small: 0.991
+    Medium: 0.995
+    Large: 0.996
+
+# Optimization levers
+smart_retry:
+  # Exponential backoff + jitter + error-class filtering eliminates 65% of blind retry overhead
+  retry_waste_reduction_ratio: 0.65
+
+prompt_cache:
+  # Applies only to steps with cacheablePrompt=true in topology/abox.ttl
+  input_token_cost_discount: 0.50
+  prefill_latency_reduction: 0.15
+
+# Candidate optimization plans
+plans:
+  Baseline:
+    label: "Baseline (Sequential · All-Large · Blind Retry)"
+    parallel_dag: false
+    smart_retry: false
+    prompt_cache: false
+    tier_assignment:
+      IntentClassify: Large
+      RetrievePolicy: Large
+      RetrieveOrder: Large
+      VerifyCompliance: Large
+      DraftResponse: Large
+      QualityReview: Large
+  Plan_A_Parallel_SmartRetry:
+    label: "Plan A (Parallel DAG · All-Large · Smart Retry)"
+    parallel_dag: true
+    smart_retry: true
+    prompt_cache: false
+    tier_assignment:
+      IntentClassify: Large
+      RetrievePolicy: Large
+      RetrieveOrder: Large
+      VerifyCompliance: Large
+      DraftResponse: Large
+      QualityReview: Large
+  Plan_B_RightSized_Cached:
+    label: "Plan B (Parallel DAG · Tier Right-Sizing · Smart Retry · Prompt Cache)"
+    parallel_dag: true
+    smart_retry: true
+    prompt_cache: true
+    tier_assignment:
+      IntentClassify: Small
+      RetrievePolicy: Small
+      RetrieveOrder: Small
+      VerifyCompliance: Medium
+      DraftResponse: Large
+      QualityReview: Small

@@ -1,0 +1,84 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix tx:   <http://example.org/infra/tx#> .
+
+# =============================================================================
+# Misconfigured AI Agent Refund/Order-Cancellation Saga (Before Remediation)
+# Contains 3 structural consistency flaws:
+#   1. Step3_RefundPayment (ExternalPayment) lacks hasIdempotencyKey=true
+#   2. Step2_CancelOrder (Mutating) lacks compensatedBy CompensationStep
+#   3. Step5_SendNotification (publishesEvent=true) lacks usesTransactionalOutbox=true
+# =============================================================================
+
+tx:RefundCancellationSaga a tx:SagaWorkflow ;
+    rdfs:label "AI Agent Customer Refund & Order Cancellation Saga (Before)"@en ;
+    tx:hasStep tx:Step1_ValidatePolicy,
+               tx:Step2_CancelOrder,
+               tx:Step3_RefundPayment,
+               tx:Step4_RestoreInventory,
+               tx:Step5_SendNotification .
+
+# Compensation Steps (Note: Comp_RestoreOrderStatus is missing for Step2!)
+tx:Comp_VoidOrReverseRefund a tx:CompensationStep ;
+    tx:compensationKey "Comp_VoidOrReverseRefund" ;
+    rdfs:label "Void or reverse external payment refund"@en .
+
+tx:Comp_ReReserveInventory a tx:CompensationStep ;
+    tx:compensationKey "Comp_ReReserveInventory" ;
+    rdfs:label "Re-reserve restored inventory stock"@en .
+
+tx:Comp_LogNotificationAudit a tx:CompensationStep ;
+    tx:compensationKey "Comp_LogNotificationAudit" ;
+    rdfs:label "Record audit log for cancelled notification"@en .
+
+# Step 1: ReadOnly policy check
+tx:Step1_ValidatePolicy a tx:TransactionStep ;
+    tx:stepKey "Step1_ValidatePolicy" ;
+    tx:stepOrder 1 ;
+    tx:hasSideEffect tx:ReadOnly ;
+    tx:hasIdempotencyKey true ;
+    tx:publishesEvent false ;
+    tx:usesTransactionalOutbox false ;
+    tx:precedes tx:Step2_CancelOrder .
+
+# Step 2: Mutating — FLAW 2: Missing tx:compensatedBy!
+tx:Step2_CancelOrder a tx:TransactionStep ;
+    tx:stepKey "Step2_CancelOrder" ;
+    tx:stepOrder 2 ;
+    tx:hasSideEffect tx:Mutating ;
+    tx:hasIdempotencyKey true ;
+    tx:publishesEvent false ;
+    tx:usesTransactionalOutbox false ;
+    tx:precedes tx:Step3_RefundPayment .
+
+# Step 3: ExternalPayment — FLAW 1: hasIdempotencyKey is false!
+tx:Step3_RefundPayment a tx:TransactionStep ;
+    tx:stepKey "Step3_RefundPayment" ;
+    tx:stepOrder 3 ;
+    tx:hasSideEffect tx:ExternalPayment ;
+    tx:hasIdempotencyKey false ;
+    tx:publishesEvent false ;
+    tx:usesTransactionalOutbox false ;
+    tx:compensatedBy tx:Comp_VoidOrReverseRefund ;
+    tx:precedes tx:Step4_RestoreInventory .
+
+# Step 4: Mutating with compensation
+tx:Step4_RestoreInventory a tx:TransactionStep ;
+    tx:stepKey "Step4_RestoreInventory" ;
+    tx:stepOrder 4 ;
+    tx:hasSideEffect tx:Mutating ;
+    tx:hasIdempotencyKey true ;
+    tx:publishesEvent false ;
+    tx:usesTransactionalOutbox false ;
+    tx:compensatedBy tx:Comp_ReReserveInventory ;
+    tx:precedes tx:Step5_SendNotification .
+
+# Step 5: Event-publishing — FLAW 3: usesTransactionalOutbox is false!
+tx:Step5_SendNotification a tx:TransactionStep ;
+    tx:stepKey "Step5_SendNotification" ;
+    tx:stepOrder 5 ;
+    tx:hasSideEffect tx:Mutating ;
+    tx:hasIdempotencyKey true ;
+    tx:publishesEvent true ;
+    tx:usesTransactionalOutbox false ;
+    tx:compensatedBy tx:Comp_LogNotificationAudit .
