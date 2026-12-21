@@ -34,10 +34,11 @@ doc:ia-readme a dds:Document ;
 <https://example.org/data/component/ia-readme/code6> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """flowchart LR
-    A["네트워크 · 보안 · 아키텍처<br>온톨로지 (OWL/RDF)"] --> B["SHACL 검증<br>(정합성 · 정책 제약)"]
-    B --> C["SPARQL 추출<br>(경로 · 사용량 · 단가)"]
-    C --> D["Python · SciPy · Monte Carlo<br>(운영비용 · 용량 · 라우팅 · 위험)"]
-    D --> E["PM 의사결정<br>(비용 · SLA · 보안 비교)"]"""@ko ;
+    A["네트워크 · 보안 · 아키텍처<br>형상 온톨로지 (RDF/OWL)"] --> B["SHACL 구조 · 정책 검증"]
+    B --> C["SPARQL 관계 · 경로 추출<br>-> Graph / Matrix 변환"]
+    D["운영 트래픽 · 가격 데이터<br>(CSV / YAML)"] --> E["NumPy · SciPy · Monte Carlo<br>(운영비용 · 용량 · 라우팅 · 위험)"]
+    C --> E
+    E --> F["PM 의사결정<br>(비용 · SLA · 보안 비교)"]"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 
@@ -191,12 +192,12 @@ doc:ia-readme a dds:Document ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-readme/t10-r2-c2> a dds:Component ;
-    dds:hasContent "네트워크 구성별 월간 트래픽 운영 비용 비교"@ko ;
+    dds:hasContent "네트워크 형상(RDF) + 외부 CSV/행렬 연산($C = p^{\\top} H^{\\top} d + F$) 기반 트래픽 비용 비교"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-readme/t10-r2-c3> a dds:Component ;
-    dds:hasContent "NAT GW Baseline `$4,132/월` → Private Endpoint `$1,914/월` (**-53.7%**) → Self-hosted `$1,607/월` (**-61.1%**)"@ko ;
+    dds:hasContent "Baseline `$7,315/월` (NAT 2대+이중과금) → Private Endpoint `$529/월` (**-92.8%**) → Self-hosted `$214/월` (**-97.1%**)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

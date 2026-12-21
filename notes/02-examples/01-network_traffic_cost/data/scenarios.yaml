@@ -1,0 +1,10 @@
+scenarios:
+  - id: low_0.5x
+    label: "저수요 (0.5x · 5M req/mo)"
+    traffic_multiplier: 0.5
+  - id: base_1.0x
+    label: "기준 수요 (1.0x · 10M req/mo)"
+    traffic_multiplier: 1.0
+  - id: peak_2.0x
+    label: "고수요 (2.0x · 20M req/mo)"
+    traffic_multiplier: 2.0

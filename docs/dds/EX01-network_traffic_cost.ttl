@@ -6,91 +6,124 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 doc:ia-ex-01 a dds:Document ;
-    skos:prefLabel "Example 01: AI Agent 네트워크 아키텍처별 월간 트래픽 비용 비교"@ko ;
+    skos:prefLabel "01. Network Traffic Cost — 네트워크 형상 온톨로지와 행렬 기반 운영 비용 산출"@ko ;
     dds:hasComponent <https://example.org/data/component/ia-ex-01/p1>,
         <https://example.org/data/component/ia-ex-01/p2>,
-        <https://example.org/data/component/ia-ex-01/p3>,
-        <https://example.org/data/component/ia-ex-01/s12>,
         <https://example.org/data/component/ia-ex-01/s19>,
-        <https://example.org/data/component/ia-ex-01/s26>,
-        <https://example.org/data/component/ia-ex-01/s4>,
-        <https://example.org/data/component/ia-ex-01/s9> ;
+        <https://example.org/data/component/ia-ex-01/s27>,
+        <https://example.org/data/component/ia-ex-01/s3>,
+        <https://example.org/data/component/ia-ex-01/s8> ;
     dds:usesDesignSystem design:PlanningSystem .
 
 <https://example.org/data/component/ia-ex-01/code10> a dds:Component ;
     dds:codeLanguage "mermaid" ;
     dds:hasContent """flowchart LR
-    subgraph Baseline["Baseline: NAT Gateway + Cross-AZ ($4,132.40/mo)"]
-        B_APP["AI Agent App (AZ-a)"] -->|30,000 GB · $0.045/GB| B_NAT["NAT Gateway ($32.40/mo)"]
-        B_APP -->|20,000 GB · $0.045/GB| B_NAT
-        B_APP -->|50,000 GB · $0.01/GB| B_VDB["Vector DB (AZ-b)"]
-        B_GW["API Gateway"] -->|15,000 GB · $0.09/GB| B_USR["End-User Clients"]
+    subgraph Base["Baseline: Multi-AZ NAT GW (2대) + Cross-AZ"]
+        A1["AI Agent (AZ-A)"] --> N1["NAT GW (AZ-A/B)"] --> L1["External LLM"]
+        A1 -->|"Cross-AZ"| V1["Vector DB (AZ-B)"]
+        A1 --> N1 --> C1["External CRM"]
     end
-
-    subgraph OptionB["Option B: VPC Endpoint + Same-AZ ($1,914.40/mo)"]
-        P_APP["AI Agent App (AZ-a)"] -->|30,000 GB · $0.01/GB| P_VL["VPC Endpoint LLM ($7.20/mo)"]
-        P_APP -->|20,000 GB · $0.01/GB| P_VS["VPC Endpoint CRM ($7.20/mo)"]
-        P_APP -->|45,000 GB · $0.00/GB| P_VDBA["Vector DB (AZ-a)"]
-        P_APP -->|5,000 GB · $0.01/GB| P_VDBB["Vector DB Failover (AZ-b)"]
-        P_GW["API Gateway"] -->|15,000 GB · $0.09/GB| P_USR["End-User Clients"]
+    subgraph OptB["Option B: Private Endpoint (4 ENI) + Same-AZ"]
+        A2["AI Agent (AZ-A)"] --> E1["VPC Endpoint (LLM)"] --> L2["External LLM"]
+        A2 -->|"Same-AZ (무료)"| V2["Vector DB (AZ-A)"]
+        A2 --> E2["VPC Endpoint (CRM)"] --> C2["External CRM"]
     end"""@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:CodeBlock .
 
-<https://example.org/data/component/ia-ex-01/code20> a dds:Component ;
-    dds:codeLanguage "bash" ;
-    dds:hasContent """python3 scripts/analyze.py
-pytest -v"""@ko ;
-    dds:hasOrder 2 ;
+<https://example.org/data/component/ia-ex-01/code25> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """xychart-beta
+    title "기준 수요(1.0x) 아키텍처별 월간 네트워크 비용 (USD)"
+    x-axis ["Baseline (NAT+CrossAZ)", "Option B (VPCE+SameAZ)", "Option C (SelfHost+VPCE)"]
+    y-axis "월 비용 (USD)" 0 --> 8000
+    bar [7314.8, 528.8, 214.4]"""@ko ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 
-<https://example.org/data/component/ia-ex-01/l27> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/l27-i1>,
-        <https://example.org/data/component/ia-ex-01/l27-i2>,
-        <https://example.org/data/component/ia-ex-01/l27-i3> ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:List ;
-    dds:ordered true .
+<https://example.org/data/component/ia-ex-01/code6> a dds:Component ;
+    dds:codeLanguage "mermaid" ;
+    dds:hasContent """flowchart LR
+    A["네트워크 형상<br>topology/*.ttl (RDF/OWL)"] --> B["SHACL 구조 검증"]
+    B --> C["SPARQL 추출<br>(경로 · 과금 리소스)"]
+    C --> D["Path-Link Matrix H<br>& 리소스 목록"]
+    E["data/traffic.csv<br>data/pricing.csv<br>data/scenarios.yaml"] --> F["NumPy 수치 엔진<br>v = H^T d, C = p^T v + F"]
+    D --> F
+    F --> G["시나리오별 비용 비교<br>(outputs/report.json)"]"""@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:CodeBlock .
 
-<https://example.org/data/component/ia-ex-01/l27-i1> a dds:Component ;
-    dds:hasContent "**즉시 실행 과제(Quick Win)는 Option B**: 별도 GPU 클러스터 운영 부담 없이 VPC Private Endpoint 도입과 Vector DB Same-AZ Affinity 설정만으로 월 **\\$2,218.00(연간 \\$26,616.00, 53.67%)** 의 네트워크 비용을 즉시 절감할 수 있습니다."@ko ;
+<https://example.org/data/component/ia-ex-01/l16> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/l16-i1>,
+        <https://example.org/data/component/ia-ex-01/l16-i2>,
+        <https://example.org/data/component/ia-ex-01/l16-i3>,
+        <https://example.org/data/component/ia-ex-01/l16-i4>,
+        <https://example.org/data/component/ia-ex-01/l16-i5> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-ex-01/l16-i1> a dds:Component ;
+    dds:hasContent "$d$: 경로별 월간 전송량 벡터 (`data/traffic.csv`, `[30000, 50000, 20000]` GB)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-ex-01/l27-i2> a dds:Component ;
-    dds:hasContent "**Option C의 네트워크 절감(\\$307.20/월 추가 절감)만으로 자체 LLM을 정당화할 수 없음**: Option C는 Option B 대비 월 \\$307.20의 네트워크 비용만 추가 절감합니다. 따라서 자체 GPU 도입 여부는 네트워크 비용이 아니라 추론 토큰 단가와 GPU 고정비의 손익분기점([Example 03](../03-gpu_vs_external_api/README.md)) 및 데이터 주권(보안) 요구사항으로 판단해야 합니다."@ko ;
+<https://example.org/data/component/ia-ex-01/l16-i2> a dds:Component ;
+    dds:hasContent "$H$: SPARQL로 추출한 Path-Link Matrix (경로 × 과금 구간)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
-<https://example.org/data/component/ia-ex-01/l27-i3> a dds:Component ;
-    dds:hasContent "**최적화 후 남는 최대 비용은 Internet Egress(\\$1,350/월)**: Option B 적용 후에는 사용자 대상 응답 트래픽이 전체 네트워크 비용의 **70.5%** 를 차지합니다. 추가 절감이 필요하다면 응답 압축(gzip/brotli), CDN 캐싱, 불필요한 리치 페이로드 축소가 다음 우선순위입니다."@ko ;
+<https://example.org/data/component/ia-ex-01/l16-i3> a dds:Component ;
+    dds:hasContent "$v = H^{\\top} d$: 각 과금 구간별 총 처리량(GB) 벡터"@ko ;
     dds:hasOrder 3 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-01/l16-i4> a dds:Component ;
+    dds:hasContent "$p$: 과금 구간별 단가 벡터 (`data/pricing.csv`, `[0.045, 0.090, 0.010, 0.010]` USD/GB)"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-01/l16-i5> a dds:Component ;
+    dds:hasContent "$F$: 아키텍처에 배치된 모든 **`BillingResource` 인스턴스별** 월간 고정비 합계 (예: NAT Gateway 2대 = `2 × 720h × $0.045 = $64.80`)"@ko ;
+    dds:hasOrder 5 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-01/l29> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/l29-i1>,
+        <https://example.org/data/component/ia-ex-01/l29-i2> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:List ;
+    dds:ordered false .
+
+<https://example.org/data/component/ia-ex-01/l29-i1> a dds:Component ;
+    dds:hasContent "**가장 빠른 ROI는 Option B:** NAT Gateway와 Internet Egress 이중 과금(`$0.135/GB`)을 Private Endpoint(`$0.010/GB`)로 전환하고 Vector DB를 Same-AZ로 배치하는 것만으로 네트워크 비용의 **92.8%** (연 `$81,432`)를 절감한다."@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:ListItem .
+
+<https://example.org/data/component/ia-ex-01/l29-i2> a dds:Component ;
+    dds:hasContent "**Option C는 컴퓨트 비용과 합산 판단:** 네트워크 비용은 최저(`$214/월`)지만 자체 GPU 고정비가 추가되므로 [03-gpu_vs_external_api](../03-gpu_vs_external_api/README.md)의 손익분기점과 함께 판단해야 한다."@ko ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:ListItem .
 
 <https://example.org/data/component/ia-ex-01/p1> a dds:Component ;
-    dds:hasContent "> **상위 목차:** [실전 의사결정 예제](../README.md) · [학습 노트 목차](../../README.md)"@ko ;
+    dds:hasContent "> **상위 목차:** [실전 의사결정 예제](../README.md) · **관련 본문:** [Track 1-08 NAT](../../01-concepts/01-network_security/08-NAT.md) · [Track 1-09 VPC](../../01-concepts/01-network_security/09-VPC.md) · **온톨로지 활용 비중:** 중간 (형상 선언 + 행렬 변환)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/p11> a dds:Component ;
-    dds:hasContent "---"@ko ;
-    dds:hasOrder 3 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/ia-ex-01/p15> a dds:Component ;
-    dds:hasContent "각 아키텍처 대안 $a$ 의 월간 총 네트워크 비용 $C_a$ 는 흐름별 변동비 합과 대안 내 고유 과금 규칙(게이트웨이/엔드포인트) 고정비 합의 결합으로 계산됩니다."@ko ;
+<https://example.org/data/component/ia-ex-01/p12> a dds:Component ;
+    dds:hasContent "하나의 통신 경로가 **복수의 과금 구간**을 동시에 거칠 수 있다. 예를 들어 Baseline에서 `Agent → External LLM`은 **NAT 처리비**와 **인터넷 송신비(Internet Egress)** 를 모두 발생시킨다."@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/p16> a dds:Component ;
+<https://example.org/data/component/ia-ex-01/p15> a dds:Component ;
     dds:hasContent """$$
-C_a = \\sum_{f \\in F_a} V_f \\times p_{r(f)} + \\sum_{r \\in R_a} F_r
+v = H^{\\top} d, \\qquad C = p^{\\top} H^{\\top} d + F
 $$"""@ko ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-ex-01/p17> a dds:Component ;
-    dds:hasContent "여기서 $V_f$ 는 흐름 $f$ 의 월간 전송량(GB), $p_{r(f)}$ 는 적용 과금 규칙의 GB당 단가(\\$/GB), $F_r$ 은 대안 $a$ 에서 사용된 고유 과금 규칙 $r$ 의 월간 고정비(\\$/month)입니다."@ko ;
+    dds:hasContent "*(실제 클라우드 과금에서는 방향별 요금, 계단식 구간 단가, 무료 티어를 가격 테이블 로직에 추가 확장할 수 있다.)*"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Paragraph .
 
@@ -100,71 +133,74 @@ $$"""@ko ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-ex-01/p2> a dds:Component ;
-    dds:hasContent "월간 1,000만 요청(10M requests/month)을 처리하는 **AI Agent 서비스**에서 네트워크 구성(NAT Gateway · Cross-AZ · VPC Private Endpoint · 프라이빗 자체 LLM)을 온톨로지(OWL/RDF · SHACL · SPARQL)로 모델링하고, 아키텍처 대안별 월간 데이터 전송 비용과 절감 효과를 정량 비교합니다."@ko ;
+    dds:hasContent "---"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/p25> a dds:Component ;
-    dds:hasContent "---"@ko ;
-    dds:hasOrder 3 ;
+<https://example.org/data/component/ia-ex-01/p20> a dds:Component ;
+    dds:hasContent "> 실행 명령: `python3 scripts/analyze.py` · 회귀 테스트: `pytest --import-mode=importlib tests/test_example.py` (**4 passed**) · SHACL: **PASS**"@ko ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/p3> a dds:Component ;
+<https://example.org/data/component/ia-ex-01/p26> a dds:Component ;
     dds:hasContent "---"@ko ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:Paragraph .
+
+<https://example.org/data/component/ia-ex-01/p4> a dds:Component ;
+    dds:hasContent "AI Agent 서비스가 월 **1,000만 건**의 요청을 처리할 때, 네트워크 구성(NAT Gateway · Cross-AZ · VPC Private Endpoint · 자체 호스팅)에 따라 **월간 네트워크 트래픽 비용이 얼마나 달라지는가?**"@ko ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Paragraph .
 
 <https://example.org/data/component/ia-ex-01/p5> a dds:Component ;
-    dds:hasContent "AI Agent 서비스는 단순 텍스트 질의를 넘어 RAG 문서 청크 조회(Vector DB), 외부 LLM API 호출, 외부 CRM/ERP 도구 연동, 스트리밍 응답 전송 등 대용량 데이터 흐름을 수반합니다. 클라우드 환경에서 네트워크 경로를 무심코 기본값(NAT Gateway + Multi-AZ 분산)으로 두면 **숨겨진 데이터 전송비(Hidden Egress & NAT Tax)** 가 인프라 비용의 상당 부분을 잠식합니다."@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:Paragraph .
-
-<https://example.org/data/component/ia-ex-01/p6> a dds:Component ;
-    dds:hasContent "본 예제는 동일한 1,000만 월간 요청(총 115,000 GB/월 데이터 이동)을 처리하는 3가지 아키텍처를 비교합니다."@ko ;
+    dds:hasContent """이 예제는 **형상(Topology)과 운영 데이터(Data)를 엄격히 분리**한다.
+- **`topology/` (RDF/OWL + SHACL):** 순수 네트워크 형상(Node · Zone/AZ · Path · 통과 과금 구간 · `BillingResource` 인스턴스)만 선언한다. 전송량과 단가는 RDF에 넣지 않는다.
+- **`data/` (CSV · YAML):** 시간에 따라 변하는 월간 트래픽(`traffic.csv`), 버전·적용기간이 붙은 가격표(`pricing.csv`), 수요 배수 시나리오(`scenarios.yaml`)를 정형 데이터로 관리한다.
+- **`scripts/analyze.py` (SPARQL + NumPy):** 형상 그래프에서 추출한 경로-구간 관계를 **Path-Link Matrix $H$** 로 변환하고 벡터·행렬 연산으로 비용을 계산한다."""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/p8> a dds:Component ;
+<https://example.org/data/component/ia-ex-01/p7> a dds:Component ;
     dds:hasContent "---"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:Paragraph .
 
-<https://example.org/data/component/ia-ex-01/s12> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/s12-h>,
-        <https://example.org/data/component/ia-ex-01/s14>,
+<https://example.org/data/component/ia-ex-01/s11> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/p12>,
+        <https://example.org/data/component/ia-ex-01/s11-h>,
         <https://example.org/data/component/ia-ex-01/t13> ;
-    dds:hasOrder 6 ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-ex-01/s12-h> a dds:Component ;
-    dds:hasContent "3. 온톨로지 및 실행 파이프라인"@ko ;
+<https://example.org/data/component/ia-ex-01/s11-h> a dds:Component ;
+    dds:hasContent "② Baseline의 Path-Link Matrix $H$"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-01/s14> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/p15>,
-        <https://example.org/data/component/ia-ex-01/p16>,
+    dds:hasChild <https://example.org/data/component/ia-ex-01/l16>,
+        <https://example.org/data/component/ia-ex-01/p15>,
         <https://example.org/data/component/ia-ex-01/p17>,
         <https://example.org/data/component/ia-ex-01/p18>,
         <https://example.org/data/component/ia-ex-01/s14-h> ;
-    dds:hasOrder 3 ;
+    dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-01/s14-h> a dds:Component ;
-    dds:hasContent "비용 계산식"@ko ;
+    dds:hasContent "③ 벡터 · 행렬 비용 계산 공식"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-01/s19> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/code20>,
+    dds:hasChild <https://example.org/data/component/ia-ex-01/p20>,
         <https://example.org/data/component/ia-ex-01/s19-h>,
         <https://example.org/data/component/ia-ex-01/s21>,
         <https://example.org/data/component/ia-ex-01/s23> ;
-    dds:hasOrder 7 ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-01/s19-h> a dds:Component ;
-    dds:hasContent "4. 실행 결과 (`outputs/report.json` 기준)"@ko ;
+    dds:hasContent "3. 실행 결과 (`outputs/report.json`)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -175,56 +211,92 @@ $$"""@ko ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-01/s21-h> a dds:Component ;
-    dds:hasContent "대안별 월간·연간 비용 요약"@ko ;
+    dds:hasContent "① 기준 수요 (1.0x · 10M req/mo) 비용 비교"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-01/s23> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/p25>,
+    dds:hasChild <https://example.org/data/component/ia-ex-01/code25>,
+        <https://example.org/data/component/ia-ex-01/p26>,
         <https://example.org/data/component/ia-ex-01/s23-h>,
         <https://example.org/data/component/ia-ex-01/t24> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-01/s23-h> a dds:Component ;
-    dds:hasContent "트래픽 카테고리별 비용 분해 ($/month)"@ko ;
+    dds:hasContent "② 수요 변동 시나리오 비교 (`data/scenarios.yaml` — 온톨로지 수정 없이 재계산)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-ex-01/s26> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/l27>,
-        <https://example.org/data/component/ia-ex-01/s26-h> ;
-    dds:hasOrder 8 ;
+<https://example.org/data/component/ia-ex-01/s27> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/s27-h>,
+        <https://example.org/data/component/ia-ex-01/s28>,
+        <https://example.org/data/component/ia-ex-01/s30> ;
+    dds:hasOrder 6 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-ex-01/s26-h> a dds:Component ;
-    dds:hasContent "5. PM 의사결정 시사점"@ko ;
+<https://example.org/data/component/ia-ex-01/s27-h> a dds:Component ;
+    dds:hasContent "4. PM 의사결정 요약과 온톨로지 적용 트레이드오프"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
-<https://example.org/data/component/ia-ex-01/s4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/p5>,
-        <https://example.org/data/component/ia-ex-01/p6>,
-        <https://example.org/data/component/ia-ex-01/p8>,
-        <https://example.org/data/component/ia-ex-01/s4-h>,
-        <https://example.org/data/component/ia-ex-01/t7> ;
+<https://example.org/data/component/ia-ex-01/s28> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/l29>,
+        <https://example.org/data/component/ia-ex-01/s28-h> ;
+    dds:hasOrder 2 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-01/s28-h> a dds:Component ;
+    dds:hasContent "① PM 의사결정 포인트"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-01/s3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/code6>,
+        <https://example.org/data/component/ia-ex-01/p4>,
+        <https://example.org/data/component/ia-ex-01/p5>,
+        <https://example.org/data/component/ia-ex-01/p7>,
+        <https://example.org/data/component/ia-ex-01/s3-h> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-01/s3-h> a dds:Component ;
+    dds:hasContent "1. 비즈니스 질문과 관심사 분리"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-01/s30> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/s30-h>,
+        <https://example.org/data/component/ia-ex-01/t31> ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:Section .
+
+<https://example.org/data/component/ia-ex-01/s30-h> a dds:Component ;
+    dds:hasContent "② 온톨로지를 적용했을 때 vs 단순 CSV/Python만 썼을 때"@ko ;
+    dds:hasOrder 1 ;
+    dds:hasStructure structure:Heading .
+
+<https://example.org/data/component/ia-ex-01/s8> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/s11>,
+        <https://example.org/data/component/ia-ex-01/s14>,
+        <https://example.org/data/component/ia-ex-01/s8-h>,
+        <https://example.org/data/component/ia-ex-01/s9> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:Section .
 
-<https://example.org/data/component/ia-ex-01/s4-h> a dds:Component ;
-    dds:hasContent "1. 비즈니스 의사결정 문제"@ko ;
+<https://example.org/data/component/ia-ex-01/s8-h> a dds:Component ;
+    dds:hasContent "2. 네트워크 형상과 Path-Link Matrix $H$"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
 <https://example.org/data/component/ia-ex-01/s9> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/code10>,
-        <https://example.org/data/component/ia-ex-01/p11>,
         <https://example.org/data/component/ia-ex-01/s9-h> ;
-    dds:hasOrder 5 ;
+    dds:hasOrder 2 ;
     dds:hasStructure structure:Section .
 
 <https://example.org/data/component/ia-ex-01/s9-h> a dds:Component ;
-    dds:hasContent "2. 아키텍처 트래픽 경로 비교"@ko ;
+    dds:hasContent "① Baseline vs 개선 형상 구조"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:Heading .
 
@@ -232,123 +304,144 @@ $$"""@ko ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r1>,
         <https://example.org/data/component/ia-ex-01/t13-r2>,
         <https://example.org/data/component/ia-ex-01/t13-r3>,
-        <https://example.org/data/component/ia-ex-01/t13-r4>,
-        <https://example.org/data/component/ia-ex-01/t13-r5>,
-        <https://example.org/data/component/ia-ex-01/t13-r6>,
-        <https://example.org/data/component/ia-ex-01/t13-r7> ;
-    dds:hasOrder 2 ;
+        <https://example.org/data/component/ia-ex-01/t13-r4> ;
+    dds:hasOrder 3 ;
     dds:hasStructure structure:Table .
 
 <https://example.org/data/component/ia-ex-01/t13-r1> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r1-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r1-c2> ;
+        <https://example.org/data/component/ia-ex-01/t13-r1-c2>,
+        <https://example.org/data/component/ia-ex-01/t13-r1-c3>,
+        <https://example.org/data/component/ia-ex-01/t13-r1-c4>,
+        <https://example.org/data/component/ia-ex-01/t13-r1-c5> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t13-r1-c1> a dds:Component ;
-    dds:hasContent "파일"@ko ;
+    dds:hasContent "통신 경로 ($d$, 기준 1.0x)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r1-c2> a dds:Component ;
-    dds:hasContent "역할"@ko ;
+    dds:hasContent "`NAT_DATA`"@ko ;
     dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r1-c3> a dds:Component ;
+    dds:hasContent "`INTERNET_EGRESS`"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r1-c4> a dds:Component ;
+    dds:hasContent "`CROSS_AZ`"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r1-c5> a dds:Component ;
+    dds:hasContent "`VPC_ENDPOINT`"@ko ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r2> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r2-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r2-c2> ;
+        <https://example.org/data/component/ia-ex-01/t13-r2-c2>,
+        <https://example.org/data/component/ia-ex-01/t13-r2-c3>,
+        <https://example.org/data/component/ia-ex-01/t13-r2-c4>,
+        <https://example.org/data/component/ia-ex-01/t13-r2-c5> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t13-r2-c1> a dds:Component ;
-    dds:hasContent "[`ontology/tbox.ttl`](ontology/tbox.ttl)"@ko ;
+    dds:hasContent "`path_llm` (`30,000 GB`)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r2-c2> a dds:Component ;
-    dds:hasContent "`Region`, `NetworkNode`, `PricingRule`, `ArchitectureOption`, `DataFlow` 클래스 및 단가·전송량 속성 정의"@ko ;
+    dds:hasContent "1"@ko ;
     dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r2-c3> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r2-c4> a dds:Component ;
+    dds:hasContent "0"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r2-c5> a dds:Component ;
+    dds:hasContent "0"@ko ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r3-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r3-c2> ;
+        <https://example.org/data/component/ia-ex-01/t13-r3-c2>,
+        <https://example.org/data/component/ia-ex-01/t13-r3-c3>,
+        <https://example.org/data/component/ia-ex-01/t13-r3-c4>,
+        <https://example.org/data/component/ia-ex-01/t13-r3-c5> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t13-r3-c1> a dds:Component ;
-    dds:hasContent "[`ontology/abox.ttl`](ontology/abox.ttl)"@ko ;
+    dds:hasContent "`path_vectordb` (`50,000 GB`)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r3-c2> a dds:Component ;
-    dds:hasContent "AWS `us-east-1` 현실 단가(NAT GW \\$0.045/GB + \\$32.4/월, Internet Egress \\$0.09/GB, Cross-AZ \\$0.01/GB, VPC Endpoint \\$0.01/GB + \\$7.2/월)와 14개 데이터 흐름 선언"@ko ;
+    dds:hasContent "0"@ko ;
     dds:hasOrder 2 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r3-c3> a dds:Component ;
+    dds:hasContent "0"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r3-c4> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r3-c5> a dds:Component ;
+    dds:hasContent "0"@ko ;
+    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r4> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r4-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r4-c2> ;
+        <https://example.org/data/component/ia-ex-01/t13-r4-c2>,
+        <https://example.org/data/component/ia-ex-01/t13-r4-c3>,
+        <https://example.org/data/component/ia-ex-01/t13-r4-c4>,
+        <https://example.org/data/component/ia-ex-01/t13-r4-c5> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t13-r4-c1> a dds:Component ;
-    dds:hasContent "[`ontology/shapes.ttl`](ontology/shapes.ttl)"@ko ;
+    dds:hasContent "`path_crm` (`20,000 GB`)"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t13-r4-c2> a dds:Component ;
-    dds:hasContent "전송량 > 0, 단가/고정비 >= 0, 유효한 출발·도착 노드 및 리전 참조 여부를 검증하는 SHACL 제약"@ko ;
+    dds:hasContent "1"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t13-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r5-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r5-c2> ;
+<https://example.org/data/component/ia-ex-01/t13-r4-c3> a dds:Component ;
+    dds:hasContent "1"@ko ;
+    dds:hasOrder 3 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r4-c4> a dds:Component ;
+    dds:hasContent "0"@ko ;
+    dds:hasOrder 4 ;
+    dds:hasStructure structure:TableCell .
+
+<https://example.org/data/component/ia-ex-01/t13-r4-c5> a dds:Component ;
+    dds:hasContent "0"@ko ;
     dds:hasOrder 5 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t13-r5-c1> a dds:Component ;
-    dds:hasContent "[`queries/01-extract_flows.rq`](queries/01-extract_flows.rq)"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t13-r5-c2> a dds:Component ;
-    dds:hasContent "대안별 `DataFlow`, 전송량, 적용 `PricingRule`을 추출하는 SPARQL 질의"@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t13-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r6-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r6-c2> ;
-    dds:hasOrder 6 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t13-r6-c1> a dds:Component ;
-    dds:hasContent "[`scripts/analyze.py`](scripts/analyze.py)"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t13-r6-c2> a dds:Component ;
-    dds:hasContent "`rdflib` 로드 -> `pyshacl` 검증 -> SPARQL 추출 -> 월간/연간 비용 및 절감률 계산 -> `outputs/report.json` 생성"@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t13-r7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t13-r7-c1>,
-        <https://example.org/data/component/ia-ex-01/t13-r7-c2> ;
-    dds:hasOrder 7 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t13-r7-c1> a dds:Component ;
-    dds:hasContent "[`tests/test_example.py`](tests/test_example.py)"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t13-r7-c2> a dds:Component ;
-    dds:hasContent "SHACL 통과, 추출 건수(14건), 대안별 정확 수식 및 비용 순서(`Option C < Option B < Baseline`) 회귀 검증"@ko ;
-    dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22> a dds:Component ;
@@ -366,49 +459,43 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-01/t22-r1-c4>,
         <https://example.org/data/component/ia-ex-01/t22-r1-c5>,
         <https://example.org/data/component/ia-ex-01/t22-r1-c6>,
-        <https://example.org/data/component/ia-ex-01/t22-r1-c7>,
-        <https://example.org/data/component/ia-ex-01/t22-r1-c8> ;
+        <https://example.org/data/component/ia-ex-01/t22-r1-c7> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c1> a dds:Component ;
-    dds:hasContent "아키텍처 대안"@ko ;
+    dds:hasContent "아키텍처 형상"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c2> a dds:Component ;
-    dds:hasContent "월간 변동비 ($)"@ko ;
+    dds:hasContent "고정비 리소스 인스턴스"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c3> a dds:Component ;
-    dds:hasContent "월간 고정비 ($)"@ko ;
+    dds:hasContent "월 변동비"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c4> a dds:Component ;
-    dds:hasContent "월간 총비용 ($)"@ko ;
+    dds:hasContent "월 고정비 ($F$)"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c5> a dds:Component ;
-    dds:hasContent "연간 총비용 ($)"@ko ;
+    dds:hasContent "월 총비용 ($C$)"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c6> a dds:Component ;
-    dds:hasContent "Baseline 대비 월 절감액 ($)"@ko ;
+    dds:hasContent "연 총비용"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r1-c7> a dds:Component ;
-    dds:hasContent "절감률 (%)"@ko ;
+    dds:hasContent "Baseline 대비 절감"@ko ;
     dds:hasOrder 7 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t22-r1-c8> a dds:Component ;
-    dds:hasContent "1,000요청당 네트워크비 ($)"@ko ;
-    dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2> a dds:Component ;
@@ -418,49 +505,43 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-01/t22-r2-c4>,
         <https://example.org/data/component/ia-ex-01/t22-r2-c5>,
         <https://example.org/data/component/ia-ex-01/t22-r2-c6>,
-        <https://example.org/data/component/ia-ex-01/t22-r2-c7>,
-        <https://example.org/data/component/ia-ex-01/t22-r2-c8> ;
+        <https://example.org/data/component/ia-ex-01/t22-r2-c7> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c1> a dds:Component ;
-    dds:hasContent "**Baseline: NAT Gateway + Cross-AZ**"@ko ;
+    dds:hasContent "**Baseline: NAT GW (2 AZ) + Cross-AZ**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c2> a dds:Component ;
-    dds:hasContent "4,100.00"@ko ;
+    dds:hasContent "NAT GW 2대 (`AZ-A/B`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c3> a dds:Component ;
-    dds:hasContent "32.40"@ko ;
+    dds:hasContent "`$7,250.00`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c4> a dds:Component ;
-    dds:hasContent "**4,132.40**"@ko ;
+    dds:hasContent "`$64.80`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c5> a dds:Component ;
-    dds:hasContent "49,588.80"@ko ;
+    dds:hasContent "**`$7,314.80`**"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c6> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
+    dds:hasContent "`$87,777.60`"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r2-c7> a dds:Component ;
-    dds:hasContent "0.00%"@ko ;
+    dds:hasContent "기준"@ko ;
     dds:hasOrder 7 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t22-r2-c8> a dds:Component ;
-    dds:hasContent "0.413240"@ko ;
-    dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3> a dds:Component ;
@@ -470,49 +551,43 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-01/t22-r3-c4>,
         <https://example.org/data/component/ia-ex-01/t22-r3-c5>,
         <https://example.org/data/component/ia-ex-01/t22-r3-c6>,
-        <https://example.org/data/component/ia-ex-01/t22-r3-c7>,
-        <https://example.org/data/component/ia-ex-01/t22-r3-c8> ;
+        <https://example.org/data/component/ia-ex-01/t22-r3-c7> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c1> a dds:Component ;
-    dds:hasContent "**Option B: VPC Private Endpoint + Same-AZ Affinity**"@ko ;
+    dds:hasContent "**Option B: Private Endpoint + Same-AZ**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c2> a dds:Component ;
-    dds:hasContent "1,900.00"@ko ;
+    dds:hasContent "VPCE ENI 4개 (`LLM·CRM × 2 AZ`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c3> a dds:Component ;
-    dds:hasContent "14.40"@ko ;
+    dds:hasContent "`$500.00`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c4> a dds:Component ;
-    dds:hasContent "**1,914.40**"@ko ;
+    dds:hasContent "`$28.80`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c5> a dds:Component ;
-    dds:hasContent "22,972.80"@ko ;
+    dds:hasContent "**`$528.80`**"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c6> a dds:Component ;
-    dds:hasContent "**2,218.00**"@ko ;
+    dds:hasContent "`$6,345.60`"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r3-c7> a dds:Component ;
-    dds:hasContent "**53.67%**"@ko ;
+    dds:hasContent "**`-92.77%` (`-$6,786/월`)**"@ko ;
     dds:hasOrder 7 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t22-r3-c8> a dds:Component ;
-    dds:hasContent "0.191440"@ko ;
-    dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4> a dds:Component ;
@@ -522,59 +597,50 @@ $$"""@ko ;
         <https://example.org/data/component/ia-ex-01/t22-r4-c4>,
         <https://example.org/data/component/ia-ex-01/t22-r4-c5>,
         <https://example.org/data/component/ia-ex-01/t22-r4-c6>,
-        <https://example.org/data/component/ia-ex-01/t22-r4-c7>,
-        <https://example.org/data/component/ia-ex-01/t22-r4-c8> ;
+        <https://example.org/data/component/ia-ex-01/t22-r4-c7> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c1> a dds:Component ;
-    dds:hasContent "**Option C: Self-Hosted LLM (Private) + VPC Endpoint**"@ko ;
+    dds:hasContent "**Option C: Self-Hosted LLM + CRM VPCE**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c2> a dds:Component ;
-    dds:hasContent "1,600.00"@ko ;
+    dds:hasContent "VPCE ENI 2개 (`CRM × 2 AZ`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c3> a dds:Component ;
-    dds:hasContent "7.20"@ko ;
+    dds:hasContent "`$200.00`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c4> a dds:Component ;
-    dds:hasContent "**1,607.20**"@ko ;
+    dds:hasContent "`$14.40`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c5> a dds:Component ;
-    dds:hasContent "19,286.40"@ko ;
+    dds:hasContent "**`$214.40`**"@ko ;
     dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c6> a dds:Component ;
-    dds:hasContent "**2,525.20**"@ko ;
+    dds:hasContent "`$2,572.80`"@ko ;
     dds:hasOrder 6 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t22-r4-c7> a dds:Component ;
-    dds:hasContent "**61.11%**"@ko ;
+    dds:hasContent "**`-97.07%` (`-$7,100/월`)**"@ko ;
     dds:hasOrder 7 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t22-r4-c8> a dds:Component ;
-    dds:hasContent "0.160720"@ko ;
-    dds:hasOrder 8 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r1>,
         <https://example.org/data/component/ia-ex-01/t24-r2>,
         <https://example.org/data/component/ia-ex-01/t24-r3>,
-        <https://example.org/data/component/ia-ex-01/t24-r4>,
-        <https://example.org/data/component/ia-ex-01/t24-r5>,
-        <https://example.org/data/component/ia-ex-01/t24-r6>,
-        <https://example.org/data/component/ia-ex-01/t24-r7> ;
+        <https://example.org/data/component/ia-ex-01/t24-r4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:Table .
 
@@ -582,333 +648,207 @@ $$"""@ko ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r1-c1>,
         <https://example.org/data/component/ia-ex-01/t24-r1-c2>,
         <https://example.org/data/component/ia-ex-01/t24-r1-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r1-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r1-c5> ;
+        <https://example.org/data/component/ia-ex-01/t24-r1-c4> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t24-r1-c1> a dds:Component ;
-    dds:hasContent "트래픽 카테고리"@ko ;
+    dds:hasContent "아키텍처 형상"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r1-c2> a dds:Component ;
-    dds:hasContent "Baseline ($)"@ko ;
+    dds:hasContent "저수요 (`0.5x`)"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r1-c3> a dds:Component ;
-    dds:hasContent "Option B ($)"@ko ;
+    dds:hasContent "기준 수요 (`1.0x`)"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r1-c4> a dds:Component ;
-    dds:hasContent "Option C ($)"@ko ;
+    dds:hasContent "고수요 (`2.0x`)"@ko ;
     dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r1-c5> a dds:Component ;
-    dds:hasContent "핵심 변화"@ko ;
-    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r2> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r2-c1>,
         <https://example.org/data/component/ia-ex-01/t24-r2-c2>,
         <https://example.org/data/component/ia-ex-01/t24-r2-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r2-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r2-c5> ;
+        <https://example.org/data/component/ia-ex-01/t24-r2-c4> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t24-r2-c1> a dds:Component ;
-    dds:hasContent "NAT Gateway (`$0.045/GB + $32.40`)"@ko ;
+    dds:hasContent "**Baseline (NAT + Cross-AZ)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r2-c2> a dds:Component ;
-    dds:hasContent "2,282.40"@ko ;
+    dds:hasContent "`$3,689.80/월`"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r2-c3> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
+    dds:hasContent "`$7,314.80/월`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r2-c4> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
+    dds:hasContent "`$14,564.80/월`"@ko ;
     dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r2-c5> a dds:Component ;
-    dds:hasContent "NAT GW 완전 제거로 **월 \\$2,282.40 절감**"@ko ;
-    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r3> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r3-c1>,
         <https://example.org/data/component/ia-ex-01/t24-r3-c2>,
         <https://example.org/data/component/ia-ex-01/t24-r3-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r3-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r3-c5> ;
+        <https://example.org/data/component/ia-ex-01/t24-r3-c4> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t24-r3-c1> a dds:Component ;
-    dds:hasContent "VPC Private Endpoint (`$0.01/GB + $7.20`)"@ko ;
+    dds:hasContent "**Option B (Private Endpoint + Same-AZ)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r3-c2> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
+    dds:hasContent "`$278.80/월`"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r3-c3> a dds:Component ;
-    dds:hasContent "514.40"@ko ;
+    dds:hasContent "`$528.80/월`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r3-c4> a dds:Component ;
-    dds:hasContent "207.20"@ko ;
+    dds:hasContent "`$1,028.80/월`"@ko ;
     dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r3-c5> a dds:Component ;
-    dds:hasContent "PrivateLink 전환으로 외부 API 단가 78% 인하"@ko ;
-    dds:hasOrder 5 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r4> a dds:Component ;
     dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r4-c1>,
         <https://example.org/data/component/ia-ex-01/t24-r4-c2>,
         <https://example.org/data/component/ia-ex-01/t24-r4-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r4-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r4-c5> ;
+        <https://example.org/data/component/ia-ex-01/t24-r4-c4> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
 <https://example.org/data/component/ia-ex-01/t24-r4-c1> a dds:Component ;
-    dds:hasContent "Cross-AZ Transfer (`$0.01/GB`)"@ko ;
+    dds:hasContent "**Option C (Self-Hosted LLM + CRM VPCE)**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r4-c2> a dds:Component ;
-    dds:hasContent "500.00"@ko ;
+    dds:hasContent "`$114.40/월`"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r4-c3> a dds:Component ;
-    dds:hasContent "50.00"@ko ;
+    dds:hasContent "`$214.40/월`"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
 <https://example.org/data/component/ia-ex-01/t24-r4-c4> a dds:Component ;
-    dds:hasContent "50.00"@ko ;
+    dds:hasContent "`$414.40/월`"@ko ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t24-r4-c5> a dds:Component ;
-    dds:hasContent "Same-AZ Affinity(90%)로 **월 \\$450.00 절감**"@ko ;
-    dds:hasOrder 5 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r5> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r5-c1>,
-        <https://example.org/data/component/ia-ex-01/t24-r5-c2>,
-        <https://example.org/data/component/ia-ex-01/t24-r5-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r5-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r5-c5> ;
-    dds:hasOrder 5 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t24-r5-c1> a dds:Component ;
-    dds:hasContent "Same-AZ Internal (`$0.00/GB`)"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r5-c2> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
+<https://example.org/data/component/ia-ex-01/t31> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/t31-r1>,
+        <https://example.org/data/component/ia-ex-01/t31-r2>,
+        <https://example.org/data/component/ia-ex-01/t31-r3>,
+        <https://example.org/data/component/ia-ex-01/t31-r4> ;
     dds:hasOrder 2 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r5-c3> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
-    dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r5-c4> a dds:Component ;
-    dds:hasContent "0.00"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r5-c5> a dds:Component ;
-    dds:hasContent "내부 RAG·자체 LLM 트래픽 무료 처리"@ko ;
-    dds:hasOrder 5 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r6> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r6-c1>,
-        <https://example.org/data/component/ia-ex-01/t24-r6-c2>,
-        <https://example.org/data/component/ia-ex-01/t24-r6-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r6-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r6-c5> ;
-    dds:hasOrder 6 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t24-r6-c1> a dds:Component ;
-    dds:hasContent "Internet Egress (`$0.09/GB`)"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r6-c2> a dds:Component ;
-    dds:hasContent "1,350.00"@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r6-c3> a dds:Component ;
-    dds:hasContent "1,350.00"@ko ;
-    dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r6-c4> a dds:Component ;
-    dds:hasContent "1,350.00"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r6-c5> a dds:Component ;
-    dds:hasContent "최종 사용자 응답 구간(불가피 비용, 전체의 70~84%)"@ko ;
-    dds:hasOrder 5 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t24-r7-c1>,
-        <https://example.org/data/component/ia-ex-01/t24-r7-c2>,
-        <https://example.org/data/component/ia-ex-01/t24-r7-c3>,
-        <https://example.org/data/component/ia-ex-01/t24-r7-c4>,
-        <https://example.org/data/component/ia-ex-01/t24-r7-c5> ;
-    dds:hasOrder 7 ;
-    dds:hasStructure structure:TableRow .
-
-<https://example.org/data/component/ia-ex-01/t24-r7-c1> a dds:Component ;
-    dds:hasContent "**합계**"@ko ;
-    dds:hasOrder 1 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r7-c2> a dds:Component ;
-    dds:hasContent "**4,132.40**"@ko ;
-    dds:hasOrder 2 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r7-c3> a dds:Component ;
-    dds:hasContent "**1,914.40**"@ko ;
-    dds:hasOrder 3 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r7-c4> a dds:Component ;
-    dds:hasContent "**1,607.20**"@ko ;
-    dds:hasOrder 4 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t24-r7-c5> a dds:Component ;
-    dds:hasContent "**Option B 단독으로도 연간 \\$26,616 절감**"@ko ;
-    dds:hasOrder 5 ;
-    dds:hasStructure structure:TableCell .
-
-<https://example.org/data/component/ia-ex-01/t7> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t7-r1>,
-        <https://example.org/data/component/ia-ex-01/t7-r2>,
-        <https://example.org/data/component/ia-ex-01/t7-r3>,
-        <https://example.org/data/component/ia-ex-01/t7-r4> ;
-    dds:hasOrder 4 ;
     dds:hasStructure structure:Table .
 
-<https://example.org/data/component/ia-ex-01/t7-r1> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t7-r1-c1>,
-        <https://example.org/data/component/ia-ex-01/t7-r1-c2>,
-        <https://example.org/data/component/ia-ex-01/t7-r1-c3> ;
+<https://example.org/data/component/ia-ex-01/t31-r1> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/t31-r1-c1>,
+        <https://example.org/data/component/ia-ex-01/t31-r1-c2>,
+        <https://example.org/data/component/ia-ex-01/t31-r1-c3> ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-ex-01/t7-r1-c1> a dds:Component ;
-    dds:hasContent "대안"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r1-c1> a dds:Component ;
+    dds:hasContent "관점"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r1-c2> a dds:Component ;
-    dds:hasContent "구성 요약"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r1-c2> a dds:Component ;
+    dds:hasContent "온톨로지 형상 + 행렬 연산"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r1-c3> a dds:Component ;
-    dds:hasContent "핵심 변경점"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r1-c3> a dds:Component ;
+    dds:hasContent "단순 CSV + Python 스크립트"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r2> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t7-r2-c1>,
-        <https://example.org/data/component/ia-ex-01/t7-r2-c2>,
-        <https://example.org/data/component/ia-ex-01/t7-r2-c3> ;
+<https://example.org/data/component/ia-ex-01/t31-r2> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/t31-r2-c1>,
+        <https://example.org/data/component/ia-ex-01/t31-r2-c2>,
+        <https://example.org/data/component/ia-ex-01/t31-r2-c3> ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-ex-01/t7-r2-c1> a dds:Component ;
-    dds:hasContent "**Baseline**"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r2-c1> a dds:Component ;
+    dds:hasContent "**유리한 상황**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r2-c2> a dds:Component ;
-    dds:hasContent "NAT Gateway + Cross-AZ"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r2-c2> a dds:Component ;
+    dds:hasContent "아키텍처 버전·노드·AZ·과금 리소스가 수십 개 이상이고, **보안 도달성(09편)·장애 영향(13편)과 같은 형상 그래프를 재사용**할 때"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r2-c3> a dds:Component ;
-    dds:hasContent "외부 LLM/CRM 트래픽이 NAT GW(\\$0.045/GB)를 통과하고, Vector DB RAG 조회가 Cross-AZ(\\$0.01/GB)로 발생"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r2-c3> a dds:Component ;
+    dds:hasContent "경로가 3~5개뿐인 1회성 비용 추정 스프레드시트"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r3> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t7-r3-c1>,
-        <https://example.org/data/component/ia-ex-01/t7-r3-c2>,
-        <https://example.org/data/component/ia-ex-01/t7-r3-c3> ;
+<https://example.org/data/component/ia-ex-01/t31-r3> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/t31-r3-c1>,
+        <https://example.org/data/component/ia-ex-01/t31-r3-c2>,
+        <https://example.org/data/component/ia-ex-01/t31-r3-c3> ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-ex-01/t7-r3-c1> a dds:Component ;
-    dds:hasContent "**Option B**"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r3-c1> a dds:Component ;
+    dds:hasContent "**장점**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r3-c2> a dds:Component ;
-    dds:hasContent "VPC Private Endpoint + Same-AZ Affinity"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r3-c2> a dds:Component ;
+    dds:hasContent "SHACL로 누락된 AZ·잘못된 리소스 참조를 계산 전에 차단, 수요 변화 시 형상 TTL 재작성 불필요"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r3-c3> a dds:Component ;
-    dds:hasContent "외부 LLM/CRM 트래픽을 VPC PrivateLink(\\$0.01/GB)로 전환하고, Vector DB 조회의 90%를 Same-AZ(\\$0/GB)로 국소화"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r3-c3> a dds:Component ;
+    dds:hasContent "초기 구축 속도가 가장 빠르고 학습 곡선이 낮음"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r4> a dds:Component ;
-    dds:hasChild <https://example.org/data/component/ia-ex-01/t7-r4-c1>,
-        <https://example.org/data/component/ia-ex-01/t7-r4-c2>,
-        <https://example.org/data/component/ia-ex-01/t7-r4-c3> ;
+<https://example.org/data/component/ia-ex-01/t31-r4> a dds:Component ;
+    dds:hasChild <https://example.org/data/component/ia-ex-01/t31-r4-c1>,
+        <https://example.org/data/component/ia-ex-01/t31-r4-c2>,
+        <https://example.org/data/component/ia-ex-01/t31-r4-c3> ;
     dds:hasOrder 4 ;
     dds:hasStructure structure:TableRow .
 
-<https://example.org/data/component/ia-ex-01/t7-r4-c1> a dds:Component ;
-    dds:hasContent "**Option C**"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r4-c1> a dds:Component ;
+    dds:hasContent "**주의점**"@ko ;
     dds:hasOrder 1 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r4-c2> a dds:Component ;
-    dds:hasContent "프라이빗 자체 LLM + VPC Private Endpoint"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r4-c2> a dds:Component ;
+    dds:hasContent "소규모 일회성 계산에 과도한 TBox 설계를 넣으면 유지비만 늘어남"@ko ;
     dds:hasOrder 2 ;
     dds:hasStructure structure:TableCell .
 
-<https://example.org/data/component/ia-ex-01/t7-r4-c3> a dds:Component ;
-    dds:hasContent "LLM 트래픽을 프라이빗 서브넷 내부(\\$0/GB)로 흡수하고, 외부 CRM만 Private Endpoint로 유지"@ko ;
+<https://example.org/data/component/ia-ex-01/t31-r4-c3> a dds:Component ;
+    dds:hasContent "구조 변경 시 코드·표 간 불일치(누락된 NAT 인스턴스 등)가 조용히 발생하기 쉬움"@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:TableCell .
 

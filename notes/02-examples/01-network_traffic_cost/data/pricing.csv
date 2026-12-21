@@ -1,0 +1,7 @@
+pricing_version,effective_from,item_type,item_key,unit,unit_price_usd
+v2026-Q4,2026-10-01,segment,NAT_DATA,USD/GB,0.045
+v2026-Q4,2026-10-01,segment,INTERNET_EGRESS,USD/GB,0.090
+v2026-Q4,2026-10-01,segment,CROSS_AZ,USD/GB,0.010
+v2026-Q4,2026-10-01,segment,VPC_ENDPOINT,USD/GB,0.010
+v2026-Q4,2026-10-01,resource,NAT_GW_INSTANCE,USD/hour,0.045
+v2026-Q4,2026-10-01,resource,VPCE_ENI,USD/hour,0.010

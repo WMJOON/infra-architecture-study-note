@@ -1,0 +1,141 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <https://example.org/infra/network-topology#> .
+@prefix ex:   <https://example.org/infra/ex01/> .
+
+# ==============================================================================
+# ABox: 3 Network Architecture Topologies (No volumes, no prices in RDF)
+# ==============================================================================
+
+# --- Zones ---
+ex:az_a a net:NetworkZone ; rdfs:label "ap-northeast-2a"@ko .
+ex:az_b a net:NetworkZone ; rdfs:label "ap-northeast-2b"@ko .
+ex:external_net a net:NetworkZone ; rdfs:label "External Internet / SaaS"@ko .
+
+# --- Nodes ---
+ex:agent_server a net:NetworkNode ; rdfs:label "AI Agent Server"@ko ; net:inZone ex:az_a .
+ex:external_llm a net:NetworkNode ; rdfs:label "External LLM API"@ko ; net:inZone ex:external_net .
+ex:self_hosted_llm a net:NetworkNode ; rdfs:label "Self-Hosted LLM (Same-AZ)"@ko ; net:inZone ex:az_a .
+ex:vectordb_az_b a net:NetworkNode ; rdfs:label "Vector DB (AZ-B)"@ko ; net:inZone ex:az_b .
+ex:vectordb_az_a a net:NetworkNode ; rdfs:label "Vector DB (Same-AZ)"@ko ; net:inZone ex:az_a .
+ex:external_crm a net:NetworkNode ; rdfs:label "External CRM API"@ko ; net:inZone ex:external_net .
+
+# --- Billing Segments (Columns of Path-Link Matrix H) ---
+ex:seg_nat a net:BillingSegment ; rdfs:label "NAT Gateway 데이터 처리"@ko ; net:segmentKey "NAT_DATA" .
+ex:seg_internet a net:BillingSegment ; rdfs:label "인터넷 송신 (Internet Egress)"@ko ; net:segmentKey "INTERNET_EGRESS" .
+ex:seg_cross_az a net:BillingSegment ; rdfs:label "Cross-AZ 전송"@ko ; net:segmentKey "CROSS_AZ" .
+ex:seg_vpce a net:BillingSegment ; rdfs:label "VPC Private Endpoint 처리"@ko ; net:segmentKey "VPC_ENDPOINT" .
+
+# ==============================================================================
+# Architecture 1: Baseline (Multi-AZ NAT GW 2대 + Cross-AZ Vector DB)
+# ==============================================================================
+ex:arch_baseline a net:ArchitectureVersion ;
+    rdfs:label "Baseline: NAT GW (2 AZ) + Cross-AZ"@ko ;
+    net:hasPath ex:base_path_llm , ex:base_path_vectordb , ex:base_path_crm ;
+    net:hasBillingResource ex:nat_gw_az_a , ex:nat_gw_az_b .
+
+ex:base_path_llm a net:NetworkPath ;
+    rdfs:label "Agent -> External LLM (NAT + Internet)"@ko ;
+    net:pathKey "path_llm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:external_llm ;
+    net:traversesSegment ex:seg_nat , ex:seg_internet .
+
+ex:base_path_vectordb a net:NetworkPath ;
+    rdfs:label "Agent -> Vector DB (Cross-AZ)"@ko ;
+    net:pathKey "path_vectordb" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:vectordb_az_b ;
+    net:traversesSegment ex:seg_cross_az .
+
+ex:base_path_crm a net:NetworkPath ;
+    rdfs:label "Agent -> External CRM (NAT + Internet)"@ko ;
+    net:pathKey "path_crm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:external_crm ;
+    net:traversesSegment ex:seg_nat , ex:seg_internet .
+
+ex:nat_gw_az_a a net:BillingResource ;
+    rdfs:label "NAT Gateway (AZ-A)"@ko ;
+    net:resourceTypeKey "NAT_GW_INSTANCE" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+ex:nat_gw_az_b a net:BillingResource ;
+    rdfs:label "NAT Gateway (AZ-B)"@ko ;
+    net:resourceTypeKey "NAT_GW_INSTANCE" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+# ==============================================================================
+# Architecture 2: Option B (Private Endpoint 4 ENI + Same-AZ Affinity)
+# ==============================================================================
+ex:arch_option_b a net:ArchitectureVersion ;
+    rdfs:label "Option B: Private Endpoint + Same-AZ Affinity"@ko ;
+    net:hasPath ex:optb_path_llm , ex:optb_path_vectordb , ex:optb_path_crm ;
+    net:hasBillingResource ex:vpce_llm_az_a , ex:vpce_llm_az_b , ex:vpce_crm_az_a , ex:vpce_crm_az_b .
+
+ex:optb_path_llm a net:NetworkPath ;
+    rdfs:label "Agent -> External LLM (Private Endpoint)"@ko ;
+    net:pathKey "path_llm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:external_llm ;
+    net:traversesSegment ex:seg_vpce .
+
+ex:optb_path_vectordb a net:NetworkPath ;
+    rdfs:label "Agent -> Vector DB (Same-AZ Free)"@ko ;
+    net:pathKey "path_vectordb" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:vectordb_az_a .
+
+ex:optb_path_crm a net:NetworkPath ;
+    rdfs:label "Agent -> External CRM (Private Endpoint)"@ko ;
+    net:pathKey "path_crm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:external_crm ;
+    net:traversesSegment ex:seg_vpce .
+
+ex:vpce_llm_az_a a net:BillingResource ;
+    rdfs:label "LLM Private Endpoint ENI (AZ-A)"@ko ;
+    net:resourceTypeKey "VPCE_ENI" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+ex:vpce_llm_az_b a net:BillingResource ;
+    rdfs:label "LLM Private Endpoint ENI (AZ-B)"@ko ;
+    net:resourceTypeKey "VPCE_ENI" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+ex:vpce_crm_az_a a net:BillingResource ;
+    rdfs:label "CRM Private Endpoint ENI (AZ-A)"@ko ;
+    net:resourceTypeKey "VPCE_ENI" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+ex:vpce_crm_az_b a net:BillingResource ;
+    rdfs:label "CRM Private Endpoint ENI (AZ-B)"@ko ;
+    net:resourceTypeKey "VPCE_ENI" ;
+    net:activeHoursPerMonth "720.0"^^xsd:decimal .
+
+# ==============================================================================
+# Architecture 3: Option C (Self-Hosted LLM Same-AZ + CRM Private Endpoint 2 ENI)
+# ==============================================================================
+ex:arch_option_c a net:ArchitectureVersion ;
+    rdfs:label "Option C: Self-Hosted LLM (Same-AZ) + CRM Private Endpoint"@ko ;
+    net:hasPath ex:optc_path_llm , ex:optc_path_vectordb , ex:optc_path_crm ;
+    net:hasBillingResource ex:vpce_crm_az_a , ex:vpce_crm_az_b .
+
+ex:optc_path_llm a net:NetworkPath ;
+    rdfs:label "Agent -> Self-Hosted LLM (Same-AZ Free)"@ko ;
+    net:pathKey "path_llm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:self_hosted_llm .
+
+ex:optc_path_vectordb a net:NetworkPath ;
+    rdfs:label "Agent -> Vector DB (Same-AZ Free)"@ko ;
+    net:pathKey "path_vectordb" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:vectordb_az_a .
+
+ex:optc_path_crm a net:NetworkPath ;
+    rdfs:label "Agent -> External CRM (Private Endpoint)"@ko ;
+    net:pathKey "path_crm" ;
+    net:sourceNode ex:agent_server ;
+    net:targetNode ex:external_crm ;
+    net:traversesSegment ex:seg_vpce .

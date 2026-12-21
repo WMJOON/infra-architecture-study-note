@@ -1,0 +1,68 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <https://example.org/infra/network-topology#> .
+
+# SHACL Shapes: Structural & Referential Integrity of Network Topology
+
+net:ArchitectureVersionShape a sh:NodeShape ;
+    sh:targetClass net:ArchitectureVersion ;
+    sh:property [
+        sh:path net:hasPath ;
+        sh:minCount 1 ;
+        sh:class net:NetworkPath ;
+        sh:message "모든 ArchitectureVersion은 최소 1개의 NetworkPath를 가져야 합니다."@ko ;
+    ] .
+
+net:NetworkNodeShape a sh:NodeShape ;
+    sh:targetClass net:NetworkNode ;
+    sh:property [
+        sh:path net:inZone ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class net:NetworkZone ;
+        sh:message "모든 NetworkNode는 정확히 1개의 NetworkZone에 속해야 합니다."@ko ;
+    ] .
+
+net:NetworkPathShape a sh:NodeShape ;
+    sh:targetClass net:NetworkPath ;
+    sh:property [
+        sh:path net:pathKey ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "NetworkPath는 외부 트래픽 데이터 조인용 pathKey를 가져야 합니다."@ko ;
+    ] ;
+    sh:property [
+        sh:path net:sourceNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class net:NetworkNode ;
+    ] ;
+    sh:property [
+        sh:path net:targetNode ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class net:NetworkNode ;
+    ] ;
+    sh:property [
+        sh:path net:traversesSegment ;
+        sh:class net:BillingSegment ;
+    ] .
+
+net:BillingResourceShape a sh:NodeShape ;
+    sh:targetClass net:BillingResource ;
+    sh:property [
+        sh:path net:resourceTypeKey ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path net:activeHoursPerMonth ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minExclusive 0 ;
+        sh:maxInclusive 744 ;
+        sh:message "월간 가동 시간은 0 초과 744시간 이하여야 합니다."@ko ;
+    ] .

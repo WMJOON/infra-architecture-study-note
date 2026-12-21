@@ -12,10 +12,11 @@
 
 ```mermaid
 flowchart LR
-    A["네트워크 · 보안 · 아키텍처<br>온톨로지 (OWL/RDF)"] --> B["SHACL 검증<br>(정합성 · 정책 제약)"]
-    B --> C["SPARQL 추출<br>(경로 · 사용량 · 단가)"]
-    C --> D["Python · SciPy · Monte Carlo<br>(운영비용 · 용량 · 라우팅 · 위험)"]
-    D --> E["PM 의사결정<br>(비용 · SLA · 보안 비교)"]
+    A["네트워크 · 보안 · 아키텍처<br>형상 온톨로지 (RDF/OWL)"] --> B["SHACL 구조 · 정책 검증"]
+    B --> C["SPARQL 관계 · 경로 추출<br>-> Graph / Matrix 변환"]
+    D["운영 트래픽 · 가격 데이터<br>(CSV / YAML)"] --> E["NumPy · SciPy · Monte Carlo<br>(운영비용 · 용량 · 라우팅 · 위험)"]
+    C --> E
+    E --> F["PM 의사결정<br>(비용 · SLA · 보안 비교)"]
 ```
 
 ---
@@ -26,7 +27,7 @@ flowchart LR
 
 | 예제 | 핵심 의사결정 | 주요 산출 결과 |
 |---|---|---|
-| [01. Network Traffic Cost](notes/02-examples/01-network_traffic_cost/README.md) | 네트워크 구성별 월간 트래픽 운영 비용 비교 | NAT GW Baseline `$4,132/월` → Private Endpoint `$1,914/월` (**-53.7%**) → Self-hosted `$1,607/월` (**-61.1%**) |
+| [01. Network Traffic Cost](notes/02-examples/01-network_traffic_cost/README.md) | 네트워크 형상(RDF) + 외부 CSV/행렬 연산($C = p^{\top} H^{\top} d + F$) 기반 트래픽 비용 비교 | Baseline `$7,315/월` (NAT 2대+이중과금) → Private Endpoint `$529/월` (**-92.8%**) → Self-hosted `$214/월` (**-97.1%**) |
 | [02. AI Inference Unit Economics](notes/02-examples/02-ai_inference_unit_economics/README.md) | AI Agent 업무 유형별 건당 원가(ABC) 및 수익성 | Simple `$0.051` (+85.5%) · Order `$0.252` (+28.1%) · Complex `$1.110` (**-217% 적자**, 인간 에스컬레이션이 변동비 88%) |
 | [03. GPU vs External API](notes/02-examples/03-gpu_vs_external_api/README.md) | 자체 GPU 서버 vs 외부 API 손익분기점(BEP) | 가동률 60% 기준 BEP **5.36M req/월** (`10.7B tok/월`), 40%면 **8.96M req/월**로 상승 |
 | [05. Capacity Planning](notes/02-examples/05-capacity_planning/README.md) | 피크 트래픽 대응 GPU 수량 산정 ($M/M/c$ · 몬테카를로) | `c=8` P95 2.12s(FAIL) → **`c=12` 권장** (활용률 62.5%, P95 0.51s, `$26,400/월`) |

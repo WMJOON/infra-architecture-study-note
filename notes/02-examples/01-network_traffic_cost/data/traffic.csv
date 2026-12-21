@@ -1,0 +1,4 @@
+path_key,description,monthly_gb
+path_llm,AI Agent -> LLM 추론 트래픽 (10M req/mo),30000
+path_vectordb,AI Agent -> Vector DB 검색 트래픽 (10M req/mo),50000
+path_crm,AI Agent -> External CRM API 트래픽 (10M req/mo),20000

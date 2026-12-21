@@ -1,0 +1,13 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX net:  <https://example.org/infra/network-topology#>
+
+SELECT ?arch ?archLabel ?res ?resLabel ?resTypeKey ?hours
+WHERE {
+    ?arch a net:ArchitectureVersion ;
+          rdfs:label ?archLabel ;
+          net:hasBillingResource ?res .
+    ?res rdfs:label ?resLabel ;
+         net:resourceTypeKey ?resTypeKey ;
+         net:activeHoursPerMonth ?hours .
+}
+ORDER BY ?arch ?res

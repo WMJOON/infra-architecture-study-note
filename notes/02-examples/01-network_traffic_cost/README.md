@@ -1,100 +1,114 @@
-# Example 01: AI Agent 네트워크 아키텍처별 월간 트래픽 비용 비교
+# 01. Network Traffic Cost — 네트워크 형상 온톨로지와 행렬 기반 운영 비용 산출
 
-> **상위 목차:** [실전 의사결정 예제](../README.md) · [학습 노트 목차](../../README.md)
-
-월간 1,000만 요청(10M requests/month)을 처리하는 **AI Agent 서비스**에서 네트워크 구성(NAT Gateway · Cross-AZ · VPC Private Endpoint · 프라이빗 자체 LLM)을 온톨로지(OWL/RDF · SHACL · SPARQL)로 모델링하고, 아키텍처 대안별 월간 데이터 전송 비용과 절감 효과를 정량 비교합니다.
+> **상위 목차:** [실전 의사결정 예제](../README.md) · **관련 본문:** [Track 1-08 NAT](../../01-concepts/01-network_security/08-NAT.md) · [Track 1-09 VPC](../../01-concepts/01-network_security/09-VPC.md) · **온톨로지 활용 비중:** 중간 (형상 선언 + 행렬 변환)
 
 ---
 
-## 1. 비즈니스 의사결정 문제
+## 1. 비즈니스 질문과 관심사 분리
 
-AI Agent 서비스는 단순 텍스트 질의를 넘어 RAG 문서 청크 조회(Vector DB), 외부 LLM API 호출, 외부 CRM/ERP 도구 연동, 스트리밍 응답 전송 등 대용량 데이터 흐름을 수반합니다. 클라우드 환경에서 네트워크 경로를 무심코 기본값(NAT Gateway + Multi-AZ 분산)으로 두면 **숨겨진 데이터 전송비(Hidden Egress & NAT Tax)** 가 인프라 비용의 상당 부분을 잠식합니다.
+AI Agent 서비스가 월 **1,000만 건**의 요청을 처리할 때, 네트워크 구성(NAT Gateway · Cross-AZ · VPC Private Endpoint · 자체 호스팅)에 따라 **월간 네트워크 트래픽 비용이 얼마나 달라지는가?**
 
-본 예제는 동일한 1,000만 월간 요청(총 115,000 GB/월 데이터 이동)을 처리하는 3가지 아키텍처를 비교합니다.
-
-| 대안 | 구성 요약 | 핵심 변경점 |
-|---|---|---|
-| **Baseline** | NAT Gateway + Cross-AZ | 외부 LLM/CRM 트래픽이 NAT GW(\$0.045/GB)를 통과하고, Vector DB RAG 조회가 Cross-AZ(\$0.01/GB)로 발생 |
-| **Option B** | VPC Private Endpoint + Same-AZ Affinity | 외부 LLM/CRM 트래픽을 VPC PrivateLink(\$0.01/GB)로 전환하고, Vector DB 조회의 90%를 Same-AZ(\$0/GB)로 국소화 |
-| **Option C** | 프라이빗 자체 LLM + VPC Private Endpoint | LLM 트래픽을 프라이빗 서브넷 내부(\$0/GB)로 흡수하고, 외부 CRM만 Private Endpoint로 유지 |
-
----
-
-## 2. 아키텍처 트래픽 경로 비교
+이 예제는 **형상(Topology)과 운영 데이터(Data)를 엄격히 분리**한다.
+- **`topology/` (RDF/OWL + SHACL):** 순수 네트워크 형상(Node · Zone/AZ · Path · 통과 과금 구간 · `BillingResource` 인스턴스)만 선언한다. 전송량과 단가는 RDF에 넣지 않는다.
+- **`data/` (CSV · YAML):** 시간에 따라 변하는 월간 트래픽(`traffic.csv`), 버전·적용기간이 붙은 가격표(`pricing.csv`), 수요 배수 시나리오(`scenarios.yaml`)를 정형 데이터로 관리한다.
+- **`scripts/analyze.py` (SPARQL + NumPy):** 형상 그래프에서 추출한 경로-구간 관계를 **Path-Link Matrix $H$** 로 변환하고 벡터·행렬 연산으로 비용을 계산한다.
 
 ```mermaid
 flowchart LR
-    subgraph Baseline["Baseline: NAT Gateway + Cross-AZ ($4,132.40/mo)"]
-        B_APP["AI Agent App (AZ-a)"] -->|30,000 GB · $0.045/GB| B_NAT["NAT Gateway ($32.40/mo)"]
-        B_APP -->|20,000 GB · $0.045/GB| B_NAT
-        B_APP -->|50,000 GB · $0.01/GB| B_VDB["Vector DB (AZ-b)"]
-        B_GW["API Gateway"] -->|15,000 GB · $0.09/GB| B_USR["End-User Clients"]
-    end
-
-    subgraph OptionB["Option B: VPC Endpoint + Same-AZ ($1,914.40/mo)"]
-        P_APP["AI Agent App (AZ-a)"] -->|30,000 GB · $0.01/GB| P_VL["VPC Endpoint LLM ($7.20/mo)"]
-        P_APP -->|20,000 GB · $0.01/GB| P_VS["VPC Endpoint CRM ($7.20/mo)"]
-        P_APP -->|45,000 GB · $0.00/GB| P_VDBA["Vector DB (AZ-a)"]
-        P_APP -->|5,000 GB · $0.01/GB| P_VDBB["Vector DB Failover (AZ-b)"]
-        P_GW["API Gateway"] -->|15,000 GB · $0.09/GB| P_USR["End-User Clients"]
-    end
+    A["네트워크 형상<br>topology/*.ttl (RDF/OWL)"] --> B["SHACL 구조 검증"]
+    B --> C["SPARQL 추출<br>(경로 · 과금 리소스)"]
+    C --> D["Path-Link Matrix H<br>& 리소스 목록"]
+    E["data/traffic.csv<br>data/pricing.csv<br>data/scenarios.yaml"] --> F["NumPy 수치 엔진<br>v = H^T d, C = p^T v + F"]
+    D --> F
+    F --> G["시나리오별 비용 비교<br>(outputs/report.json)"]
 ```
 
 ---
 
-## 3. 온톨로지 및 실행 파이프라인
+## 2. 네트워크 형상과 Path-Link Matrix $H$
 
-| 파일 | 역할 |
-|---|---|
-| [`ontology/tbox.ttl`](ontology/tbox.ttl) | `Region`, `NetworkNode`, `PricingRule`, `ArchitectureOption`, `DataFlow` 클래스 및 단가·전송량 속성 정의 |
-| [`ontology/abox.ttl`](ontology/abox.ttl) | AWS `us-east-1` 현실 단가(NAT GW \$0.045/GB + \$32.4/월, Internet Egress \$0.09/GB, Cross-AZ \$0.01/GB, VPC Endpoint \$0.01/GB + \$7.2/월)와 14개 데이터 흐름 선언 |
-| [`ontology/shapes.ttl`](ontology/shapes.ttl) | 전송량 > 0, 단가/고정비 >= 0, 유효한 출발·도착 노드 및 리전 참조 여부를 검증하는 SHACL 제약 |
-| [`queries/01-extract_flows.rq`](queries/01-extract_flows.rq) | 대안별 `DataFlow`, 전송량, 적용 `PricingRule`을 추출하는 SPARQL 질의 |
-| [`scripts/analyze.py`](scripts/analyze.py) | `rdflib` 로드 -> `pyshacl` 검증 -> SPARQL 추출 -> 월간/연간 비용 및 절감률 계산 -> `outputs/report.json` 생성 |
-| [`tests/test_example.py`](tests/test_example.py) | SHACL 통과, 추출 건수(14건), 대안별 정확 수식 및 비용 순서(`Option C < Option B < Baseline`) 회귀 검증 |
+### ① Baseline vs 개선 형상 구조
 
-### 비용 계산식
-
-각 아키텍처 대안 $a$ 의 월간 총 네트워크 비용 $C_a$ 는 흐름별 변동비 합과 대안 내 고유 과금 규칙(게이트웨이/엔드포인트) 고정비 합의 결합으로 계산됩니다.
-
-$$
-C_a = \sum_{f \in F_a} V_f \times p_{r(f)} + \sum_{r \in R_a} F_r
-$$
-
-여기서 $V_f$ 는 흐름 $f$ 의 월간 전송량(GB), $p_{r(f)}$ 는 적용 과금 규칙의 GB당 단가(\$/GB), $F_r$ 은 대안 $a$ 에서 사용된 고유 과금 규칙 $r$ 의 월간 고정비(\$/month)입니다.
-
----
-
-## 4. 실행 결과 (`outputs/report.json` 기준)
-
-```bash
-python3 scripts/analyze.py
-pytest -v
+```mermaid
+flowchart LR
+    subgraph Base["Baseline: Multi-AZ NAT GW (2대) + Cross-AZ"]
+        A1["AI Agent (AZ-A)"] --> N1["NAT GW (AZ-A/B)"] --> L1["External LLM"]
+        A1 -->|"Cross-AZ"| V1["Vector DB (AZ-B)"]
+        A1 --> N1 --> C1["External CRM"]
+    end
+    subgraph OptB["Option B: Private Endpoint (4 ENI) + Same-AZ"]
+        A2["AI Agent (AZ-A)"] --> E1["VPC Endpoint (LLM)"] --> L2["External LLM"]
+        A2 -->|"Same-AZ (무료)"| V2["Vector DB (AZ-A)"]
+        A2 --> E2["VPC Endpoint (CRM)"] --> C2["External CRM"]
+    end
 ```
 
-### 대안별 월간·연간 비용 요약
+### ② Baseline의 Path-Link Matrix $H$
 
-| 아키텍처 대안 | 월간 변동비 ($) | 월간 고정비 ($) | 월간 총비용 ($) | 연간 총비용 ($) | Baseline 대비 월 절감액 ($) | 절감률 (%) | 1,000요청당 네트워크비 ($) |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Baseline: NAT Gateway + Cross-AZ** | 4,100.00 | 32.40 | **4,132.40** | 49,588.80 | 0.00 | 0.00% | 0.413240 |
-| **Option B: VPC Private Endpoint + Same-AZ Affinity** | 1,900.00 | 14.40 | **1,914.40** | 22,972.80 | **2,218.00** | **53.67%** | 0.191440 |
-| **Option C: Self-Hosted LLM (Private) + VPC Endpoint** | 1,600.00 | 7.20 | **1,607.20** | 19,286.40 | **2,525.20** | **61.11%** | 0.160720 |
+하나의 통신 경로가 **복수의 과금 구간**을 동시에 거칠 수 있다. 예를 들어 Baseline에서 `Agent → External LLM`은 **NAT 처리비**와 **인터넷 송신비(Internet Egress)** 를 모두 발생시킨다.
 
-### 트래픽 카테고리별 비용 분해 ($/month)
+| 통신 경로 ($d$, 기준 1.0x) | `NAT_DATA` | `INTERNET_EGRESS` | `CROSS_AZ` | `VPC_ENDPOINT` |
+|---|---:|---:|---:|---:|
+| `path_llm` (`30,000 GB`) | 1 | 1 | 0 | 0 |
+| `path_vectordb` (`50,000 GB`) | 0 | 0 | 1 | 0 |
+| `path_crm` (`20,000 GB`) | 1 | 1 | 0 | 0 |
 
-| 트래픽 카테고리 | Baseline ($) | Option B ($) | Option C ($) | 핵심 변화 |
-|---|---:|---:|---:|---|
-| NAT Gateway (`$0.045/GB + $32.40`) | 2,282.40 | 0.00 | 0.00 | NAT GW 완전 제거로 **월 \$2,282.40 절감** |
-| VPC Private Endpoint (`$0.01/GB + $7.20`) | 0.00 | 514.40 | 207.20 | PrivateLink 전환으로 외부 API 단가 78% 인하 |
-| Cross-AZ Transfer (`$0.01/GB`) | 500.00 | 50.00 | 50.00 | Same-AZ Affinity(90%)로 **월 \$450.00 절감** |
-| Same-AZ Internal (`$0.00/GB`) | 0.00 | 0.00 | 0.00 | 내부 RAG·자체 LLM 트래픽 무료 처리 |
-| Internet Egress (`$0.09/GB`) | 1,350.00 | 1,350.00 | 1,350.00 | 최종 사용자 응답 구간(불가피 비용, 전체의 70~84%) |
-| **합계** | **4,132.40** | **1,914.40** | **1,607.20** | **Option B 단독으로도 연간 \$26,616 절감** |
+### ③ 벡터 · 행렬 비용 계산 공식
+
+$$
+v = H^{\top} d, \qquad C = p^{\top} H^{\top} d + F
+$$
+
+- $d$: 경로별 월간 전송량 벡터 (`data/traffic.csv`, `[30000, 50000, 20000]` GB)
+- $H$: SPARQL로 추출한 Path-Link Matrix (경로 × 과금 구간)
+- $v = H^{\top} d$: 각 과금 구간별 총 처리량(GB) 벡터
+- $p$: 과금 구간별 단가 벡터 (`data/pricing.csv`, `[0.045, 0.090, 0.010, 0.010]` USD/GB)
+- $F$: 아키텍처에 배치된 모든 **`BillingResource` 인스턴스별** 월간 고정비 합계 (예: NAT Gateway 2대 = `2 × 720h × $0.045 = $64.80`)
+
+*(실제 클라우드 과금에서는 방향별 요금, 계단식 구간 단가, 무료 티어를 가격 테이블 로직에 추가 확장할 수 있다.)*
 
 ---
 
-## 5. PM 의사결정 시사점
+## 3. 실행 결과 (`outputs/report.json`)
 
-1. **즉시 실행 과제(Quick Win)는 Option B**: 별도 GPU 클러스터 운영 부담 없이 VPC Private Endpoint 도입과 Vector DB Same-AZ Affinity 설정만으로 월 **\$2,218.00(연간 \$26,616.00, 53.67%)** 의 네트워크 비용을 즉시 절감할 수 있습니다.
-2. **Option C의 네트워크 절감(\$307.20/월 추가 절감)만으로 자체 LLM을 정당화할 수 없음**: Option C는 Option B 대비 월 \$307.20의 네트워크 비용만 추가 절감합니다. 따라서 자체 GPU 도입 여부는 네트워크 비용이 아니라 추론 토큰 단가와 GPU 고정비의 손익분기점([Example 03](../03-gpu_vs_external_api/README.md)) 및 데이터 주권(보안) 요구사항으로 판단해야 합니다.
-3. **최적화 후 남는 최대 비용은 Internet Egress(\$1,350/월)**: Option B 적용 후에는 사용자 대상 응답 트래픽이 전체 네트워크 비용의 **70.5%** 를 차지합니다. 추가 절감이 필요하다면 응답 압축(gzip/brotli), CDN 캐싱, 불필요한 리치 페이로드 축소가 다음 우선순위입니다.
+> 실행 명령: `python3 scripts/analyze.py` · 회귀 테스트: `pytest --import-mode=importlib tests/test_example.py` (**4 passed**) · SHACL: **PASS**
+
+### ① 기준 수요 (1.0x · 10M req/mo) 비용 비교
+
+| 아키텍처 형상 | 고정비 리소스 인스턴스 | 월 변동비 | 월 고정비 ($F$) | 월 총비용 ($C$) | 연 총비용 | Baseline 대비 절감 |
+|---|---|---:|---:|---:|---:|---:|
+| **Baseline: NAT GW (2 AZ) + Cross-AZ** | NAT GW 2대 (`AZ-A/B`) | `$7,250.00` | `$64.80` | **`$7,314.80`** | `$87,777.60` | 기준 |
+| **Option B: Private Endpoint + Same-AZ** | VPCE ENI 4개 (`LLM·CRM × 2 AZ`) | `$500.00` | `$28.80` | **`$528.80`** | `$6,345.60` | **`-92.77%` (`-$6,786/월`)** |
+| **Option C: Self-Hosted LLM + CRM VPCE** | VPCE ENI 2개 (`CRM × 2 AZ`) | `$200.00` | `$14.40` | **`$214.40`** | `$2,572.80` | **`-97.07%` (`-$7,100/월`)** |
+
+### ② 수요 변동 시나리오 비교 (`data/scenarios.yaml` — 온톨로지 수정 없이 재계산)
+
+| 아키텍처 형상 | 저수요 (`0.5x`) | 기준 수요 (`1.0x`) | 고수요 (`2.0x`) |
+|---|---:|---:|---:|
+| **Baseline (NAT + Cross-AZ)** | `$3,689.80/월` | `$7,314.80/월` | `$14,564.80/월` |
+| **Option B (Private Endpoint + Same-AZ)** | `$278.80/월` | `$528.80/월` | `$1,028.80/월` |
+| **Option C (Self-Hosted LLM + CRM VPCE)** | `$114.40/월` | `$214.40/월` | `$414.40/월` |
+
+```mermaid
+xychart-beta
+    title "기준 수요(1.0x) 아키텍처별 월간 네트워크 비용 (USD)"
+    x-axis ["Baseline (NAT+CrossAZ)", "Option B (VPCE+SameAZ)", "Option C (SelfHost+VPCE)"]
+    y-axis "월 비용 (USD)" 0 --> 8000
+    bar [7314.8, 528.8, 214.4]
+```
+
+---
+
+## 4. PM 의사결정 요약과 온톨로지 적용 트레이드오프
+
+### ① PM 의사결정 포인트
+- **가장 빠른 ROI는 Option B:** NAT Gateway와 Internet Egress 이중 과금(`$0.135/GB`)을 Private Endpoint(`$0.010/GB`)로 전환하고 Vector DB를 Same-AZ로 배치하는 것만으로 네트워크 비용의 **92.8%** (연 `$81,432`)를 절감한다.
+- **Option C는 컴퓨트 비용과 합산 판단:** 네트워크 비용은 최저(`$214/월`)지만 자체 GPU 고정비가 추가되므로 [03-gpu_vs_external_api](../03-gpu_vs_external_api/README.md)의 손익분기점과 함께 판단해야 한다.
+
+### ② 온톨로지를 적용했을 때 vs 단순 CSV/Python만 썼을 때
+
+| 관점 | 온톨로지 형상 + 행렬 연산 | 단순 CSV + Python 스크립트 |
+|---|---|---|
+| **유리한 상황** | 아키텍처 버전·노드·AZ·과금 리소스가 수십 개 이상이고, **보안 도달성(09편)·장애 영향(13편)과 같은 형상 그래프를 재사용**할 때 | 경로가 3~5개뿐인 1회성 비용 추정 스프레드시트 |
+| **장점** | SHACL로 누락된 AZ·잘못된 리소스 참조를 계산 전에 차단, 수요 변화 시 형상 TTL 재작성 불필요 | 초기 구축 속도가 가장 빠르고 학습 곡선이 낮음 |
+| **주의점** | 소규모 일회성 계산에 과도한 TBox 설계를 넣으면 유지비만 늘어남 | 구조 변경 시 코드·표 간 불일치(누락된 NAT 인스턴스 등)가 조용히 발생하기 쉬움 |

@@ -1,0 +1,78 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix net:  <https://example.org/infra/network-topology#> .
+
+# ==============================================================================
+# TBox: Network Configuration & Topology Ontology (Pure Structure Only)
+# Traffic volumes and unit prices live in external tabular data (data/*.csv).
+# ==============================================================================
+
+net:ArchitectureVersion a owl:Class ;
+    rdfs:label "네트워크 형상 버전"@ko .
+
+net:NetworkZone a owl:Class ;
+    rdfs:label "네트워크 구역 (Region / VPC / AZ / Subnet)"@ko .
+
+net:NetworkNode a owl:Class ;
+    rdfs:label "네트워크 노드 (서버·게이트웨이·DB)"@ko .
+
+net:Service a owl:Class ;
+    rdfs:label "논리적 서비스 및 API"@ko .
+
+net:NetworkPath a owl:Class ;
+    rdfs:label "서비스 간 통신 경로"@ko .
+
+net:BillingSegment a owl:Class ;
+    rdfs:label "트래픽 과금 발생 구간 (NAT · Internet · Cross-AZ · Private Endpoint)"@ko .
+
+net:BillingResource a owl:Class ;
+    rdfs:label "고정비 과금 대상 리소스 인스턴스"@ko .
+
+# Object Properties
+net:hasPath a owl:ObjectProperty ;
+    rdfs:domain net:ArchitectureVersion ;
+    rdfs:range net:NetworkPath .
+
+net:hasBillingResource a owl:ObjectProperty ;
+    rdfs:domain net:ArchitectureVersion ;
+    rdfs:range net:BillingResource .
+
+net:sourceNode a owl:ObjectProperty ;
+    rdfs:domain net:NetworkPath ;
+    rdfs:range net:NetworkNode .
+
+net:targetNode a owl:ObjectProperty ;
+    rdfs:domain net:NetworkPath ;
+    rdfs:range net:NetworkNode .
+
+net:traversesSegment a owl:ObjectProperty ;
+    rdfs:domain net:NetworkPath ;
+    rdfs:range net:BillingSegment ;
+    rdfs:comment "하나의 통신 경로가 복수의 과금 구간을 거칠 수 있다."@ko .
+
+net:inZone a owl:ObjectProperty ;
+    rdfs:domain net:NetworkNode ;
+    rdfs:range net:NetworkZone .
+
+# Datatype Properties (Identifiers & Structural Metadata Only)
+net:pathKey a owl:DatatypeProperty ;
+    rdfs:domain net:NetworkPath ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 traffic.csv와 조인하는 경로 식별 키"@ko .
+
+net:segmentKey a owl:DatatypeProperty ;
+    rdfs:domain net:BillingSegment ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 과금 구간 키"@ko .
+
+net:resourceTypeKey a owl:DatatypeProperty ;
+    rdfs:domain net:BillingResource ;
+    rdfs:range xsd:string ;
+    rdfs:comment "외부 pricing.csv와 조인하는 고정비 리소스 유형 키"@ko .
+
+net:activeHoursPerMonth a owl:DatatypeProperty ;
+    rdfs:domain net:BillingResource ;
+    rdfs:range xsd:decimal ;
+    rdfs:comment "월간 가동 시간 (기본 720h)"@ko .
