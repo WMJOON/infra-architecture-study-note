@@ -232,9 +232,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    P[Principal: 사용자] -->|업무 위임| M[Mandate]
+    P["Principal: 사용자"] -->|업무 위임| M[Mandate]
     P --> I[Identity]
-    M --> A[Actor: AI Agent]
+    M --> A["Actor: AI Agent"]
     C[Credential] --> A
     A --> Q[정책 검증]
     M --> Q

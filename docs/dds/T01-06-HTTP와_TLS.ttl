@@ -50,7 +50,7 @@ Content-Type: application/json
     S->>C: 2. ServerHello + 서버 인증서 (CA 서명 포함)
     Note over C: CA 신뢰 체계로 서버 인증서 검증
     C->>S: 3. 키 교환 및 암호화 세션 키 수립
-    C<-->S: 4. 암호화된 HTTP 데이터 교환"""@ko ;
+    C<<->>S: 4. 암호화된 HTTP 데이터 교환"""@ko ;
     dds:hasOrder 3 ;
     dds:hasStructure structure:CodeBlock .
 

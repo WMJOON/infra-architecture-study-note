@@ -48,8 +48,8 @@ Observability는 단순 장애 대응을 넘어, AI Agent의 실행 이력 분�
 
 ```mermaid
 flowchart LR
-    M[Metric<br/>이상 징후 탐지<br/>예: TTFT p95 급등] -->|시간대·서비스 필터| T[Trace<br/>병목 구간 특정<br/>trace_id로 Span 추적]
-    T -->|span_id 연계| L[Log<br/>상세 원인 확인<br/>오류 메시지·Tool 입력값]
+    M["Metric<br/>이상 징후 탐지<br/>예: TTFT p95 급등"] -->|시간대·서비스 필터| T["Trace<br/>병목 구간 특정<br/>trace_id로 Span 추적"]
+    T -->|span_id 연계| L["Log<br/>상세 원인 확인<br/>오류 메시지·Tool 입력값"]
     L -.->|새 지표 도출| M
 ```
 
